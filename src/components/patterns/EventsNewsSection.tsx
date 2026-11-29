@@ -479,7 +479,7 @@ const renderEntryCard = (
               </>
             </FormEmbedModal>
           ) : null}
-          {!isIndexMode && entry.kind === "event" && moreInfoUrl ? (
+          {!isIndexMode && entry.kind === "event" && moreInfoUrl && !shareUrl ? (
             <ContentLink
               href={moreInfoUrl}
               external
@@ -500,6 +500,7 @@ const renderEntryCard = (
                 date: entry.dateLabel ?? formatFallbackDateLabel(entry, timeZone),
                 location: entry.locationLabel,
               }}
+              moreInfo={moreInfoUrl ? { url: moreInfoUrl } : undefined}
               registration={
                 registrationUrl && eventStatus !== "past"
                   ? {
@@ -512,6 +513,7 @@ const renderEntryCard = (
               channels={["maps", "calendar", "whatsapp", "facebook", "copy-url", "copy-message"]}
               labels={{
                 register: labels.register,
+                moreInfo: labels.moreInfo,
                 openInNewTab: labels.openInNewTab,
                 shareSection: labels.shareSection,
                 openInMaps: labels.shareOpenInMaps,

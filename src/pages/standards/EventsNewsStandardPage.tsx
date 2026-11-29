@@ -160,6 +160,17 @@ const EventsNewsStandardPage = () => {
               .
             </p>
             <p>
+              - {t("eventsNews:standard.moreInfoExamplesBefore")}{" "}
+              <Link className="underline underline-offset-4" to="/examples/events-news/events/event-basket-raffle-monthly">
+                {t("eventsNews:standard.eventLinks.basketRaffle")}
+              </Link>
+              ,{" "}
+              <Link className="underline underline-offset-4" to="/examples/events-news/events/event-past-adoption-showcase">
+                {t("eventsNews:standard.eventLinks.pastShowcase")}
+              </Link>
+              .
+            </p>
+            <p>
               - {t("eventsNews:standard.localArticleBefore")}{" "}
               <Link className="underline underline-offset-4" to="/news/example-article">
                 {t("eventsNews:standard.localArticleLink")}

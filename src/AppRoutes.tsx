@@ -89,6 +89,10 @@ const AppRoutes = () => {
           element={<EventsNewsExampleEventDetailPage eventSlug="event-community-fundraiser" />}
         />
         <Route
+          path="/examples/events-news/events/event-past-adoption-showcase"
+          element={<EventsNewsExampleEventDetailPage eventSlug="event-past-adoption-showcase" />}
+        />
+        <Route
           path="/examples/events-news/events/event-basket-raffle-monthly"
           element={<EventsNewsExampleEventDetailPage eventSlug="event-basket-raffle-monthly" />}
         />

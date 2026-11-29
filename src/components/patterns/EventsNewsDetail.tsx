@@ -225,7 +225,9 @@ const EventsNewsDetail = ({
           </FormEmbedModal>
         ) : null}
 
-        {moreInfoUrl ? (
+        {/* More info normally renders inside EventActions below (and survives the event); this
+            standalone link only covers an entry rendered without a share URL. */}
+        {moreInfoUrl && !shareUrl ? (
           <ContentLink
             href={moreInfoUrl}
             external
@@ -236,7 +238,7 @@ const EventsNewsDetail = ({
           </ContentLink>
         ) : null}
 
-        {shareUrl && !isPastEvent ? (
+        {shareUrl && (!isPastEvent || moreInfoUrl) ? (
           <EventActions
             url={shareUrl}
             title={isEvent ? entry.calendarTitle ?? entry.title : entry.title}
@@ -244,10 +246,12 @@ const EventsNewsDetail = ({
             mapsUrl={mapsUrl ?? undefined}
             calendarUrl={calendarUrl ?? undefined}
             registration={registration}
+            moreInfo={moreInfoUrl ? { url: moreInfoUrl } : undefined}
             eventDetails={{ date: dateLabel, location: isEvent ? entry.locationLabel : undefined }}
-            channels={["maps", "calendar", "whatsapp", "facebook", "copy-url", "copy-message"]}
+            channels={isPastEvent ? [] : ["maps", "calendar", "whatsapp", "facebook", "copy-url", "copy-message"]}
             labels={{
               register: resolvedLabels.register,
+              moreInfo: resolvedLabels.moreInfo,
               openInNewTab: resolvedLabels.openInNewTab,
               shareSection: isEvent ? resolvedLabels.shareSection : resolvedLabels.shareSectionNews,
               openInMaps: resolvedLabels.openInMaps,

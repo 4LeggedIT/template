@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { CalendarPlus, Check, Copy, Facebook, Mail, MapPin, MessageCircle, Share2, Ticket, Twitter } from "lucide-react";
+import { CalendarPlus, Check, Copy, ExternalLink, Facebook, Mail, MapPin, MessageCircle, Share2, Ticket, Twitter } from "lucide-react";
 import FormEmbedModal from "@/components/patterns/FormEmbedModal";
 import ContentLink from "./ContentLink";
 
@@ -33,8 +33,19 @@ export type EventActionsRegistration = {
   formTitle?: string;
 };
 
+/**
+ * The event's "learn more" page (organizer page, shop, details). Rendered as an outline button in the
+ * plan row and, unlike `registration`, the caller keeps it for past events, so it survives the event.
+ */
+export type EventActionsMoreInfo = {
+  url: string;
+  /** Per-event button text. Falls back to `labels.moreInfo`. */
+  label?: string;
+};
+
 export type EventActionsLabels = {
   register?: string;
+  moreInfo?: string;
   openInNewTab?: string;
   /** Heading in front of the share buttons. Pass "" to hide it. */
   shareSection?: string;
@@ -57,6 +68,7 @@ type EventActionsProps = {
   mapsUrl?: string;
   calendarUrl?: string;
   registration?: EventActionsRegistration;
+  moreInfo?: EventActionsMoreInfo;
   eventDetails?: EventActionsEventDetails;
   className?: string;
   channels?: ShareChannel[];
@@ -89,6 +101,7 @@ const EventActions = ({
   mapsUrl,
   calendarUrl,
   registration,
+  moreInfo,
   eventDetails,
   className,
   channels = defaultChannels,
@@ -96,6 +109,7 @@ const EventActions = ({
 }: EventActionsProps) => {
   const {
     register: registerLabel = "Register",
+    moreInfo: moreInfoLabel = "More info",
     openInNewTab: openInNewTabLabel = "Open in new tab",
     shareSection: shareSectionLabel = "Share this event",
     openInMaps: openInMapsLabel = "Open in Maps",
@@ -175,10 +189,11 @@ const EventActions = ({
   const copyUrlConfirmed = confirmedChannel === "copy-url" || confirmedChannel === "shared";
 
   const registrationUrl = registration?.url?.trim();
+  const moreInfoUrl = moreInfo?.url?.trim();
   const showMaps = normalizedChannels.includes("maps") && !!mapsUrl;
   const showCalendar = normalizedChannels.includes("calendar") && !!calendarUrl;
   const shareChannels = normalizedChannels.filter((ch) => ch !== "maps" && ch !== "calendar");
-  const hasPlanRow = !!registrationUrl || showMaps || showCalendar;
+  const hasPlanRow = !!registrationUrl || !!moreInfoUrl || showMaps || showCalendar;
   const hasShareRow = shareChannels.length > 0;
 
   if (!hasPlanRow && !hasShareRow) return null;
@@ -198,6 +213,14 @@ const EventActions = ({
                 {registration?.label?.trim() || registerLabel}
               </>
             </FormEmbedModal>
+          ) : null}
+          {moreInfoUrl ? (
+            <Button asChild variant="outline" size="sm">
+              <ContentLink href={moreInfoUrl} external>
+                <ExternalLink className="h-4 w-4" />
+                {moreInfo?.label?.trim() || moreInfoLabel}
+              </ContentLink>
+            </Button>
           ) : null}
           {showMaps ? (
             <Button asChild variant="outline" size="sm">

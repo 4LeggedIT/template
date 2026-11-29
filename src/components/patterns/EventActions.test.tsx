@@ -54,4 +54,40 @@ describe("EventActions", () => {
     render(<EventActions {...base} channels={[...base.channels]} />);
     expect(screen.queryByRole("link", { name: /Register/ })).not.toBeInTheDocument();
   });
+
+  it("renders More info as an outline button right after registration, with its own label or the default", () => {
+    const { rerender } = render(
+      <EventActions
+        {...base}
+        channels={[...base.channels]}
+        registration={{ url: "https://example.org/register", label: "Get tickets" }}
+        moreInfo={{ url: "https://example.org/details" }}
+      />,
+    );
+    const links = screen.getAllByRole("link");
+    const info = screen.getByRole("link", { name: "More info" });
+    expect(info).toHaveAttribute("href", "https://example.org/details");
+    expect(info).toHaveAttribute("target", "_blank");
+    // Outline, not the filled primary style (class names differ per site theme, so compare rather than match).
+    expect(info.className).not.toBe(screen.getByRole("link", { name: "Get tickets" }).className);
+    expect(links.indexOf(info)).toBe(links.indexOf(screen.getByRole("link", { name: "Get tickets" })) + 1);
+
+    rerender(<EventActions {...base} channels={[...base.channels]} moreInfo={{ url: "https://example.org/details", label: "Shop now" }} />);
+    expect(screen.getByRole("link", { name: "Shop now" })).toBeInTheDocument();
+    rerender(<EventActions {...base} channels={[...base.channels]} moreInfo={{ url: "https://example.org/details" }} labels={{ moreInfo: "Más información" }} />);
+    expect(screen.getByRole("link", { name: "Más información" })).toBeInTheDocument();
+  });
+
+  it("keeps More info as the only control when no other channel applies (past event)", () => {
+    render(<EventActions {...base} channels={[]} moreInfo={{ url: "https://example.org/details" }} />);
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "More info" })).toBeInTheDocument();
+    expect(screen.queryByText("Share this event")).not.toBeInTheDocument();
+  });
+
+  it("renders nothing for an unsafe More info URL", () => {
+    const { container } = render(<EventActions {...base} channels={[]} moreInfo={{ url: "javascript:alert(1)" }} />);
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(container.querySelector("a")).toBeNull();
+  });
 });
