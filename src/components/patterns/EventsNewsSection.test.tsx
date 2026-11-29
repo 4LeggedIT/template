@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import EventsNewsSection, { type EventsNewsEventEntry } from "@/components/patterns/EventsNewsSection";
-import { formatFallbackDateLabel, getAdjacentEntries } from "@/components/patterns/EventsNewsSection.helpers";
+import { formatFallbackDateLabel, getAdjacentEntries, getMapsUrl } from "@/components/patterns/EventsNewsSection.helpers";
 
 // Mirrors a past timezone bug: 6-8 PM Pacific on Oct 30, authored as UTC ISO instants.
 const halloweenEvent: EventsNewsEventEntry = {
@@ -90,6 +90,22 @@ describe("getAdjacentEntries", () => {
   it("threads timeZone through to a neighbor's computed dateLabel", () => {
     const { previous } = getAdjacentEntries(entries, "halloween-paint-and-sip", undefined, undefined, "America/Los_Angeles");
     expect(previous?.dateLabel).toContain("October 29, 2026");
+  });
+});
+
+describe("getMapsUrl", () => {
+  const withLabel: EventsNewsEventEntry = { ...halloweenEvent, locationLabel: "Springfield, CA" };
+
+  it("falls back to a search on the location label", () => {
+    expect(getMapsUrl(withLabel)).toContain("query=Springfield%2C%20CA");
+  });
+
+  it("returns null when hideMaps is set, even with a label", () => {
+    expect(getMapsUrl({ ...withLabel, hideMaps: true })).toBeNull();
+  });
+
+  it("lets an explicit mapsUrl win over hideMaps", () => {
+    expect(getMapsUrl({ ...withLabel, hideMaps: true, mapsUrl: "https://maps.example.org/?q=hall" })).toBe("https://maps.example.org/?q=hall");
   });
 });
 

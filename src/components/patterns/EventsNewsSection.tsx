@@ -167,6 +167,13 @@ export type EventsNewsEventEntry = EventsNewsBaseEntry & {
   locationAddress?: string;
   calendarTitle?: string;
   mapsUrl?: string;
+  /**
+   * Suppress the "Open in Maps" button for an event whose `locationLabel` is shown as text but is not a
+   * pinpoint place (online/virtual, "location shared after RSVP", a general area). Without it, `getMapsUrl()`
+   * falls back to a Google Maps search on the label. An explicit `mapsUrl` still wins. For a fully virtual
+   * event, prefer leaving `locationLabel`/`locationAddress` unset.
+   */
+  hideMaps?: boolean;
   registrationUrl?: string;
   /** Per-event text for the registration button, e.g. "Get tickets" for a paid event. Falls back to `labels.register`. */
   registrationLabel?: string;

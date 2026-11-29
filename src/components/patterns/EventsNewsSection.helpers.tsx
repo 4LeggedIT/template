@@ -724,6 +724,7 @@ export const getHomeAnnouncementBannerItems = (
 
 export const getMapsUrl = (entry: EventsNewsRenderableEventEntry) => {
   if (entry.mapsUrl) return entry.mapsUrl;
+  if (entry.hideMaps) return null;
   const query = entry.locationAddress ?? entry.locationLabel;
   if (!query) return null;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
