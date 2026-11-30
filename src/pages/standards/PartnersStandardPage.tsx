@@ -132,7 +132,7 @@ const PartnersStandardPage = () => {
           />
         </div>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("partnersPattern:example.title") })} />
 
         <StandardFiles id="partners" />
 

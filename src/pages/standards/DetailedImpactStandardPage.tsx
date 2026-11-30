@@ -121,7 +121,7 @@ const DetailedImpactStandardPage = () => {
           />
         </div>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("detailedImpact:sections.timeline.title") })} />
 
         <StandardFiles id="detailed-impact" />
 

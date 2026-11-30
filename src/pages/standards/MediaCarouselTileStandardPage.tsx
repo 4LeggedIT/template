@@ -76,7 +76,7 @@ const MediaCarouselTileStandardPage = () => {
           </div>
         </div>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("mediaCarouselTile:sections.single.title") })} />
 
         <StandardFiles id="media-carousel-tile" />
 

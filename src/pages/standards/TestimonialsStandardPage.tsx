@@ -152,7 +152,7 @@ const TestimonialsStandardPage = () => {
           />
         </ExampleBlock>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("testimonials:sections.featured.title") })} />
 
         <StandardFiles id="testimonials" />
 

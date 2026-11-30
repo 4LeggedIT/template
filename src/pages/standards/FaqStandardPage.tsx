@@ -53,7 +53,7 @@ const FaqStandardPage = () => {
           <FaqAccordion sections={faqSections} title={t("faqPattern:sections.sectioned.sectionTitle")} />
         </ExampleBlock>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("faqPattern:sections.flat.title") })} />
 
         <StandardFiles id="faq" />
 

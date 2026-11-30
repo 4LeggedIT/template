@@ -122,7 +122,7 @@ const ImpactStatsStandardPage = () => {
           />
         </div>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("impactStats:sections.lifetime.title") })} />
 
         <StandardFiles id="impact-stats" />
 

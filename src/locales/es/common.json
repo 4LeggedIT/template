@@ -33,7 +33,8 @@
   },
   "snippet": {
     "title": "Fragmento de código",
-    "description": "La importación, el componente con sus propiedades obligatorias y una entrada de datos de ejemplo. Cópielo y reemplace los valores de ejemplo."
+    "description": "La importación, el componente con sus propiedades obligatorias y una entrada de datos de ejemplo. Cópielo y reemplace los valores de ejemplo.",
+    "forExample": "Este fragmento corresponde al ejemplo titulado «{{example}}». Los demás ejemplos usan el mismo componente con otras propiedades."
   },
   "files": {
     "title": "Requisitos",

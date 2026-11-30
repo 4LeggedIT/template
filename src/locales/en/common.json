@@ -33,7 +33,8 @@
   },
   "snippet": {
     "title": "Snippet",
-    "description": "The import, the component with its required props, and one sample data entry. Copy it and replace the sample values."
+    "description": "The import, the component with its required props, and one sample data entry. Copy it and replace the sample values.",
+    "forExample": "This snippet matches the example titled “{{example}}”. The other examples use the same component with different props."
   },
   "files": {
     "title": "Requirements",

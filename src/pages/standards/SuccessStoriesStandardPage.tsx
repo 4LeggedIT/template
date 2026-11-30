@@ -221,7 +221,7 @@ const STORY_STATUS_BADGES = {
           </pre>
         </div>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("successStories:sections.example.title") })} />
 
         <StandardFiles id="success-stories" />
 

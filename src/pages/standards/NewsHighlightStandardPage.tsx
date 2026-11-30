@@ -99,7 +99,7 @@ const NewsHighlightStandardPage = () => {
           <HomeHighlightSection items={mixedItems} />
         </div>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("newsHighlight:sections.withImage.title") })} />
 
         <StandardFiles id="news-highlight" />
 

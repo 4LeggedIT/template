@@ -131,7 +131,7 @@ const EventsNewsStandardPage = () => {
           />
         </div>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("eventsNews:sections.listing.title") })} />
 
         <StandardFiles id="events-news" />
 

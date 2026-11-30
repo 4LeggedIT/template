@@ -76,7 +76,7 @@ const DogSpotlightStandardPage = () => {
           <DogSpotlightSection dogs={dogWithoutLink} />
         </div>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("dogSpotlight:sections.example.title") })} />
 
         <StandardFiles id="dog-spotlight" />
 
