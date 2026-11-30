@@ -10,6 +10,7 @@ import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 
 const EXAMPLE_STORAGE_KEY_PREFIX = "standards_promo_modal_example_dismissed_until";
 const EXAMPLE_PROMO_ID = "back-to-school-example";
@@ -87,10 +88,11 @@ const PromoModalStandardPage = () => {
             <p>- {t("promoModal:standard.dateWindow")}</p>
             <p>- {t("promoModal:standard.dismiss")}</p>
             <p>- {t("promoModal:standard.homeOnly")}</p>
-            <p>- {t("promoModal:standard.plainStrings")}</p>
             <p>- {t("promoModal:standard.component")}</p>
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="promoModal" />
       </section>
     </>
   );

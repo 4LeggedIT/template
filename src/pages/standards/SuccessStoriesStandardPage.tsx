@@ -9,6 +9,7 @@ import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 
 // Demonstrates the "splitting by status" convention (see the Standard card below): `status` is a
 // site-owned field, not part of SuccessStoryItem itself — a real site's own extended story type
@@ -231,6 +232,8 @@ const STORY_STATUS_BADGES = {
             ))}
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="successStories" />
       </section>
     </>
   );

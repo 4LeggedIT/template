@@ -83,16 +83,12 @@
     "and": "y",
     "localArticleBefore": "Ejemplo de ruta de artículo local:",
     "localArticleLink": "Ejemplo de Artículo de Noticias",
-    "component": "Componente: `template/src/components/patterns/EventsNewsSection.tsx`",
-    "localizationLib": "Biblioteca de localización: `template/src/lib/localized-content.ts`"
+    "component": "Componente: `template/src/components/patterns/EventsNewsSection.tsx`"
   },
   "localization": {
-    "title": "Localización (sitios bilingües)",
     "items": [
-      "`EventsNewsSection`/`EventBanner` en sí mismos permanecen en `string` plano y de un solo idioma — no agregue campos localizados a los componentes compartidos.",
-      "Para el contenido real de eventos/noticias de un sitio bilingüe (con alternancia EN/ES), redacte cada campo traducible como `LocalizedText` (de `lib/localized-content.ts`): una cadena simple, o un registro en/es.",
-      "Mantenga un mapeador `resolve*Entry(entry, locale)` en los propios `data/events.ts`/`data/news-items.ts` del sitio que resuelva los campos `LocalizedText` a la forma `string` plana `EventsNewsEventEntry`/`EventsNewsArticleEntry` mediante `resolveText(value, locale)` — llámelo desde el componente de la página con `toContentLocale(i18n.resolvedLanguage)` antes de pasar `entries` a `EventsNewsSection`.",
-      "`EventBanner` acepta una prop opcional `locale` (string, por defecto `\"en-US\"`) para su visualización de fecha/hora con `Intl.DateTimeFormat`. En un sitio bilingüe, páselo `toIntlLocaleTag(toContentLocale(i18n.resolvedLanguage))` — de lo contrario, la fecha/hora del banner permanece formateada en inglés aunque el resto de la página esté en español."
+      "Escriba cada campo de un evento o noticia que lee el visitante (título, resumen, detalles, notas de ubicación, etiquetas de botones) una vez por idioma, y elija el idioma del visitante antes de entregar la lista a la sección. La sección nunca traduce nada por sí misma.",
+      "Entregue también al banner de eventos el idioma del visitante. Sin eso, las fechas y las horas siguen en inglés aunque el resto de la página esté en español."
     ]
   }
 }

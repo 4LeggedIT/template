@@ -26,5 +26,13 @@
       "`labels` overrides section copy (empty-state text, feed names) for i18n/site customization.",
       "Component: `template/src/components/patterns/AdoptablePetsSection.tsx`"
     ]
+  },
+  "localization": {
+    "items": [
+      "Write each pet's description once per language, and choose the visitor's language before giving the list to the section.",
+      "Pet details that come from a provider (breed, color, description) arrive in one language and are not translated for you.",
+      "The age calculated from a birthday is always in English. On a Spanish page, pass the age text yourself.",
+      "Pass the section's own text (empty message, button labels) in the visitor's language. The embedded provider listings stay in the provider's language."
+    ]
   }
 }

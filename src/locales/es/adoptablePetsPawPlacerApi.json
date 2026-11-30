@@ -32,5 +32,12 @@
       "Herramienta: `template/tools/animal-sync/`",
       "Datos: `template/src/data/examples/pawplacer-feed.ts`"
     ]
+  },
+  "localization": {
+    "items": [
+      "El texto de PawPlacer (raza, color, descripción) llega en un solo idioma y no se traduce automáticamente. Muéstrelo tal cual o escriba usted una descripción por idioma.",
+      "La edad calculada a partir de la fecha de nacimiento siempre está en inglés. En una página en español, entregue usted el texto de la edad.",
+      "Entregue los textos propios de la sección (mensaje de lista vacía, botón de solicitud) en el idioma del visitante."
+    ]
   }
 }

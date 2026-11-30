@@ -6,6 +6,7 @@ import SEOHead from "@/components/patterns/SEOHead";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 
 const CuratedLinksStandardPage = () => {
   const { t } = useTranslation(["curatedLinks", "common"]);
@@ -81,6 +82,8 @@ const CuratedLinksStandardPage = () => {
             ))}
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="curatedLinks" />
       </section>
     </>
   );

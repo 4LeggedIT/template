@@ -32,5 +32,12 @@
       "Componente: `template/src/components/patterns/AdoptablePetsSection.tsx`",
       "Datos: `template/src/data/adoptable-pets.ts`"
     ]
+  },
+  "localization": {
+    "items": [
+      "Escriba la descripción de cada mascota una vez por idioma, y elija el idioma del visitante antes de entregar la lista a la sección.",
+      "La edad calculada a partir de la fecha de nacimiento siempre está en inglés. En una página en español, entregue usted el texto de la edad.",
+      "Entregue los textos propios de la sección (mensaje de lista vacía, etiquetas de botones) en el idioma del visitante."
+    ]
   }
 }

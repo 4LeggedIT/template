@@ -32,9 +32,16 @@
       "La caducidad es obligatoria: cada aviso lleva un `reportedAtISO` (fecha ISO) requerido, y un aviso `missing` deja de mostrarse 60 días después (se oculta, nunca se borra; la entrada permanece en el archivo de datos). Las búsquedas suelen durar semanas, por eso el plazo es más largo que el de un avistamiento típico. Un sitio cambia el plazo de toda su lista con `expireAfterDays` (un número entero positivo; no se puede desactivar), y un aviso individual puede reemplazarlo con `expiresAt` (fecha ISO, se oculta después de ese día). Los avisos `found`/`archived` mostrados mediante `showFound`/`showArchived` no caducan.",
       "De forma predeterminada solo se muestran los avisos `missing`. Cuando un perro ya está en casa, cambie `status` a `found` en lugar de borrar la entrada; `found` y `archived` son opcionales mediante `showFound`/`showArchived` o `statusFilter`.",
       "Fuente: cuando exista la publicación original, defina `sourceUrl` (y opcionalmente `sourceName`, por ejemplo \"Facebook\") para que la tarjeta enlace a ella en una pestaña nueva. No hace falta un comentario `// Source:`; déjelo sin definir para no enlazar a ningún sitio.",
-      "Cada texto lo pasa quien usa el módulo. Guarde el texto bilingüe como `{ en, es }` en el archivo de datos y una fecha ISO que se formatea según el idioma al mostrarla.",
+      "Cada texto lo pasa quien usa el módulo.",
       "Cada aviso puede llevar cualquier cantidad de imágenes en `media` (un volante, fotos): una se muestra como imagen simple, y dos o más forman un carrusel con flechas y un contador (`MediaCarouselTile`). Al hacer clic en una imagen se abre a tamaño completo en una pestaña nueva, y las imágenes nunca se recortan.",
       "Componente: `template/src/components/patterns/MissingListingsSection.tsx`"
+    ]
+  },
+  "localization": {
+    "items": [
+      "Escriba cada aviso (descripción, zona) una vez por idioma, y elija el idioma del visitante antes de entregar los avisos a la sección.",
+      "Entregue las etiquetas de los campos, el título de la tarjeta y el mensaje de \"no hay avisos\" en el idioma del visitante.",
+      "Entregue el idioma del visitante para la fecha en que se reportó al perro; de lo contrario se muestra en inglés."
     ]
   }
 }

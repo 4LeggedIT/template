@@ -63,8 +63,14 @@
       "Los campos opcionales `omissionNoteText`/`omissionNoteLinkLabel`/`omissionNoteHref` muestran una línea discreta bajo la lista reconociendo que se pudo haber omitido un socio o que un dato quedó desactualizado, enlazando a la página `/contact` del sitio. Los tres deben estar definidos para que se muestre. Es intencionalmente más discreta que la tarjeta de CTA anterior — trata sobre socios existentes, no busca captar nuevos.",
       "`logoSrc` y `url` son ambos opcionales; la tarjeta se degrada correctamente a un tratamiento de solo nombre cuando aún no hay un logotipo disponible. Cuando se define `url`, el logotipo enlaza a ella (si existe un logotipo) y se omite el enlace de texto \"Visitar sitio web\" (una sola superficie de enlace es suficiente); el enlace de texto solo se renderiza como respaldo cuando hay `url` pero no `logoSrc`.",
       "`logoBackgroundClassName` es un color de fondo opcional (por ejemplo, `\"bg-slate-900\"`) para logotipos cuyo diseño necesita un fondo específico para seguir siendo legible — una marca clara o blanca desaparece en el fondo predeterminado de la tarjeta si no. Omítalo en logotipos que ya se vean bien tal cual; la mayoría no lo necesitará.",
-      "**Localización (sitios bilingües):** defina `src/data/partners.ts` como `partnerRecords: PartnerRecord[]` (el tipo exportado `Omit<Partner, \"name\" | \"description\">`) en lugar de `Partner[]` — `name`/`description` viven en el JSON de idioma, no en el archivo de datos. En la página, resuelva cada registro en un `Partner` completo con `t(\"items.\" + id + \".name\")`/`t(\"items.\" + id + \".description\")` (ruta de clave plana — los ítems se ubican directamente bajo `items`, no anidados bajo su categoría) antes de pasarlo al componente.",
       "Componente: `template/src/components/patterns/PartnersSection.tsx`"
+    ]
+  },
+  "localization": {
+    "items": [
+      "Escriba la descripción de cada aliado una vez por idioma. El nombre del aliado es el mismo en todos los idiomas.",
+      "Entregue el texto del botón \"Visitar sitio web\" y el del llamado a la acción en el idioma del visitante.",
+      "Los aliados se ordenan por el nombre que se muestra, así que el orden puede variar un poco entre idiomas."
     ]
   }
 }

@@ -6,6 +6,7 @@ import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 
 // Public posts used only as examples; swap for the site's own when copying this example.
 // Facebook: 4leggedIT's own post. Instagram and TikTok: public posts that pass the live checks
@@ -91,6 +92,8 @@ const SocialPostEmbedStandardPage = () => {
             ))}
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="socialPostEmbed" />
       </section>
     </>
   );

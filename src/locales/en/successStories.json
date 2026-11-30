@@ -81,5 +81,11 @@
       "A home-page teaser that needs to auto-rotate once it outgrows one row: build it from `components/ui/carousel.tsx`'s `autoPlay` prop directly rather than adding a carousel mode here — keeps this component's grid simple and the rotation behavior reusable outside this pattern too. See the live \"auto-rotating teaser\" example above.",
       "Component: `template/src/components/patterns/SuccessStoriesSection.tsx`"
     ]
+  },
+  "localization": {
+    "items": [
+      "Write each story's title and text once per language, and choose the visitor's language before giving the list to the section.",
+      "Pass the section's own text (\"Adopted\", \"Read story\" and the adoption line) in the visitor's language."
+    ]
   }
 }

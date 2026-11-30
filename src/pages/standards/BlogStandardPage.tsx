@@ -10,6 +10,7 @@ import { blogExampleCategories, blogExamplePosts } from "@/pages/examples/blogEx
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 
 const fullPost = blogExamplePosts.find((post) => post.slug === "maples-journey-home")!;
 const relatedPosts = getRelatedBlogPosts(blogExamplePosts, fullPost.slug);
@@ -100,6 +101,8 @@ const BlogStandardPage = () => {
             ))}
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="blog" />
       </section>
     </>
   );

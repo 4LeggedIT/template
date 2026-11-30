@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import AdoptablePetsSection from "@/components/patterns/AdoptablePetsSection";
 import StandardSnippet from "@/components/StandardSnippet";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { resolveLocalPets } from "@/data/adoptable-pets";
@@ -60,6 +61,8 @@ const AdoptablePetsLocalStandardPage = () => {
             ))}
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="adoptablePetsLocal" />
       </section>
     </>
   );

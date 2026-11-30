@@ -32,5 +32,12 @@
       "Tool: `template/tools/animal-sync/`",
       "Data: `template/src/data/examples/pawplacer-feed.ts`"
     ]
+  },
+  "localization": {
+    "items": [
+      "PawPlacer text (breed, color, description) arrives in one language and is not translated for you. Show it as it is, or write a description per language yourself.",
+      "The age calculated from a birthday is always in English. On a Spanish page, pass the age text yourself.",
+      "Pass the section's own text (empty message, apply button) in the visitor's language."
+    ]
   }
 }

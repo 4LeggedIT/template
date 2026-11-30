@@ -39,5 +39,11 @@
       ]
     },
     "component": "Component: `template/src/components/patterns/FaqAccordion.tsx`"
+  },
+  "localization": {
+    "items": [
+      "Write each question and answer once per language, and choose the visitor's language before giving the list to the page.",
+      "The search-engine data is built from the same list, so it follows the language shown. Do not build it from a different list."
+    ]
   }
 }

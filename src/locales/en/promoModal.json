@@ -23,7 +23,12 @@
     "dateWindow": "`startsAtIso`/`expiresAtIso` gate eligibility: not shown before its start date, never shown again once expired.",
     "dismiss": "Dismissal persists per promo id in localStorage (`${storageKeyPrefix}_${id}`), the same convention EventBanner uses — keyed to the promo's own `expiresAtIso`, so a dismissed promo only comes back if it's re-dated or replaced.",
     "homeOnly": "Home page only, same rule as EventBanner. Never also render it on other pages.",
-    "plainStrings": "Plain-string props only, no i18n inside the component — a bilingual site resolves `LocalizedText` to a plain string per language before building the `promos` array, same as every other shared pattern.",
     "component": "Component: `template/src/components/patterns/PromoModal.tsx`"
+  },
+  "localization": {
+    "items": [
+      "Write each promotion's headline, text and button label once per language, and choose the visitor's language before building the list of promotions.",
+      "Pass the default headline in the visitor's language too, so a promotion without its own headline is not shown in English."
+    ]
   }
 }

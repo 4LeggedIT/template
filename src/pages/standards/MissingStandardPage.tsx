@@ -8,6 +8,7 @@ import { toContentLocale } from "@/lib/localized-content";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 
 // Dated relative to today so the sample stays inside the default 60-day expiry and the snippet below matches it.
 
@@ -74,6 +75,8 @@ const MissingStandardPage = () => {
             ))}
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="missing" />
       </section>
     </>
   );

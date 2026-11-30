@@ -10,6 +10,7 @@ import { eventsNewsExampleEntries, getEventsNewsExampleEventBySlug } from "@/pag
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 
 const structuredPreviewEntries = eventsNewsExampleEntries.filter(
   (entry) => entry.id === "event-community-fundraiser",
@@ -180,20 +181,10 @@ const EventsNewsStandardPage = () => {
               </Link>
             </p>
             <p>- {t("eventsNews:standard.component")}</p>
-            <p>- {t("eventsNews:standard.localizationLib")}</p>
           </div>
         </CollapsibleSection>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("eventsNews:localization.title")}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 break-words text-sm text-muted-foreground">
-            {(t("eventsNews:localization.items", { returnObjects: true }) as string[]).map((item) => (
-              <p key={item}>- {item}</p>
-            ))}
-          </CardContent>
-        </Card>
+        <StandardLocalization ns="eventsNews" />
       </section>
     </>
   );

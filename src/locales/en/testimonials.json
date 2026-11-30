@@ -69,5 +69,13 @@
   "labels": {
     "ratingLabel": "Rated {rating} out of 5 stars",
     "readMoreLabel": "Read the full letter"
+  },
+  "localization": {
+    "items": [
+      "Write each quote in the language the person used, and record that language with it. Translate it for visitors reading in the other language.",
+      "When a quote is shown in a translation, add a short note saying so, so nobody thinks the person wrote those words. Leave the note off when the quote is shown as written.",
+      "Translate the person's role or title. Never translate their name.",
+      "Pass the star-rating description and the \"read more\" label in the visitor's language."
+    ]
   }
 }

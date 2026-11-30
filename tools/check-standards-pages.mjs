@@ -17,6 +17,19 @@ if (!fs.existsSync(pagesDir)) {
 }
 
 const failures = [];
+// "Localization" card (<StandardLocalization ns="..." />): required on the patterns that take text a visitor reads, and
+// bilingual guidance never lives in the Usage rules list (standards-page-contract.md, "Localization card rules").
+const localizationPages = new Set([
+  "EventsNewsStandardPage.tsx", "PartnersStandardPage.tsx", "MissingStandardPage.tsx", "PromoModalStandardPage.tsx",
+  "BlogStandardPage.tsx", "SuccessStoriesStandardPage.tsx", "TestimonialsStandardPage.tsx", "FaqStandardPage.tsx",
+  "AdoptablePetsStandardPage.tsx", "AdoptablePetsLocalStandardPage.tsx", "AdoptablePetsHybridStandardPage.tsx",
+  "AdoptablePetsPawPlacerApiStandardPage.tsx",
+  "CuratedLinksStandardPage.tsx", "SocialPostEmbedStandardPage.tsx",
+]);
+const readLocale = (lang, ns) => {
+  const file = path.join(projectRoot, "src", "locales", lang, `${ns}.json`);
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+};
 // "Requirements" card (<StandardFiles id="..." />): required on every pattern page, and every id must have a generated manifest.
 const manifestPath = path.join(projectRoot, "src", "data", "generated", "pattern-files.json");
 const manifests = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
@@ -26,6 +39,23 @@ for (const name of pages) {
   const source = fs.readFileSync(path.join(pagesDir, name), "utf8");
   if (!/<StandardSnippet\b[^>]*\bcode=/.test(source)) failures.push(`${name}: missing the Snippet section (<StandardSnippet code={...} />)`);
   if (!/:standard\.title"/.test(source)) failures.push(`${name}: missing the Standard rules card (t("<ns>:standard.title"))`);
+  const locNs = /<StandardLocalization\s+ns="([^"]+)"/.exec(source)?.[1];
+  if (localizationPages.has(name) && !locNs) failures.push(`${name}: missing the Localization card (<StandardLocalization ns="..." />)`);
+  const usageNs = /t\("([A-Za-z0-9]+):standard\.title"\)/.exec(source)?.[1];
+  for (const lang of ["en", "es"]) {
+    if (locNs) {
+      const items = readLocale(lang, locNs)?.localization?.items;
+      if (!Array.isArray(items) || !items.length) failures.push(`${name}: ${lang}/${locNs}.json has no localization.items`);
+    }
+    const rules = usageNs ? readLocale(lang, usageNs)?.standard?.items : null;
+    if (Array.isArray(rules) && rules.some((r) => /bilingual|biling|locali[sz]/i.test(r)))
+      failures.push(`${name}: ${lang}/${usageNs}.json standard.items mentions bilingual/localization; move it to localization.items`);
+  }
+  if (locNs) {
+    const en = readLocale("en", locNs)?.localization?.items?.length;
+    const es = readLocale("es", locNs)?.localization?.items?.length;
+    if (en !== es) failures.push(`${name}: localization.items has ${en} English and ${es} Spanish rules`);
+  }
   const filesId = /<StandardFiles\s+id="([^"]+)"/.exec(source)?.[1];
   if (!filesId) failures.push(`${name}: missing the Requirements card (<StandardFiles id="..." />)`);
   if (filesId && !manifests[filesId]) failures.push(`${name}: StandardFiles id "${filesId}" has no manifest (run npm run gen:pattern-files)`);

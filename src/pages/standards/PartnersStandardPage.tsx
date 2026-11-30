@@ -10,6 +10,7 @@ import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 
 const PartnersStandardPage = () => {
   const { t } = useTranslation(["partnersPattern", "common"]);
@@ -142,6 +143,8 @@ const PartnersStandardPage = () => {
             ))}
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="partnersPattern" />
       </section>
     </>
   );

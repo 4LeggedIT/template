@@ -26,5 +26,13 @@
       "`labels` sobrescribe el texto de la sección (texto de estado vacío, nombres de feed) para personalización de i18n/sitio.",
       "Componente: `template/src/components/patterns/AdoptablePetsSection.tsx`"
     ]
+  },
+  "localization": {
+    "items": [
+      "Escriba la descripción de cada mascota una vez por idioma, y elija el idioma del visitante antes de entregar la lista a la sección.",
+      "Los datos de una mascota que vienen de un proveedor (raza, color, descripción) llegan en un solo idioma y no se traducen automáticamente.",
+      "La edad calculada a partir de la fecha de nacimiento siempre está en inglés. En una página en español, entregue usted el texto de la edad.",
+      "Entregue los textos propios de la sección (mensaje de lista vacía, etiquetas de botones) en el idioma del visitante. Los listados incrustados del proveedor se quedan en el idioma del proveedor."
+    ]
   }
 }

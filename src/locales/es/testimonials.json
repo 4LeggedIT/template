@@ -69,5 +69,13 @@
   "labels": {
     "ratingLabel": "Valorado con {rating} de 5 estrellas",
     "readMoreLabel": "Leer la carta completa"
+  },
+  "localization": {
+    "items": [
+      "Escriba cada testimonio en el idioma que usó la persona y registre ese idioma junto con el texto. Tradúzcalo para los visitantes que leen en el otro idioma.",
+      "Cuando un testimonio se muestre traducido, agregue una nota breve que lo indique, para que nadie piense que la persona escribió esas palabras. No agregue la nota cuando el testimonio se muestre tal como se escribió.",
+      "Traduzca el cargo o la función de la persona. Nunca traduzca su nombre.",
+      "Entregue la descripción de la calificación con estrellas y la etiqueta de \"leer más\" en el idioma del visitante."
+    ]
   }
 }

@@ -56,5 +56,9 @@
     "data": "Datos que se deben proporcionar",
     "none": "No hay nada que permitir: este ejemplo no carga hosts de terceros.",
     "staticNote": "Todos los archivos de patrón son necesarios aunque el sitio use un solo modo, porque se importan de forma estática."
+  },
+  "localization": {
+    "title": "Localización",
+    "description": "Para sitios que muestran este patrón en más de un idioma. El componente compartido muestra el texto que recibe y nunca traduce; el sitio elige primero el idioma."
   }
 }

@@ -23,7 +23,12 @@
     "dateWindow": "`startsAtIso`/`expiresAtIso` controlan la elegibilidad: no se muestra antes de su fecha de inicio, y nunca se vuelve a mostrar una vez vencida.",
     "dismiss": "El descarte persiste por id de promoción en localStorage (`${storageKeyPrefix}_${id}`), la misma convención que usa EventBanner — vinculado a la propia `expiresAtIso` de la promoción, así que una promoción descartada solo reaparece si se le cambia la fecha o se reemplaza.",
     "homeOnly": "Solo en la página de inicio, la misma regla que EventBanner. Nunca renderizarlo también en otras páginas.",
-    "plainStrings": "Solo props de tipo string plano, sin i18n dentro del componente — un sitio bilingüe resuelve `LocalizedText` a un string plano por idioma antes de construir el arreglo `promos`, igual que cualquier otro patrón compartido.",
     "component": "Componente: `template/src/components/patterns/PromoModal.tsx`"
+  },
+  "localization": {
+    "items": [
+      "Escriba el titular, el texto y la etiqueta del botón de cada promoción una vez por idioma, y elija el idioma del visitante antes de armar la lista de promociones.",
+      "Entregue también el titular predeterminado en el idioma del visitante, para que una promoción sin titular propio no aparezca en inglés."
+    ]
   }
 }

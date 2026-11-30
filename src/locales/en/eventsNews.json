@@ -83,16 +83,12 @@
     "and": "and",
     "localArticleBefore": "Local article route example:",
     "localArticleLink": "News Article Example",
-    "component": "Component: `template/src/components/patterns/EventsNewsSection.tsx`",
-    "localizationLib": "Localization lib: `template/src/lib/localized-content.ts`"
+    "component": "Component: `template/src/components/patterns/EventsNewsSection.tsx`"
   },
   "localization": {
-    "title": "Localization (bilingual sites)",
     "items": [
-      "`EventsNewsSection`/`EventBanner` themselves stay plain-`string` and single-language — do not add localized fields to the shared components.",
-      "For a bilingual (EN/ES-toggle) site's real event/news content, author each translatable field as `LocalizedText` (from `lib/localized-content.ts`): a plain string, or an en/es record.",
-      "Keep a `resolve*Entry(entry, locale)` mapper in the site's own `data/events.ts`/`data/news-items.ts` that resolves `LocalizedText` fields down to the plain-`string` `EventsNewsEventEntry`/`EventsNewsArticleEntry` shape via `resolveText(value, locale)` — call it from the page component with `toContentLocale(i18n.resolvedLanguage)` before handing `entries` to `EventsNewsSection`.",
-      "`EventBanner` takes an optional `locale` prop (string, default `\"en-US\"`) for its `Intl.DateTimeFormat` date/time display. On a bilingual site, pass it `toIntlLocaleTag(toContentLocale(i18n.resolvedLanguage))` — otherwise the banner's date/time stays English-formatted even when the rest of the page is in Spanish."
+      "Write each event and news field a visitor reads (title, summary, details, location notes, button labels) once per language, and choose the visitor's language before giving the list to the section. The section never translates anything itself.",
+      "Pass the event banner the visitor's language as well. Without it the dates and times stay in English even when the rest of the page is in Spanish."
     ]
   }
 }

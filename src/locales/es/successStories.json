@@ -81,5 +81,11 @@
       "Para una vista previa en la página de inicio que necesite rotar automáticamente al superar una fila: constrúyala con la propiedad `autoPlay` de `components/ui/carousel.tsx` directamente, en lugar de agregar un modo carrusel aquí — mantiene este componente simple y el comportamiento de rotación reutilizable fuera de este patrón. Vea el ejemplo en vivo \"vista previa con rotación automática\" arriba.",
       "Componente: `template/src/components/patterns/SuccessStoriesSection.tsx`"
     ]
+  },
+  "localization": {
+    "items": [
+      "Escriba el título y el texto de cada historia una vez por idioma, y elija el idioma del visitante antes de entregar la lista a la sección.",
+      "Entregue los textos propios de la sección (\"Adoptado\", \"Leer historia\" y la línea de adopción) en el idioma del visitante."
+    ]
   }
 }

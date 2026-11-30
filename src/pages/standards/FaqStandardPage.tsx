@@ -10,6 +10,7 @@ import { faqItems, faqSections } from "@/data/faq";
 import { buildFaqJsonLd } from "@/lib/faq-json-ld";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 
 const FaqStandardPage = () => {
   const { t } = useTranslation(["faqPattern", "common"]);
@@ -69,6 +70,8 @@ const FaqStandardPage = () => {
             <p>- {t("faqPattern:standard.component")}</p>
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="faqPattern" />
       </section>
     </>
   );

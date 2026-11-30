@@ -47,5 +47,12 @@
       "El SEO (`SEOHead`/`StructuredData` — `CollectionPage` para la lista, `BlogPosting` para una publicación) y la generación de rutas de prerenderizado permanecen a nivel de página, igual que en cualquier otro patrón.",
       "Componente: `template/src/components/patterns/BlogSection.tsx` + `BlogPostDetail.tsx`"
     ]
+  },
+  "localization": {
+    "items": [
+      "Escriba cada artículo en un solo idioma. Mantenga un artículo por idioma y muestre solo el idioma del visitante, o escriba el título, el resumen y el contenido una vez por idioma en el mismo artículo.",
+      "Dé a cada categoría una etiqueta en cada idioma; las etiquetas y los filtros muestran esa etiqueta.",
+      "Entregue los textos propios de la sección y de la página del artículo (el filtro \"todos\", \"leer más\", \"destacado\", \"por\" y el enlace de regreso) en el idioma del visitante."
+    ]
   }
 }

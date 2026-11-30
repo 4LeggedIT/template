@@ -5,6 +5,7 @@ import { buildExampleSnippet } from "@/lib/example-snippet";
 import { Link } from "react-router-dom";
 import StandardSnippet from "@/components/StandardSnippet";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -75,6 +76,8 @@ const AdoptablePetsStandardPage = () => {
             ))}
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="adoptablePets" />
       </section>
     </>
   );

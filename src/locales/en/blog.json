@@ -47,5 +47,12 @@
       "SEO (`SEOHead`/`StructuredData` — `CollectionPage` for the list, `BlogPosting` for a post) and prerender route generation stay page-level, same as every other pattern.",
       "Component: `template/src/components/patterns/BlogSection.tsx` + `BlogPostDetail.tsx`"
     ]
+  },
+  "localization": {
+    "items": [
+      "Write each post in one language. Either keep a separate post per language and list only the visitor's language, or write the title, summary and body once per language on the same post.",
+      "Give each category a label in each language; the pills and filters show that label.",
+      "Pass the section's and the post page's own text (the \"all\" filter, \"read more\", \"featured\", \"by\" and the back link) in the visitor's language."
+    ]
   }
 }

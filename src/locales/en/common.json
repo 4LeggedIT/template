@@ -56,5 +56,9 @@
     "data": "Data to provide",
     "none": "Nothing to allow: this example loads no third-party hosts.",
     "staticNote": "All pattern files are required even when a site uses one mode, because they are imported statically."
+  },
+  "localization": {
+    "title": "Localization",
+    "description": "For sites that show this pattern in more than one language. The shared component shows the text it is given and never translates; the site chooses the language first."
   }
 }

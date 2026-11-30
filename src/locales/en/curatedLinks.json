@@ -24,11 +24,17 @@
       "Each card is one link (`target=\"_blank\"`, `rel=\"noopener noreferrer\"`) with a visible credit line (`sourceName`), an sr-only \"opens in a new tab\" note (`labels.opensInNewTab`).",
       "`summary` is one line written by the site, pointing at the original. Never paste or paraphrase at length from the source; do not quote beyond a short title.",
       "`href` goes through `safeContentUrl` and must be http(s). Anything else (`javascript:`, `mailto:`, a relative path) is dropped, and a section with no valid items renders nothing.",
-      "Optional `topic` (one plain-text label per link) turns on filter pills above the grid, like the blog's category pills: an \"All\" pill plus one pill per distinct topic, sorted A to Z, clicking one narrows the cards while keeping the caller's order. The row only appears with two or more distinct topics (or `showFilters={false}` to suppress it); localize the first pill with `labels.allLabel`. The page is fully readable without JS since the unfiltered view is what is prerendered.",
+      "Optional `topic` (one plain-text label per link) turns on filter pills above the grid, like the blog's category pills: an \"All\" pill plus one pill per distinct topic, sorted A to Z, clicking one narrows the cards while keeping the caller's order. The row only appears with two or more distinct topics (or `showFilters={false}` to suppress it); the \"All\" pill's text comes from `labels.allLabel`. The page is fully readable without JS since the unfiltered view is what is prerendered.",
       "Optional `timeNeeded` is display text for how long the original takes, shown with a clock icon like the blog's read time: `\"2 min read\"` for text, `\"13 min watch\"` for video. Use the blog's rule for text (about 200 words a minute, rounded, minimum 1 min) and the video's length rounded to the nearest minute (minimum 1 min). Check each original rather than guessing; omit the field when unknown.",
       "No images and no badges: nothing from the original is hosted or cropped here. The cards use the same 1/2/3-column grid and card styling as the blog list (`columns` defaults to 3). Order is the caller's; the pattern never sorts.",
       "Keep the data in its own file (e.g. `src/data/curated-links.ts`), not in `blog-posts.ts`, whose slugs generate prerendered routes. Add an inline `// Source:` comment per entry.",
       "Component: `template/src/components/patterns/CuratedLinksSection.tsx`"
+    ]
+  },
+  "localization": {
+    "items": [
+      "Write each link's title, description and topic once per language, and choose the visitor's language before giving the list to the section. The topic is the text on the filter pills.",
+      "Pass the section's own text (the \"All\" pill, \"opens in a new tab\" and the source prefix) in the visitor's language."
     ]
   }
 }

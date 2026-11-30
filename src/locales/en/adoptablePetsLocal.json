@@ -32,5 +32,12 @@
       "Component: `template/src/components/patterns/AdoptablePetsSection.tsx`",
       "Data: `template/src/data/adoptable-pets.ts`"
     ]
+  },
+  "localization": {
+    "items": [
+      "Write each pet's description once per language, and choose the visitor's language before giving the list to the section.",
+      "The age calculated from a birthday is always in English. On a Spanish page, pass the age text yourself.",
+      "Pass the section's own text (empty message, button labels) in the visitor's language."
+    ]
   }
 }

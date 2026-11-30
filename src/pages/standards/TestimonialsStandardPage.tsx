@@ -6,6 +6,7 @@ import TestimonialsSection, { type TestimonialItem } from "@/components/patterns
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import StandardLocalization from "@/components/standards/StandardLocalization";
 
 const TestimonialsStandardPage = () => {
   const { t } = useTranslation(["testimonials", "common"]);
@@ -135,6 +136,8 @@ const TestimonialsStandardPage = () => {
             ))}
           </div>
         </CollapsibleSection>
+
+        <StandardLocalization ns="testimonials" />
       </section>
     </>
   );
