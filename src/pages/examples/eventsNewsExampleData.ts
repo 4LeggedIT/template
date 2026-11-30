@@ -174,6 +174,7 @@ export const eventsNewsExampleEntries: EventsNewsEntry[] = [
     dateLabel: formatLongDateLabel(fundraiserDate),
     locationLabel: "Example City, ST",
     moreInfoUrl: "https://example.org/events/community-fundraiser-details",
+    moreInfoLabel: "See what we need",
     summary: "One-day yard sale supporting ongoing rescue operations: browse donated goods and help cover food, vet care and supplies.",
     contentBlocks: [
       {

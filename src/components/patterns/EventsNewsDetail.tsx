@@ -233,7 +233,7 @@ const EventsNewsDetail = ({
             external
             className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
           >
-            {resolvedLabels.moreInfo}
+            {(isEvent ? entry.moreInfoLabel?.trim() : undefined) || resolvedLabels.moreInfo}
             <ExternalLink className="h-3.5 w-3.5 opacity-70" />
           </ContentLink>
         ) : null}
@@ -246,7 +246,7 @@ const EventsNewsDetail = ({
             mapsUrl={mapsUrl ?? undefined}
             calendarUrl={calendarUrl ?? undefined}
             registration={registration}
-            moreInfo={moreInfoUrl ? { url: moreInfoUrl } : undefined}
+            moreInfo={moreInfoUrl ? { url: moreInfoUrl, label: isEvent ? entry.moreInfoLabel : undefined } : undefined}
             eventDetails={{ date: dateLabel, location: isEvent ? entry.locationLabel : undefined }}
             channels={isPastEvent ? [] : ["maps", "calendar", "whatsapp", "facebook", "copy-url", "copy-message"]}
             labels={{

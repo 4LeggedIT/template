@@ -47,4 +47,22 @@ describe("EventsNewsDetail event actions", () => {
     expect(screen.queryByRole("link", { name: "More info" })).not.toBeInTheDocument();
     expect(screen.queryByText("Share this event")).not.toBeInTheDocument();
   });
+
+  it("uses the event's own moreInfoLabel for the button, falling back to the default", () => {
+    const { unmount } = renderDetail({ ...entry("2099-06-06"), moreInfoLabel: "Shop the fundraiser" });
+    expect(screen.getByRole("link", { name: "Shop the fundraiser" })).toHaveAttribute("href", "https://example.org/details");
+    expect(screen.queryByRole("link", { name: "More info" })).not.toBeInTheDocument();
+    unmount();
+    renderDetail({ ...entry("2020-06-06"), moreInfoLabel: "Shop the fundraiser" });
+    expect(screen.getByRole("link", { name: "Shop the fundraiser" })).toBeInTheDocument();
+  });
+
+  it("uses the event's own registrationLabel for the button, falling back to Register", () => {
+    const { unmount } = renderDetail({ ...entry("2099-06-06"), registrationLabel: "Get tickets" });
+    expect(screen.getByRole("link", { name: /Get tickets/ })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Register/ })).not.toBeInTheDocument();
+    unmount();
+    renderDetail(entry("2099-06-06"));
+    expect(screen.getByRole("link", { name: /Register/ })).toBeInTheDocument();
+  });
 });

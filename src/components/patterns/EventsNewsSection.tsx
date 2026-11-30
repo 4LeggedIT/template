@@ -178,6 +178,8 @@ export type EventsNewsEventEntry = EventsNewsBaseEntry & {
   /** Per-event text for the registration button, e.g. "Get tickets" for a paid event. Falls back to `labels.register`. */
   registrationLabel?: string;
   moreInfoUrl?: string;
+  /** Per-event text for the More info button, e.g. "Shop the fundraiser". Falls back to `labels.moreInfo`. */
+  moreInfoLabel?: string;
   recurrence?: EventsNewsEventRecurrence;
   /** Per-occurrence image swap for recurring events — falls back to imageSrc/imageAlt/images when no entry matches the occurrence date. */
   imageOverrides?: EventsNewsImageOverride[];
@@ -474,7 +476,7 @@ const renderEntryCard = (
               triggerClassName="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
             >
               <>
-                {labels.register}
+                {entry.registrationLabel?.trim() || labels.register}
                 <ExternalLink className="h-3.5 w-3.5" />
               </>
             </FormEmbedModal>
@@ -485,7 +487,7 @@ const renderEntryCard = (
               external
               className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
             >
-              {labels.moreInfo}
+              {entry.moreInfoLabel?.trim() || labels.moreInfo}
               <ExternalLink className="h-3.5 w-3.5" />
             </ContentLink>
           ) : null}
@@ -500,7 +502,7 @@ const renderEntryCard = (
                 date: entry.dateLabel ?? formatFallbackDateLabel(entry, timeZone),
                 location: entry.locationLabel,
               }}
-              moreInfo={moreInfoUrl ? { url: moreInfoUrl } : undefined}
+              moreInfo={moreInfoUrl ? { url: moreInfoUrl, label: entry.moreInfoLabel } : undefined}
               registration={
                 registrationUrl && eventStatus !== "past"
                   ? {
