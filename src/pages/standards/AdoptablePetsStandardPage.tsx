@@ -11,10 +11,10 @@ import CollapsibleSection from "@/components/standards/CollapsibleSection";
 
 const modePages = [
   { key: "local", href: "/standards/adoptable-pets/local" },
-  { key: "petfinder", href: "/standards/adoptable-pets/petfinder" },
-  { key: "adoptAPet", href: "/standards/adoptable-pets/adopt-a-pet" },
-  { key: "getbuddy", href: "/standards/adoptable-pets/getbuddy" },
-  { key: "pawPlacer", href: "/standards/adoptable-pets/pawplacer" },
+  { key: "petfinderEmbed", href: "/standards/adoptable-pets/petfinder-embed" },
+  { key: "adoptAPetEmbed", href: "/standards/adoptable-pets/adopt-a-pet-embed" },
+  { key: "getbuddyEmbed", href: "/standards/adoptable-pets/getbuddy-embed" },
+  { key: "pawPlacerEmbed", href: "/standards/adoptable-pets/pawplacer-embed" },
   { key: "pawPlacerApi", href: "/standards/adoptable-pets/pawplacer-api" },
   { key: "hybrid", href: "/standards/adoptable-pets/hybrid" },
 ];

@@ -79,7 +79,7 @@ describe("AdoptablePetsSection local listings", () => {
   it("renders GetBuddy embed with organization id and species", () => {
     render(
       <AdoptablePetsSection
-        mode="getbuddy"
+        mode="getbuddy-embed"
         getBuddy={{ organizationId: "698df87638deec858362b42b", species: "dog" }}
       />,
     );

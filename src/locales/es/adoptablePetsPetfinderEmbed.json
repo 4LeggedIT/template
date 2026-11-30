@@ -1,11 +1,11 @@
 {
   "hero": {
-    "title": "Mascotas Adoptables — Petfinder",
+    "title": "Mascotas Adoptables — inserción de Petfinder",
     "description": "El propio widget en vivo de desplazamiento de mascotas de Petfinder, incrustado mediante el ID de la organización."
   },
   "breadcrumb": {
     "parent": "Mascotas Adoptables",
-    "current": "Petfinder"
+    "current": "Inserción de Petfinder"
   },
   "example": {
     "title": "Ejemplo",
@@ -18,11 +18,11 @@
   "standard": {
     "title": "Reglas de uso",
     "items": [
-      "Use `mode=\"petfinder\"` (o el componente independiente `PetfinderScrollerEmbed`) para renderizar el propio widget `pet-scroller` de Petfinder para uno o más `organizationIds`.",
+      "Use `mode=\"petfinder-embed\"` (o el componente independiente `PetfinderScrollerEmbed`) para renderizar el propio widget `pet-scroller` de Petfinder para uno o más `organizationIds`.",
       "`organizationIds` son el/los ID(s) de organización propios de Petfinder (por ejemplo, `CA542`) — se encuentran en el slug de la URL del perfil de Petfinder de la organización.",
       "La línea de enlace cruzado \"Or view all pets on...\" es la alternativa segura sin JS — proporcione siempre `adoptAPetUrl`/`getbuddyUrl`/`pawPlacerUrl` para las plataformas hermanas en las que la organización realmente esté presente, de modo que el contenido siga siendo accesible si el script del widget falla o JS no está disponible.",
       "La línea auxiliar estándar forma parte del adaptador (`Or view all pets on Petfinder`) — los enlaces cruzados a `adoptAPetUrl`/`getbuddyUrl`/`pawPlacerUrl` se muestran junto a ella automáticamente cuando esas props están configuradas.",
-      "Componente: `template/src/components/patterns/PetfinderScrollerEmbed.tsx`, integrado en `AdoptablePetsSection.tsx` como el modo `\"petfinder\"`."
+      "Componente: `template/src/components/patterns/PetfinderScrollerEmbed.tsx`, integrado en `AdoptablePetsSection.tsx` como el modo `\"petfinder-embed\"`."
     ]
   }
 }

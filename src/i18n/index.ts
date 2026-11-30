@@ -6,12 +6,12 @@ import enHome from "@/locales/en/home.json";
 import enErrors from "@/locales/en/errors.json";
 import enStandardsHome from "@/locales/en/standardsHome.json";
 import enAdoptablePets from "@/locales/en/adoptablePets.json";
-import enAdoptablePetsAdoptAPet from "@/locales/en/adoptablePetsAdoptAPet.json";
-import enAdoptablePetsGetBuddy from "@/locales/en/adoptablePetsGetBuddy.json";
+import enAdoptablePetsAdoptAPetEmbed from "@/locales/en/adoptablePetsAdoptAPetEmbed.json";
+import enAdoptablePetsGetBuddyEmbed from "@/locales/en/adoptablePetsGetBuddyEmbed.json";
 import enAdoptablePetsHybrid from "@/locales/en/adoptablePetsHybrid.json";
 import enAdoptablePetsLocal from "@/locales/en/adoptablePetsLocal.json";
-import enAdoptablePetsPetfinder from "@/locales/en/adoptablePetsPetfinder.json";
-import enAdoptablePetsPawPlacer from "@/locales/en/adoptablePetsPawPlacer.json";
+import enAdoptablePetsPetfinderEmbed from "@/locales/en/adoptablePetsPetfinderEmbed.json";
+import enAdoptablePetsPawPlacerEmbed from "@/locales/en/adoptablePetsPawPlacerEmbed.json";
 import enAdoptablePetsPawPlacerApi from "@/locales/en/adoptablePetsPawPlacerApi.json";
 import enDogSpotlight from "@/locales/en/dogSpotlight.json";
 import enEventsNews from "@/locales/en/eventsNews.json";
@@ -54,12 +54,12 @@ import esHome from "@/locales/es/home.json";
 import esErrors from "@/locales/es/errors.json";
 import esStandardsHome from "@/locales/es/standardsHome.json";
 import esAdoptablePets from "@/locales/es/adoptablePets.json";
-import esAdoptablePetsAdoptAPet from "@/locales/es/adoptablePetsAdoptAPet.json";
-import esAdoptablePetsGetBuddy from "@/locales/es/adoptablePetsGetBuddy.json";
+import esAdoptablePetsAdoptAPetEmbed from "@/locales/es/adoptablePetsAdoptAPetEmbed.json";
+import esAdoptablePetsGetBuddyEmbed from "@/locales/es/adoptablePetsGetBuddyEmbed.json";
 import esAdoptablePetsHybrid from "@/locales/es/adoptablePetsHybrid.json";
 import esAdoptablePetsLocal from "@/locales/es/adoptablePetsLocal.json";
-import esAdoptablePetsPetfinder from "@/locales/es/adoptablePetsPetfinder.json";
-import esAdoptablePetsPawPlacer from "@/locales/es/adoptablePetsPawPlacer.json";
+import esAdoptablePetsPetfinderEmbed from "@/locales/es/adoptablePetsPetfinderEmbed.json";
+import esAdoptablePetsPawPlacerEmbed from "@/locales/es/adoptablePetsPawPlacerEmbed.json";
 import esAdoptablePetsPawPlacerApi from "@/locales/es/adoptablePetsPawPlacerApi.json";
 import esDogSpotlight from "@/locales/es/dogSpotlight.json";
 import esEventsNews from "@/locales/es/eventsNews.json";
@@ -108,12 +108,12 @@ i18n.use(initReactI18next).init({
       errors: enErrors,
       standardsHome: enStandardsHome,
       adoptablePets: enAdoptablePets,
-      adoptablePetsAdoptAPet: enAdoptablePetsAdoptAPet,
-      adoptablePetsGetBuddy: enAdoptablePetsGetBuddy,
+      adoptablePetsAdoptAPetEmbed: enAdoptablePetsAdoptAPetEmbed,
+      adoptablePetsGetBuddyEmbed: enAdoptablePetsGetBuddyEmbed,
       adoptablePetsHybrid: enAdoptablePetsHybrid,
       adoptablePetsLocal: enAdoptablePetsLocal,
-      adoptablePetsPetfinder: enAdoptablePetsPetfinder,
-      adoptablePetsPawPlacer: enAdoptablePetsPawPlacer,
+      adoptablePetsPetfinderEmbed: enAdoptablePetsPetfinderEmbed,
+      adoptablePetsPawPlacerEmbed: enAdoptablePetsPawPlacerEmbed,
       adoptablePetsPawPlacerApi: enAdoptablePetsPawPlacerApi,
       dogSpotlight: enDogSpotlight,
       eventsNews: enEventsNews,
@@ -157,12 +157,12 @@ i18n.use(initReactI18next).init({
       errors: esErrors,
       standardsHome: esStandardsHome,
       adoptablePets: esAdoptablePets,
-      adoptablePetsAdoptAPet: esAdoptablePetsAdoptAPet,
-      adoptablePetsGetBuddy: esAdoptablePetsGetBuddy,
+      adoptablePetsAdoptAPetEmbed: esAdoptablePetsAdoptAPetEmbed,
+      adoptablePetsGetBuddyEmbed: esAdoptablePetsGetBuddyEmbed,
       adoptablePetsHybrid: esAdoptablePetsHybrid,
       adoptablePetsLocal: esAdoptablePetsLocal,
-      adoptablePetsPetfinder: esAdoptablePetsPetfinder,
-      adoptablePetsPawPlacer: esAdoptablePetsPawPlacer,
+      adoptablePetsPetfinderEmbed: esAdoptablePetsPetfinderEmbed,
+      adoptablePetsPawPlacerEmbed: esAdoptablePetsPawPlacerEmbed,
       adoptablePetsPawPlacerApi: esAdoptablePetsPawPlacerApi,
       dogSpotlight: esDogSpotlight,
       eventsNews: esEventsNews,
@@ -209,12 +209,12 @@ i18n.use(initReactI18next).init({
     "errors",
     "standardsHome",
     "adoptablePets",
-    "adoptablePetsAdoptAPet",
-    "adoptablePetsGetBuddy",
+    "adoptablePetsAdoptAPetEmbed",
+    "adoptablePetsGetBuddyEmbed",
     "adoptablePetsHybrid",
     "adoptablePetsLocal",
-    "adoptablePetsPetfinder",
-    "adoptablePetsPawPlacer",
+    "adoptablePetsPetfinderEmbed",
+    "adoptablePetsPawPlacerEmbed",
     "adoptablePetsPawPlacerApi",
     "dogSpotlight",
     "eventsNews",

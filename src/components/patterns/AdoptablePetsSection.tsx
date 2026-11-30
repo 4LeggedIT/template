@@ -29,7 +29,7 @@ export type AdoptablePetsSectionLabels = PetCardLabels & {
 type AdoptablePetsSectionProps = {
   title?: string;
   description?: string;
-  mode: "petfinder" | "adoptapet" | "getbuddy" | "pawplacer" | "local" | "hybrid";
+  mode: "petfinder-embed" | "adoptapet-embed" | "getbuddy-embed" | "pawplacer-embed" | "local" | "hybrid";
   className?: string;
   localPets?: AdoptablePetLocalItem[];
   localSort?: "name_asc" | "urgency" | "none";
@@ -172,10 +172,10 @@ const AdoptablePetsSection = ({
   } = labels;
 
   const showLocal = mode === "local" || mode === "hybrid";
-  const showPetfinder = !headless && (mode === "petfinder" || mode === "hybrid");
-  const showAdoptAPet = !headless && (mode === "adoptapet" || mode === "hybrid");
-  const showGetBuddy = !headless && (mode === "getbuddy" || mode === "hybrid");
-  const showPawPlacer = !headless && (mode === "pawplacer" || mode === "hybrid");
+  const showPetfinder = !headless && (mode === "petfinder-embed" || mode === "hybrid");
+  const showAdoptAPet = !headless && (mode === "adoptapet-embed" || mode === "hybrid");
+  const showGetBuddy = !headless && (mode === "getbuddy-embed" || mode === "hybrid");
+  const showPawPlacer = !headless && (mode === "pawplacer-embed" || mode === "hybrid");
 
   const getBuddyEmbedUrl = (() => {
     if (!getBuddy) return null;

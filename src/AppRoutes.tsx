@@ -5,9 +5,9 @@ import NotFound from "@/pages/NotFound";
 import Oops from "@/pages/Oops";
 import AdoptablePetsStandardPage from "@/pages/standards/AdoptablePetsStandardPage";
 import AdoptablePetsLocalStandardPage from "@/pages/standards/AdoptablePetsLocalStandardPage";
-import AdoptablePetsPetfinderStandardPage from "@/pages/standards/AdoptablePetsPetfinderStandardPage";
-import AdoptablePetsAdoptAPetStandardPage from "@/pages/standards/AdoptablePetsAdoptAPetStandardPage";
-import AdoptablePetsGetBuddyStandardPage from "@/pages/standards/AdoptablePetsGetBuddyStandardPage";
+import AdoptablePetsPetfinderEmbedStandardPage from "@/pages/standards/AdoptablePetsPetfinderEmbedStandardPage";
+import AdoptablePetsAdoptAPetEmbedStandardPage from "@/pages/standards/AdoptablePetsAdoptAPetEmbedStandardPage";
+import AdoptablePetsGetBuddyEmbedStandardPage from "@/pages/standards/AdoptablePetsGetBuddyEmbedStandardPage";
 import AdoptablePetsHybridStandardPage from "@/pages/standards/AdoptablePetsHybridStandardPage";
 import EventsNewsStandardPage from "@/pages/standards/EventsNewsStandardPage";
 import NewsHighlightStandardPage from "@/pages/standards/NewsHighlightStandardPage";
@@ -17,7 +17,7 @@ import MemorialSectionStandardPage from "@/pages/standards/MemorialSectionStanda
 import PromoModalStandardPage from "@/pages/standards/PromoModalStandardPage";
 import CuratedLinksStandardPage from "@/pages/standards/CuratedLinksStandardPage";
 import SocialPostEmbedStandardPage from "@/pages/standards/SocialPostEmbedStandardPage";
-import AdoptablePetsPawPlacerStandardPage from "@/pages/standards/AdoptablePetsPawPlacerStandardPage";
+import AdoptablePetsPawPlacerEmbedStandardPage from "@/pages/standards/AdoptablePetsPawPlacerEmbedStandardPage";
 import AdoptablePetsPawPlacerApiStandardPage from "@/pages/standards/AdoptablePetsPawPlacerApiStandardPage";
 import FaqStandardPage from "@/pages/standards/FaqStandardPage";
 import FoundStandardPage from "@/pages/standards/FoundStandardPage";
@@ -112,9 +112,9 @@ const AppRoutes = () => {
         <Route path="/standards" element={<TemplateStandardsHomePage />} />
         <Route path="/standards/adoptable-pets" element={<AdoptablePetsStandardPage />} />
         <Route path="/standards/adoptable-pets/local" element={<AdoptablePetsLocalStandardPage />} />
-        <Route path="/standards/adoptable-pets/petfinder" element={<AdoptablePetsPetfinderStandardPage />} />
-        <Route path="/standards/adoptable-pets/adopt-a-pet" element={<AdoptablePetsAdoptAPetStandardPage />} />
-        <Route path="/standards/adoptable-pets/getbuddy" element={<AdoptablePetsGetBuddyStandardPage />} />
+        <Route path="/standards/adoptable-pets/petfinder-embed" element={<AdoptablePetsPetfinderEmbedStandardPage />} />
+        <Route path="/standards/adoptable-pets/adopt-a-pet-embed" element={<AdoptablePetsAdoptAPetEmbedStandardPage />} />
+        <Route path="/standards/adoptable-pets/getbuddy-embed" element={<AdoptablePetsGetBuddyEmbedStandardPage />} />
         <Route path="/standards/adoptable-pets/hybrid" element={<AdoptablePetsHybridStandardPage />} />
         <Route path="/standards/events-news" element={<EventsNewsStandardPage />} />
         <Route path="/standards/news-highlight" element={<NewsHighlightStandardPage />} />
@@ -124,7 +124,7 @@ const AppRoutes = () => {
         <Route path="/standards/promo-modal" element={<PromoModalStandardPage />} />
         <Route path="/standards/curated-links" element={<CuratedLinksStandardPage />} />
         <Route path="/standards/social-post-embed" element={<SocialPostEmbedStandardPage />} />
-        <Route path="/standards/adoptable-pets/pawplacer" element={<AdoptablePetsPawPlacerStandardPage />} />
+        <Route path="/standards/adoptable-pets/pawplacer-embed" element={<AdoptablePetsPawPlacerEmbedStandardPage />} />
         <Route path="/standards/adoptable-pets/pawplacer-api" element={<AdoptablePetsPawPlacerApiStandardPage />} />
         <Route path="/standards/faq" element={<FaqStandardPage />} />
         <Route path="/standards/found" element={<FoundStandardPage />} />

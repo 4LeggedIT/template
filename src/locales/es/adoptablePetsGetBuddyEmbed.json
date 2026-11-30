@@ -1,11 +1,11 @@
 {
   "hero": {
-    "title": "Mascotas Adoptables — GetBuddy",
+    "title": "Mascotas Adoptables — inserción de GetBuddy",
     "description": "El iframe de listados incrustable de GetBuddy, vinculado a un ID de organización."
   },
   "breadcrumb": {
     "parent": "Mascotas Adoptables",
-    "current": "GetBuddy"
+    "current": "Inserción de GetBuddy"
   },
   "example": {
     "title": "Ejemplo",
@@ -21,12 +21,12 @@
   "standard": {
     "title": "Reglas de uso",
     "items": [
-      "Use `mode=\"getbuddy\"` (o el componente independiente `GetBuddyEmbed`) para un sitio cuyos listados se gestionan en GetBuddy.",
+      "Use `mode=\"getbuddy-embed\"` (o el componente independiente `GetBuddyEmbed`) para un sitio cuyos listados se gestionan en GetBuddy.",
       "`organizationId` es el ID de organización propio de GetBuddy — se encuentra en la URL de la página del refugio de la organización en GetBuddy.",
       "`species` filtra la inserción (por ejemplo, `\"dog\"`); `iframeHeight` fija la altura de la ventana de la inserción (600px por defecto, nunca más del 80% de la altura de la pantalla; la inserción de GetBuddy no tiene paginación y lista todos los animales, por eso es una ventana con desplazamiento) montado, `showIframe=false` renderiza solo el enlace de salida.",
       "`listingsUrl` (opcional) es la propia página del refugio de la organización en GetBuddy — se usa para el enlace \"Or view all pets on GetBuddy\" y como destino de alternativa sin JS.",
       "La línea auxiliar estándar forma parte del adaptador (`Or view all pets on GetBuddy`) — los enlaces cruzados a `petfinderUrl`/`adoptAPetUrl`/`pawPlacerUrl` se muestran junto a ella automáticamente cuando esas props están configuradas.",
-      "Componente: `template/src/components/patterns/GetBuddyEmbed.tsx`, integrado en `AdoptablePetsSection.tsx` como el modo `\"getbuddy\"`."
+      "Componente: `template/src/components/patterns/GetBuddyEmbed.tsx`, integrado en `AdoptablePetsSection.tsx` como el modo `\"getbuddy-embed\"`."
     ]
   }
 }

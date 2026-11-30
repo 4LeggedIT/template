@@ -1,11 +1,11 @@
 {
   "hero": {
-    "title": "Adoptable Pets — GetBuddy",
+    "title": "Adoptable Pets — GetBuddy embed",
     "description": "GetBuddy's embeddable listings iframe, keyed off an organization ID."
   },
   "breadcrumb": {
     "parent": "Adoptable Pets",
-    "current": "GetBuddy"
+    "current": "GetBuddy embed"
   },
   "example": {
     "title": "Example",
@@ -21,12 +21,12 @@
   "standard": {
     "title": "Usage rules",
     "items": [
-      "Use `mode=\"getbuddy\"` (or the standalone `GetBuddyEmbed`) for a site whose listings are managed on GetBuddy.",
+      "Use `mode=\"getbuddy-embed\"` (or the standalone `GetBuddyEmbed`) for a site whose listings are managed on GetBuddy.",
       "`organizationId` is GetBuddy's own org ID — found in the org's GetBuddy shelter page URL.",
       "`species` filters the embed (e.g. `\"dog\"`); `iframeHeight` sets the embed window's height (default 600px, never more than 80% of the viewport; GetBuddy's embed has no pagination and lists every animal, so this is a scroll window), `showIframe=false` renders link-out only.",
       "`listingsUrl` (optional) is the org's own GetBuddy shelter page — used for the \"Or view all pets on GetBuddy\" link and as the no-JS fallback destination.",
       "Standard helper line is part of the adapter (`Or view all pets on GetBuddy`) — cross-links to `petfinderUrl`/`adoptAPetUrl`/`pawPlacerUrl` render alongside it automatically when those props are set.",
-      "Component: `template/src/components/patterns/GetBuddyEmbed.tsx`, wired into `AdoptablePetsSection.tsx` as mode `\"getbuddy\"`."
+      "Component: `template/src/components/patterns/GetBuddyEmbed.tsx`, wired into `AdoptablePetsSection.tsx` as mode `\"getbuddy-embed\"`."
     ]
   }
 }

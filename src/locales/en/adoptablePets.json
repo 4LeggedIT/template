@@ -1,15 +1,15 @@
 {
   "hero": {
     "title": "Adoptable pets pattern",
-    "description": "One module for local listings and provider adapters (petfinder, adoptapet, getbuddy, pawplacer) — pick a mode per site, or combine them with hybrid. Each mode has its own dedicated page with a live example."
+    "description": "One module for local listings and provider adapters (petfinder-embed, adopt-a-pet-embed, getbuddy-embed, pawplacer-embed) — pick a mode per site, or combine them with hybrid. Local mode can also show a feed generated from PawPlacer's API, with no embed script. Each option has its own dedicated page with a live example."
   },
   "breadcrumb": "Adoptable Pets Pattern",
   "modes": {
     "local": { "title": "Local", "description": "Pets managed directly in a site's own data file, no external provider needed." },
-    "petfinder": { "title": "Petfinder", "description": "Petfinder's own live pet-scroller widget, embedded via organization ID." },
-    "adoptAPet": { "title": "Adopt-a-Pet", "description": "Links out to an org's Adopt-a-Pet shelter page, with fallback preview cards." },
-    "getbuddy": { "title": "GetBuddy", "description": "GetBuddy's embeddable listings iframe, keyed off an organization ID." },
-    "pawPlacer": { "title": "PawPlacer embed", "description": "PawPlacer's own live embed widget, keyed off an organization ID — has its own dedicated pattern page." },
+    "petfinderEmbed": { "title": "Petfinder embed", "description": "Petfinder's own live pet-scroller widget, embedded via organization ID." },
+    "adoptAPetEmbed": { "title": "Adopt-a-Pet embed", "description": "Links out to an org's Adopt-a-Pet shelter page, with fallback preview cards." },
+    "getbuddyEmbed": { "title": "GetBuddy embed", "description": "GetBuddy's embeddable listings iframe, keyed off an organization ID." },
+    "pawPlacerEmbed": { "title": "PawPlacer embed", "description": "PawPlacer's own live embed widget, keyed off an organization ID — has its own dedicated pattern page." },
     "pawPlacerApi": { "title": "PawPlacer feed", "description": "PawPlacer's animals shown as the site's own cards, generated at build time from PawPlacer's API, with no embed script." },
     "hybrid": { "title": "Hybrid", "description": "Local listings shown alongside one or more provider adapters at once." }
   },
@@ -17,7 +17,7 @@
     "title": "Usage rules",
     "items": [
       "Use `AdoptablePetsSection` as the single public adoptable-pets shell.",
-      "Supported modes: `local`, `petfinder`, `adoptapet`, `getbuddy`, `pawplacer`, and `hybrid` — see the dedicated page above for each mode's own example and rules.",
+      "Supported modes: `local`, `petfinder-embed`, `adoptapet-embed`, `getbuddy-embed`, `pawplacer-embed`, and `hybrid` — see the dedicated page above for each mode's own example and rules. A feed generated from PawPlacer's API is shown with `local` and has its own page too.",
       "Keep provider configuration in adapter props, not page-local embed logic.",
       "Always provide provider fallbacks (links/cards) so content is usable without JS.",
       "Keep provider fallback text in the adapter component only (no page-level duplicates).",

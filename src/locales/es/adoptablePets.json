@@ -1,15 +1,15 @@
 {
   "hero": {
     "title": "Patrón de mascotas adoptables",
-    "description": "Un solo módulo para listados locales y adaptadores de proveedores (petfinder, adoptapet, getbuddy, pawplacer) — elija un modo por sitio, o combínelos con hybrid. Cada modo tiene su propia página dedicada con un ejemplo en vivo."
+    "description": "Un solo módulo para listados locales y adaptadores de proveedores (petfinder-embed, adopt-a-pet-embed, getbuddy-embed, pawplacer-embed) — elija un modo por sitio, o combínelos con hybrid. El modo local también puede mostrar un feed generado desde la API de PawPlacer, sin script de inserción. Cada opción tiene su propia página dedicada con un ejemplo en vivo."
   },
   "breadcrumb": "Patrón de Mascotas Adoptables",
   "modes": {
     "local": { "title": "Local", "description": "Mascotas gestionadas directamente en el archivo de datos propio del sitio, sin necesidad de un proveedor externo." },
-    "petfinder": { "title": "Petfinder", "description": "El propio widget en vivo de desplazamiento de mascotas de Petfinder, incrustado mediante el ID de la organización." },
-    "adoptAPet": { "title": "Adopt-a-Pet", "description": "Enlaza a la página del refugio de la organización en Adopt-a-Pet, con tarjetas de vista previa de respaldo." },
-    "getbuddy": { "title": "GetBuddy", "description": "El iframe de listados incrustable de GetBuddy, vinculado a un ID de organización." },
-    "pawPlacer": { "title": "Inserción de PawPlacer", "description": "El propio widget de inserción en vivo de PawPlacer, vinculado a un ID de organización — tiene su propia página de patrón dedicada." },
+    "petfinderEmbed": { "title": "Inserción de Petfinder", "description": "El propio widget en vivo de desplazamiento de mascotas de Petfinder, incrustado mediante el ID de la organización." },
+    "adoptAPetEmbed": { "title": "Inserción de Adopt-a-Pet", "description": "Enlaza a la página del refugio de la organización en Adopt-a-Pet, con tarjetas de vista previa de respaldo." },
+    "getbuddyEmbed": { "title": "Inserción de GetBuddy", "description": "El iframe de listados incrustable de GetBuddy, vinculado a un ID de organización." },
+    "pawPlacerEmbed": { "title": "Inserción de PawPlacer", "description": "El propio widget de inserción en vivo de PawPlacer, vinculado a un ID de organización — tiene su propia página de patrón dedicada." },
     "pawPlacerApi": { "title": "Feed de PawPlacer", "description": "Los animales de PawPlacer mostrados como tarjetas propias del sitio, generadas en la compilación desde la API de PawPlacer, sin script de inserción." },
     "hybrid": { "title": "Híbrido", "description": "Listados locales mostrados junto con uno o más adaptadores de proveedor a la vez." }
   },
@@ -17,7 +17,7 @@
     "title": "Reglas de uso",
     "items": [
       "Use `AdoptablePetsSection` como la única estructura pública de mascotas adoptables.",
-      "Modos admitidos: `local`, `petfinder`, `adoptapet`, `getbuddy`, `pawplacer` y `hybrid` — consulte la página dedicada de arriba para ver el ejemplo y las reglas propias de cada modo.",
+      "Modos admitidos: `local`, `petfinder-embed`, `adoptapet-embed`, `getbuddy-embed`, `pawplacer-embed` y `hybrid` — consulte la página dedicada de arriba para ver el ejemplo y las reglas propias de cada modo. Un feed generado desde la API de PawPlacer se muestra con `local` y también tiene su propia página.",
       "Mantenga la configuración del proveedor en las props del adaptador, no en lógica de inserción específica de la página.",
       "Proporcione siempre alternativas de proveedor (enlaces/tarjetas) para que el contenido sea utilizable sin JS.",
       "Mantenga el texto de alternativa del proveedor solo en el componente adaptador (sin duplicados a nivel de página).",

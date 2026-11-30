@@ -12,13 +12,13 @@ import {
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 
-const AdoptablePetsPetfinderStandardPage = () => {
-  const { t } = useTranslation(["adoptablePetsPetfinder", "common"]);
+const AdoptablePetsPetfinderEmbedStandardPage = () => {
+  const { t } = useTranslation(["adoptablePetsPetfinderEmbed", "common"]);
 
   const snippetExample = buildExampleSnippet({
     component: "AdoptablePetsSection",
     props: {
-      mode: "petfinder",
+      mode: "petfinder-embed",
       petfinder: { organizationIds: [AFV_PETFINDER_ORG_ID], petfinderUrl: AFV_PETFINDER_URL, adoptAPetUrl: AFV_ADOPT_A_PET_URL, getbuddyUrl: AFV_GETBUDDY_URL },
     },
   });
@@ -26,44 +26,44 @@ const AdoptablePetsPetfinderStandardPage = () => {
   return (
     <>
       <SEOHead
-        title="Adoptable Pets — Petfinder"
-        canonicalPath="/standards/adoptable-pets/petfinder"
+        title="Adoptable Pets — Petfinder embed"
+        canonicalPath="/standards/adoptable-pets/petfinder-embed"
         description="AdoptablePetsSection in petfinder mode: Petfinder's own pet-scroller widget, keyed off an organization ID."
       />
       <PageHero
         eyebrow={t("common:nav.standards")}
-        title={t("adoptablePetsPetfinder:hero.title")}
-        description={t("adoptablePetsPetfinder:hero.description")}
+        title={t("adoptablePetsPetfinderEmbed:hero.title")}
+        description={t("adoptablePetsPetfinderEmbed:hero.description")}
         breadcrumbs={[
           { label: t("common:nav.home"), href: "/" },
           { label: t("common:nav.standards") },
-          { label: t("adoptablePetsPetfinder:breadcrumb.parent"), href: "/standards/adoptable-pets" },
-          { label: t("adoptablePetsPetfinder:breadcrumb.current") },
+          { label: t("adoptablePetsPetfinderEmbed:breadcrumb.parent"), href: "/standards/adoptable-pets" },
+          { label: t("adoptablePetsPetfinderEmbed:breadcrumb.current") },
         ]}
       />
 
       <section className="container space-y-10 px-4 py-10">
         <div className="space-y-3">
-          <h2 className="text-lg font-semibold">{t("adoptablePetsPetfinder:example.title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("adoptablePetsPetfinder:example.description")}</p>
-          <p className="text-sm text-muted-foreground">{t("adoptablePetsPetfinder:disclosure")}</p>
+          <h2 className="text-lg font-semibold">{t("adoptablePetsPetfinderEmbed:example.title")}</h2>
+          <p className="text-sm text-muted-foreground">{t("adoptablePetsPetfinderEmbed:example.description")}</p>
+          <p className="text-sm text-muted-foreground">{t("adoptablePetsPetfinderEmbed:disclosure")}</p>
           <AdoptablePetsSection
-            mode="petfinder"
+            mode="petfinder-embed"
             petfinder={{
               organizationIds: [AFV_PETFINDER_ORG_ID],
               petfinderUrl: AFV_PETFINDER_URL,
               adoptAPetUrl: AFV_ADOPT_A_PET_URL,
               getbuddyUrl: AFV_GETBUDDY_URL,
             }}
-            footerCta={{ label: t("adoptablePetsPetfinder:footerCta.label"), href: "https://example.org/forms/adopt", external: true }}
+            footerCta={{ label: t("adoptablePetsPetfinderEmbed:footerCta.label"), href: "https://example.org/forms/adopt", external: true }}
           />
         </div>
 
         <StandardSnippet code={snippetExample} />
 
-        <CollapsibleSection card title={t("adoptablePetsPetfinder:standard.title")}>
+        <CollapsibleSection card title={t("adoptablePetsPetfinderEmbed:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">
-            {(t("adoptablePetsPetfinder:standard.items", { returnObjects: true }) as string[]).map((item) => (
+            {(t("adoptablePetsPetfinderEmbed:standard.items", { returnObjects: true }) as string[]).map((item) => (
               <p key={item}>- {item}</p>
             ))}
           </div>
@@ -73,4 +73,4 @@ const AdoptablePetsPetfinderStandardPage = () => {
   );
 };
 
-export default AdoptablePetsPetfinderStandardPage;
+export default AdoptablePetsPetfinderEmbedStandardPage;

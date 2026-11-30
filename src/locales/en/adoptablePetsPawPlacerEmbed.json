@@ -21,7 +21,7 @@
       "On the client, lazily injects PawPlacer's `embed/component` script (once per page, shared across multiple instances) and calls their global `embedPawPlacerComponent('pets', organizationId, targetId, options)`. The mount target uses a generated unique DOM id (`useId()`-based) so multiple instances never collide.",
       "`listingsUrl` defaults to `https://www.pawplacer.com/shelters/{organizationId}` — PawPlacer's equivalent of a Petfinder org profile page or an Adopt-a-Pet shelter page. Override only if the org's real listings page differs from that pattern.",
       "Cross-links to `petfinderUrl` / `adoptAPetUrl` / `getbuddyUrl` render as \"Or view all pets on X, Y, or Z.\" — the same sentence structure already used by `PetfinderScrollerEmbed`, `AdoptAPetEmbed`, and `GetBuddyEmbed`, which all accept a `pawPlacerUrl` in return, so every adoptable-pets embed can cross-link to every other one.",
-      "Wired into `AdoptablePetsSection` as mode `\"pawplacer\"` (and as one of the feeds shown in `\"hybrid\"` mode), matching how `getbuddy` is wired.",
+      "Wired into `AdoptablePetsSection` as mode `\"pawplacer-embed\"` (and as one of the feeds shown in `\"hybrid\"` mode), matching how `getbuddy-embed` is wired.",
       "Component: `template/src/components/patterns/PawPlacerEmbed.tsx`"
     ]
   }
