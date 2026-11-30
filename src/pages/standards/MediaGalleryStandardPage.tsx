@@ -8,6 +8,7 @@ import { buildExampleSnippet } from "@/lib/example-snippet";
 import { exampleImages } from "@/data/examples/images";
 import { exampleVideos } from "@/data/examples/videos";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const MediaGalleryStandardPage = () => {
   const { t } = useTranslation(["mediaGallery", "common"]);
@@ -171,6 +172,8 @@ const MediaGalleryStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="media-gallery" />
 
         <CollapsibleSection card title={t("mediaGallery:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

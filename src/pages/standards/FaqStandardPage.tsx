@@ -9,6 +9,7 @@ import ExampleBlock from "@/components/standards/ExampleBlock";
 import { faqItems, faqSections } from "@/data/faq";
 import { buildFaqJsonLd } from "@/lib/faq-json-ld";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const FaqStandardPage = () => {
   const { t } = useTranslation(["faqPattern", "common"]);
@@ -52,6 +53,8 @@ const FaqStandardPage = () => {
         </ExampleBlock>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="faq" />
 
         <CollapsibleSection card title={t("faqPattern:standard.title")}>
           <div className="space-y-4 break-words text-sm text-muted-foreground">

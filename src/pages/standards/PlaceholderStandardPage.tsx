@@ -13,6 +13,7 @@ import Placeholder from "@/components/patterns/Placeholder";
 import PlaceholderSection from "@/components/patterns/PlaceholderSection";
 import SEOHead from "@/components/patterns/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const snippetExample = `import Placeholder from "@/components/patterns/Placeholder";
 import PlaceholderSection from "@/components/patterns/PlaceholderSection";
@@ -97,6 +98,8 @@ const PlaceholderStandardPage = () => {
         </Card>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="placeholder" />
 
         <CollapsibleSection card title={t("placeholder:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">{list("placeholder:standard.items")}</div>

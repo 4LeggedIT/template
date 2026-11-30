@@ -6,6 +6,7 @@ import SEOHead from "@/components/patterns/SEOHead";
 import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const PHOTOS = [
   exampleImages.atlas,
@@ -76,6 +77,8 @@ const MediaCarouselTileStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="media-carousel-tile" />
 
         <CollapsibleSection card title={t("mediaCarouselTile:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

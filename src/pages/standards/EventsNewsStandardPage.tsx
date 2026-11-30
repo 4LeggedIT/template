@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { eventsNewsExampleEntries, getEventsNewsExampleEventBySlug } from "@/pages/examples/eventsNewsExampleData";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const structuredPreviewEntries = eventsNewsExampleEntries.filter(
   (entry) => entry.id === "event-community-fundraiser",
@@ -130,6 +131,8 @@ const EventsNewsStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="events-news" />
 
         <CollapsibleSection card title={t("eventsNews:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

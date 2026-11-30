@@ -1,171 +1,8 @@
 {
-  "adoptable-pets": {
-    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
-    "files": {
-      "patterns": [
-        "src/components/patterns/AdoptAPetEmbed.tsx",
-        "src/components/patterns/AdoptablePetsSection.tsx",
-        "src/components/patterns/ContentLink.tsx",
-        "src/components/patterns/GetBuddyEmbed.tsx",
-        "src/components/patterns/PawPlacerEmbed.tsx",
-        "src/components/patterns/PetCard.tsx",
-        "src/components/patterns/PetfinderScrollerEmbed.tsx",
-        "src/components/patterns/petfinder-url.ts"
-      ],
-      "ui": [
-        "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
-      ],
-      "lib": [
-        "src/lib/pet-age.ts",
-        "src/lib/pet-expiry.ts",
-        "src/lib/safe-url.ts",
-        "src/lib/utils.ts"
-      ],
-      "types": [],
-      "other": []
-    },
-    "tools": [],
-    "packages": [
-      "@radix-ui/react-slot",
-      "class-variance-authority",
-      "clsx",
-      "lucide-react",
-      "react",
-      "react-helmet-async",
-      "react-router-dom",
-      "tailwind-merge"
-    ],
-    "csp": {
-      "scriptSrc": [
-        "'sha256-6xWqCbQkmS360Qo2i531yAtDF22LJu5b7iox6IogIzI='",
-        "https://images.adoptapet.com",
-        "https://www.pawplacer.com",
-        "https://www.petfinder.com"
-      ],
-      "frameSrc": [
-        "http://searchtools.adoptapet.com",
-        "https://searchtools.adoptapet.com",
-        "https://www.getbuddy.com",
-        "https://www.pawplacer.com"
-      ],
-      "imgSrc": [
-        "https://dbw3zep4prcju.cloudfront.net",
-        "https://images.adoptapet.com"
-      ],
-      "connectSrc": [
-        "https://psl.petfinder.com"
-      ]
-    },
-    "env": [],
-    "config": [],
-    "scripts": [],
-    "data": [
-      "The adoptable pets list for the site (any mode that needs one)"
-    ]
-  },
-  "adoptable-pets-local": {
-    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
-    "files": {
-      "patterns": [
-        "src/components/patterns/AdoptAPetEmbed.tsx",
-        "src/components/patterns/AdoptablePetsSection.tsx",
-        "src/components/patterns/ContentLink.tsx",
-        "src/components/patterns/GetBuddyEmbed.tsx",
-        "src/components/patterns/PawPlacerEmbed.tsx",
-        "src/components/patterns/PetCard.tsx",
-        "src/components/patterns/PetfinderScrollerEmbed.tsx",
-        "src/components/patterns/petfinder-url.ts"
-      ],
-      "ui": [
-        "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
-      ],
-      "lib": [
-        "src/lib/pet-age.ts",
-        "src/lib/pet-expiry.ts",
-        "src/lib/safe-url.ts",
-        "src/lib/utils.ts"
-      ],
-      "types": [],
-      "other": []
-    },
-    "tools": [],
-    "packages": [
-      "@radix-ui/react-slot",
-      "class-variance-authority",
-      "clsx",
-      "lucide-react",
-      "react",
-      "react-helmet-async",
-      "react-router-dom",
-      "tailwind-merge"
-    ],
-    "csp": {},
-    "env": [],
-    "config": [],
-    "scripts": [],
-    "data": [
-      "The site's own list of pets, passed as localPets"
-    ]
-  },
-  "adoptable-pets-petfinder-embed": {
-    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
-    "files": {
-      "patterns": [
-        "src/components/patterns/AdoptAPetEmbed.tsx",
-        "src/components/patterns/AdoptablePetsSection.tsx",
-        "src/components/patterns/ContentLink.tsx",
-        "src/components/patterns/GetBuddyEmbed.tsx",
-        "src/components/patterns/PawPlacerEmbed.tsx",
-        "src/components/patterns/PetCard.tsx",
-        "src/components/patterns/PetfinderScrollerEmbed.tsx",
-        "src/components/patterns/petfinder-url.ts"
-      ],
-      "ui": [
-        "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
-      ],
-      "lib": [
-        "src/lib/pet-age.ts",
-        "src/lib/pet-expiry.ts",
-        "src/lib/safe-url.ts",
-        "src/lib/utils.ts"
-      ],
-      "types": [],
-      "other": []
-    },
-    "tools": [],
-    "packages": [
-      "@radix-ui/react-slot",
-      "class-variance-authority",
-      "clsx",
-      "lucide-react",
-      "react",
-      "react-helmet-async",
-      "react-router-dom",
-      "tailwind-merge"
-    ],
-    "csp": {
-      "scriptSrc": [
-        "https://www.petfinder.com"
-      ],
-      "connectSrc": [
-        "https://psl.petfinder.com"
-      ],
-      "imgSrc": [
-        "https://dbw3zep4prcju.cloudfront.net"
-      ]
-    },
-    "env": [],
-    "config": [
-      "petfinder.shelterId or petfinderUrl: the rescue's Petfinder identifiers"
-    ],
-    "scripts": [],
-    "data": []
-  },
   "adoptable-pets-adopt-a-pet-embed": {
-    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "entries": [
+      "src/components/patterns/AdoptablePetsSection.tsx"
+    ],
     "files": {
       "patterns": [
         "src/components/patterns/AdoptAPetEmbed.tsx",
@@ -222,7 +59,9 @@
     "data": []
   },
   "adoptable-pets-getbuddy-embed": {
-    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "entries": [
+      "src/components/patterns/AdoptablePetsSection.tsx"
+    ],
     "files": {
       "patterns": [
         "src/components/patterns/AdoptAPetEmbed.tsx",
@@ -270,123 +109,10 @@
     "scripts": [],
     "data": []
   },
-  "adoptable-pets-pawplacer-embed": {
-    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
-    "files": {
-      "patterns": [
-        "src/components/patterns/AdoptAPetEmbed.tsx",
-        "src/components/patterns/AdoptablePetsSection.tsx",
-        "src/components/patterns/ContentLink.tsx",
-        "src/components/patterns/GetBuddyEmbed.tsx",
-        "src/components/patterns/PawPlacerEmbed.tsx",
-        "src/components/patterns/PetCard.tsx",
-        "src/components/patterns/PetfinderScrollerEmbed.tsx",
-        "src/components/patterns/petfinder-url.ts"
-      ],
-      "ui": [
-        "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
-      ],
-      "lib": [
-        "src/lib/pet-age.ts",
-        "src/lib/pet-expiry.ts",
-        "src/lib/safe-url.ts",
-        "src/lib/utils.ts"
-      ],
-      "types": [],
-      "other": []
-    },
-    "tools": [],
-    "packages": [
-      "@radix-ui/react-slot",
-      "class-variance-authority",
-      "clsx",
-      "lucide-react",
-      "react",
-      "react-helmet-async",
-      "react-router-dom",
-      "tailwind-merge"
-    ],
-    "csp": {
-      "scriptSrc": [
-        "https://www.pawplacer.com"
-      ],
-      "frameSrc": [
-        "https://www.pawplacer.com"
-      ]
-    },
-    "env": [],
-    "config": [
-      "pawPlacer.organizationId: the rescue's PawPlacer organization ID"
-    ],
-    "scripts": [],
-    "data": []
-  },
-  "adoptable-pets-pawplacer-api": {
-    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
-    "files": {
-      "patterns": [
-        "src/components/patterns/AdoptAPetEmbed.tsx",
-        "src/components/patterns/AdoptablePetsSection.tsx",
-        "src/components/patterns/ContentLink.tsx",
-        "src/components/patterns/GetBuddyEmbed.tsx",
-        "src/components/patterns/PawPlacerEmbed.tsx",
-        "src/components/patterns/PetCard.tsx",
-        "src/components/patterns/PetfinderScrollerEmbed.tsx",
-        "src/components/patterns/petfinder-url.ts"
-      ],
-      "ui": [
-        "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
-      ],
-      "lib": [
-        "src/lib/pet-age.ts",
-        "src/lib/pet-expiry.ts",
-        "src/lib/safe-url.ts",
-        "src/lib/utils.ts"
-      ],
-      "types": [],
-      "other": []
-    },
-    "tools": [
-      "tools/animal-sync/README.md",
-      "tools/animal-sync/adapters/manifest.mjs",
-      "tools/animal-sync/adapters/pawplacer.mjs",
-      "tools/animal-sync/animal-sync.config.json",
-      "tools/animal-sync/cli.mjs",
-      "tools/animal-sync/core/petcard.mjs",
-      "tools/animal-sync/core/pipeline.mjs",
-      "tools/animal-sync/core/schema.mjs",
-      "tools/animal-sync/core/vocab.mjs",
-      "tools/animal-sync/sinks/images-local.mjs",
-      "tools/animal-sync/sinks/json-file.mjs"
-    ],
-    "packages": [
-      "@radix-ui/react-slot",
-      "class-variance-authority",
-      "clsx",
-      "lucide-react",
-      "react",
-      "react-helmet-async",
-      "react-router-dom",
-      "tailwind-merge"
-    ],
-    "csp": {},
-    "env": [
-      "PAWPLACER_API_KEY (read-only key, build environment only)"
-    ],
-    "config": [
-      "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species"
-    ],
-    "scripts": [
-      "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror (before the site build)"
-    ],
-    "data": [
-      "out/animals.json and out/images/animals/ written by the tool, then passed as localPets"
-    ]
-  },
   "adoptable-pets-hybrid": {
-    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "entries": [
+      "src/components/patterns/AdoptablePetsSection.tsx"
+    ],
     "files": {
       "patterns": [
         "src/components/patterns/AdoptAPetEmbed.tsx",
@@ -450,5 +176,1738 @@
       "The site's own list of pets, passed as localPets",
       "The provider identifiers for the embed it shows beside the list"
     ]
+  },
+  "adoptable-pets-local": {
+    "entries": [
+      "src/components/patterns/AdoptablePetsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": [
+      "The site's own list of pets, passed as localPets"
+    ]
+  },
+  "adoptable-pets-pawplacer-api": {
+    "entries": [
+      "src/components/patterns/AdoptablePetsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [
+      "tools/animal-sync/README.md",
+      "tools/animal-sync/adapters/manifest.mjs",
+      "tools/animal-sync/adapters/pawplacer.mjs",
+      "tools/animal-sync/animal-sync.config.json",
+      "tools/animal-sync/cli.mjs",
+      "tools/animal-sync/core/petcard.mjs",
+      "tools/animal-sync/core/pipeline.mjs",
+      "tools/animal-sync/core/schema.mjs",
+      "tools/animal-sync/core/vocab.mjs",
+      "tools/animal-sync/sinks/images-local.mjs",
+      "tools/animal-sync/sinks/json-file.mjs"
+    ],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [
+      "PAWPLACER_API_KEY (read-only key, build environment only)"
+    ],
+    "config": [
+      "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species"
+    ],
+    "scripts": [
+      "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror (before the site build)"
+    ],
+    "data": [
+      "out/animals.json and out/images/animals/ written by the tool, then passed as localPets"
+    ]
+  },
+  "adoptable-pets-pawplacer-embed": {
+    "entries": [
+      "src/components/patterns/AdoptablePetsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://www.pawplacer.com"
+      ],
+      "frameSrc": [
+        "https://www.pawplacer.com"
+      ]
+    },
+    "env": [],
+    "config": [
+      "pawPlacer.organizationId: the rescue's PawPlacer organization ID"
+    ],
+    "scripts": [],
+    "data": []
+  },
+  "adoptable-pets-petfinder-embed": {
+    "entries": [
+      "src/components/patterns/AdoptablePetsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://www.petfinder.com"
+      ],
+      "connectSrc": [
+        "https://psl.petfinder.com"
+      ],
+      "imgSrc": [
+        "https://dbw3zep4prcju.cloudfront.net"
+      ]
+    },
+    "env": [],
+    "config": [
+      "petfinder.shelterId or petfinderUrl: the rescue's Petfinder identifiers"
+    ],
+    "scripts": [],
+    "data": []
+  },
+  "adoptable-pets": {
+    "entries": [
+      "src/components/patterns/AdoptablePetsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "'sha256-6xWqCbQkmS360Qo2i531yAtDF22LJu5b7iox6IogIzI='",
+        "https://images.adoptapet.com",
+        "https://www.pawplacer.com",
+        "https://www.petfinder.com"
+      ],
+      "frameSrc": [
+        "http://searchtools.adoptapet.com",
+        "https://searchtools.adoptapet.com",
+        "https://www.getbuddy.com",
+        "https://www.pawplacer.com"
+      ],
+      "imgSrc": [
+        "https://dbw3zep4prcju.cloudfront.net",
+        "https://images.adoptapet.com"
+      ],
+      "connectSrc": [
+        "https://psl.petfinder.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": [
+      "The adoptable pets list for the site (any mode that needs one)"
+    ]
+  },
+  "blog": {
+    "entries": [
+      "src/components/patterns/BlogPostDetail.tsx",
+      "src/components/patterns/BlogSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/BlogPostDetail.tsx",
+        "src/components/patterns/BlogSection.helpers.tsx",
+        "src/components/patterns/BlogSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/SocialPostEmbed.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/social-post-checks.ts",
+        "src/lib/social-post.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://connect.facebook.net"
+      ],
+      "connectSrc": [
+        "https://graph.facebook.com"
+      ],
+      "frameSrc": [
+        "https://web.facebook.com",
+        "https://www.facebook.com",
+        "https://www.instagram.com",
+        "https://www.tiktok.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "curated-links": {
+    "entries": [
+      "src/components/patterns/CuratedLinksSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/CuratedLinksSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "detailed-impact": {
+    "entries": [
+      "src/components/patterns/DetailedImpactSection.tsx",
+      "src/components/patterns/ImpactStatsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/DetailedImpactSection.helpers.ts",
+        "src/components/patterns/DetailedImpactSection.tsx",
+        "src/components/patterns/ImpactStatsSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/chart.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "recharts",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "documents": {
+    "entries": [
+      "src/components/patterns/AdoptionCertificateSection.tsx",
+      "src/components/patterns/printable-doc-config.ts"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptionCertificateSection.tsx",
+        "src/components/patterns/PrintPageHeader.tsx",
+        "src/components/patterns/printable-doc-config.ts"
+      ],
+      "ui": [],
+      "lib": [],
+      "types": [],
+      "other": []
+    },
+    "tools": [
+      "tools/gen-document-pdf.mjs"
+    ],
+    "packages": [],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [
+      "npm run gen:document-pdf -- <slug> (needs the dev or preview server running and a local Chrome)"
+    ],
+    "data": []
+  },
+  "dog-spotlight": {
+    "entries": [
+      "src/components/patterns/DogSpotlightSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/DogSpotlightSection.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/adoptable-local-manifest.ts",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "'sha256-6xWqCbQkmS360Qo2i531yAtDF22LJu5b7iox6IogIzI='",
+        "https://images.adoptapet.com",
+        "https://www.pawplacer.com",
+        "https://www.petfinder.com"
+      ],
+      "frameSrc": [
+        "http://searchtools.adoptapet.com",
+        "https://searchtools.adoptapet.com",
+        "https://www.getbuddy.com",
+        "https://www.pawplacer.com"
+      ],
+      "imgSrc": [
+        "https://dbw3zep4prcju.cloudfront.net",
+        "https://images.adoptapet.com"
+      ],
+      "connectSrc": [
+        "https://psl.petfinder.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "events-news": {
+    "entries": [
+      "src/components/patterns/EventBanner.tsx",
+      "src/components/patterns/EventsNewsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/EventActions.tsx",
+        "src/components/patterns/EventBanner.tsx",
+        "src/components/patterns/EventsNewsSection.helpers.tsx",
+        "src/components/patterns/EventsNewsSection.tsx",
+        "src/components/patterns/FormEmbedModal.tsx",
+        "src/components/patterns/SocialFollowCta.tsx",
+        "src/components/patterns/SocialPostEmbed.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/components/ui/input.tsx"
+      ],
+      "lib": [
+        "src/lib/event-recurrence.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/social-post-checks.ts",
+        "src/lib/social-post.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": [
+        "src/config/site.ts"
+      ]
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "frameSrc": [
+        "https://docs.google.com",
+        "https://form.jotform.com",
+        "https://web.facebook.com",
+        "https://www.facebook.com",
+        "https://www.instagram.com",
+        "https://www.tiktok.com",
+        "https://www.zeffy.com"
+      ],
+      "scriptSrc": [
+        "https://connect.facebook.net"
+      ],
+      "connectSrc": [
+        "https://graph.facebook.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "faq": {
+    "entries": [
+      "src/components/patterns/StructuredData.tsx",
+      "src/components/patterns/FaqAccordion.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/FaqAccordion.tsx",
+        "src/components/patterns/StructuredData.tsx"
+      ],
+      "ui": [],
+      "lib": [],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "lucide-react",
+      "react",
+      "react-helmet-async"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "flyer-builder": {
+    "entries": [
+      "src/components/patterns/FlyerBuilderSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/FlyerBuilderSection.helpers.ts",
+        "src/components/patterns/FlyerBuilderSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx",
+        "src/components/ui/label.tsx",
+        "src/components/ui/textarea.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-label",
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "flyer-library": {
+    "entries": [
+      "src/components/patterns/FlyerLibrarySection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/FlyerLibrarySection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "form-embed-modal": {
+    "entries": [
+      "src/components/patterns/FormEmbedModal.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/FormEmbedModal.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/dialog.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "frameSrc": [
+        "https://docs.google.com",
+        "https://form.jotform.com",
+        "https://www.zeffy.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "found": {
+    "entries": [
+      "src/components/patterns/FoundListingsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/FoundListingsSection.tsx",
+        "src/components/patterns/MediaCarouselTile.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/carousel.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "embla-carousel-react",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "givebutter": {
+    "entries": [
+      "src/components/patterns/GivebutterWidget.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GivebutterWidget.tsx"
+      ],
+      "ui": [],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "clsx",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://widgets.givebutter.com"
+      ],
+      "connectSrc": [
+        "https://givebutter.com",
+        "https://widgets.givebutter.com"
+      ],
+      "frameSrc": [
+        "https://givebutter.com"
+      ],
+      "imgSrc": [
+        "https://givebutter.com"
+      ]
+    },
+    "env": [],
+    "config": [
+      "widgetId, accountId and campaignUrl: from the rescue's own Givebutter account"
+    ],
+    "scripts": [],
+    "data": []
+  },
+  "impact-accountability": {
+    "entries": [
+      "src/components/patterns/ImpactStatsSection.tsx",
+      "src/components/patterns/SpendBreakdownSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/ImpactStatsSection.tsx",
+        "src/components/patterns/SpendBreakdownSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/chart.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "recharts",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "impact-stats": {
+    "entries": [
+      "src/components/patterns/ImpactStatsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/ImpactStatsSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/chart.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "recharts",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "journey-timeline": {
+    "entries": [
+      "src/components/patterns/JourneyTimeline.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/JourneyTimeline.tsx",
+        "src/components/patterns/SocialPostEmbed.tsx"
+      ],
+      "ui": [],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/social-post-checks.ts",
+        "src/lib/social-post.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://connect.facebook.net"
+      ],
+      "connectSrc": [
+        "https://graph.facebook.com"
+      ],
+      "frameSrc": [
+        "https://web.facebook.com",
+        "https://www.facebook.com",
+        "https://www.instagram.com",
+        "https://www.tiktok.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "kennel-display-tools": {
+    "entries": [
+      "src/components/patterns/KennelCards2UpSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/KennelCards2UpSection.tsx",
+        "src/components/patterns/PetCard.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "imgSrc": [
+        "https://api.qrserver.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "media-carousel": {
+    "entries": [
+      "src/components/patterns/MediaCarouselSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/MediaCarouselSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/carousel.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "embla-carousel-react",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "media-carousel-tile": {
+    "entries": [
+      "src/components/patterns/MediaCarouselTile.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/MediaCarouselTile.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/carousel.tsx"
+      ],
+      "lib": [
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "embla-carousel-react",
+      "lucide-react",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "media-gallery": {
+    "entries": [
+      "src/components/patterns/MediaGallerySection.tsx",
+      "src/components/patterns/SplitMediaGallerySection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/MediaCarouselTile.tsx",
+        "src/components/patterns/MediaGallerySection.helpers.ts",
+        "src/components/patterns/MediaGallerySection.tsx",
+        "src/components/patterns/SocialFollowCta.tsx",
+        "src/components/patterns/SplitMediaGallerySection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/carousel.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "embla-carousel-react",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "memorial-section": {
+    "entries": [
+      "src/components/patterns/MemorialSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/MemorialSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "missing": {
+    "entries": [
+      "src/components/patterns/MissingListingsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/MediaCarouselTile.tsx",
+        "src/components/patterns/MissingListingsSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/carousel.tsx"
+      ],
+      "lib": [
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "embla-carousel-react",
+      "lucide-react",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "news-highlight": {
+    "entries": [
+      "src/components/patterns/HomeHighlightSection.tsx",
+      "src/components/patterns/EventsNewsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/EventActions.tsx",
+        "src/components/patterns/EventBanner.tsx",
+        "src/components/patterns/EventsNewsSection.helpers.tsx",
+        "src/components/patterns/EventsNewsSection.tsx",
+        "src/components/patterns/FormEmbedModal.tsx",
+        "src/components/patterns/HomeHighlightSection.tsx",
+        "src/components/patterns/SocialFollowCta.tsx",
+        "src/components/patterns/SocialPostEmbed.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/components/ui/input.tsx"
+      ],
+      "lib": [
+        "src/lib/event-recurrence.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/social-post-checks.ts",
+        "src/lib/social-post.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": [
+        "src/config/site.ts"
+      ]
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "frameSrc": [
+        "https://docs.google.com",
+        "https://form.jotform.com",
+        "https://web.facebook.com",
+        "https://www.facebook.com",
+        "https://www.instagram.com",
+        "https://www.tiktok.com",
+        "https://www.zeffy.com"
+      ],
+      "scriptSrc": [
+        "https://connect.facebook.net"
+      ],
+      "connectSrc": [
+        "https://graph.facebook.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "partners": {
+    "entries": [
+      "src/components/patterns/PartnersSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/PartnersSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "paypal-buttons-donate": {
+    "entries": [
+      "src/components/patterns/PayPalDonateButton.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/PayPalDonateButton.tsx"
+      ],
+      "ui": [],
+      "lib": [
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "clsx",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://www.paypalobjects.com"
+      ],
+      "connectSrc": [
+        "https://www.paypal.com"
+      ],
+      "frameSrc": [
+        "https://www.paypal.com"
+      ],
+      "imgSrc": [
+        "https://www.paypalobjects.com"
+      ]
+    },
+    "env": [],
+    "config": [
+      "hostedButtonId (and env: production or sandbox): from the rescue's own PayPal account"
+    ],
+    "scripts": [],
+    "data": []
+  },
+  "paypal-buttons-hosted": {
+    "entries": [
+      "src/components/patterns/PayPalHostedButton.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/PayPalHostedButton.tsx"
+      ],
+      "ui": [],
+      "lib": [
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "clsx",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://www.paypal.com",
+        "https://www.paypalobjects.com"
+      ],
+      "connectSrc": [
+        "https://www.paypal.com"
+      ],
+      "frameSrc": [
+        "https://www.paypal.com"
+      ],
+      "imgSrc": [
+        "https://www.paypalobjects.com"
+      ]
+    },
+    "env": [],
+    "config": [
+      "clientId and hostedButtonId: from the rescue's own PayPal app and hosted button"
+    ],
+    "scripts": [],
+    "data": []
+  },
+  "paypal-buttons": {
+    "entries": [
+      "src/components/patterns/PayPalDonateButton.tsx",
+      "src/components/patterns/PayPalHostedButton.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/PayPalDonateButton.tsx",
+        "src/components/patterns/PayPalHostedButton.tsx"
+      ],
+      "ui": [],
+      "lib": [
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "clsx",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://www.paypal.com",
+        "https://www.paypalobjects.com"
+      ],
+      "connectSrc": [
+        "https://www.paypal.com"
+      ],
+      "frameSrc": [
+        "https://www.paypal.com"
+      ],
+      "imgSrc": [
+        "https://www.paypalobjects.com"
+      ]
+    },
+    "env": [],
+    "config": [
+      "clientId and hostedButtonId: from the rescue's own PayPal app and hosted button"
+    ],
+    "scripts": [],
+    "data": []
+  },
+  "placeholder": {
+    "entries": [
+      "src/components/patterns/Placeholder.tsx",
+      "src/components/patterns/PlaceholderSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/Placeholder.tsx",
+        "src/components/patterns/PlaceholderSection.tsx"
+      ],
+      "ui": [],
+      "lib": [],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "react"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "placement-help": {
+    "entries": [
+      "src/components/patterns/PlacementHelpSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/PlacementHelpSection.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [
+        "src/types/petProfile.ts"
+      ],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "'sha256-6xWqCbQkmS360Qo2i531yAtDF22LJu5b7iox6IogIzI='",
+        "https://images.adoptapet.com",
+        "https://www.pawplacer.com",
+        "https://www.petfinder.com"
+      ],
+      "frameSrc": [
+        "http://searchtools.adoptapet.com",
+        "https://searchtools.adoptapet.com",
+        "https://www.getbuddy.com",
+        "https://www.pawplacer.com"
+      ],
+      "imgSrc": [
+        "https://dbw3zep4prcju.cloudfront.net",
+        "https://images.adoptapet.com"
+      ],
+      "connectSrc": [
+        "https://psl.petfinder.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "promo-modal": {
+    "entries": [
+      "src/components/patterns/PromoModal.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/PromoModal.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/dialog.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "recognition": {
+    "entries": [
+      "src/components/patterns/RecognitionSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/RecognitionSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx"
+      ],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "social-post-embed": {
+    "entries": [
+      "src/components/patterns/SocialPostEmbed.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/SocialPostEmbed.tsx"
+      ],
+      "ui": [],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/social-post-checks.ts",
+        "src/lib/social-post.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "react",
+      "react-router-dom"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://connect.facebook.net"
+      ],
+      "connectSrc": [
+        "https://graph.facebook.com"
+      ],
+      "frameSrc": [
+        "https://web.facebook.com",
+        "https://www.facebook.com",
+        "https://www.instagram.com",
+        "https://www.tiktok.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": [
+      "The public post URLs to show (Facebook, Instagram, TikTok or YouTube)"
+    ]
+  },
+  "spend-breakdown": {
+    "entries": [
+      "src/components/patterns/SpendBreakdownSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/SpendBreakdownSection.tsx"
+      ],
+      "ui": [],
+      "lib": [
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "success-stories": {
+    "entries": [
+      "src/components/patterns/SuccessStoriesSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/SuccessStoriesSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/aspect-ratio.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [
+        "src/types/petProfile.ts"
+      ],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-aspect-ratio",
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "testimonials": {
+    "entries": [
+      "src/components/patterns/TestimonialsSection.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/TestimonialsSection.helpers.ts",
+        "src/components/patterns/TestimonialsSection.tsx"
+      ],
+      "ui": [
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/localized-content.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "clsx",
+      "lucide-react",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
+  "zeffy-donate": {
+    "entries": [
+      "src/components/patterns/ZeffyDonateEmbed.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ZeffyDonateEmbed.tsx"
+      ],
+      "ui": [],
+      "lib": [
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "clsx",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://www.zeffy.com"
+      ],
+      "frameSrc": [
+        "https://www.zeffy.com"
+      ]
+    },
+    "env": [],
+    "config": [
+      "formSlug: the rescue's own Zeffy donation form"
+    ],
+    "scripts": [],
+    "data": []
   }
 }

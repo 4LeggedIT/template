@@ -6,6 +6,7 @@ import SEOHead from "@/components/patterns/SEOHead";
 import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 // The demo notices are dated relative to today so they never age past the default 30-day expiry.
 const daysAgoISO = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -135,6 +136,8 @@ const FoundStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="found" />
 
         <CollapsibleSection card title={t("found:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

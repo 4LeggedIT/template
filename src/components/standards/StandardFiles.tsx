@@ -32,7 +32,7 @@ const List = ({ title, items }: { title: string; items: string[] }) =>
   ) : null;
 
 /**
- * The "Files to install" card on a `/standards/*` page. Template-only. Reads
+ * The "Requirements" card on a `/standards/*` page. Template-only. Reads
  * `src/data/generated/pattern-files.json` (made by `tools/gen-pattern-files.mjs` from the import graph and the CSP registry).
  */
 const StandardFiles = ({ id }: { id: string }) => {

@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Template-only. Builds src/data/generated/pattern-files.json: for each standards page listed in
-// tools/pattern-files.config.json, every file a site must copy for the pattern to compile and run.
+// Template-only. Builds src/data/generated/pattern-files.json: for every standards page that renders
+// <StandardFiles id="..." />, every file a site must copy for the pattern to compile and run.
 // The code files, npm packages and CSP hosts are DERIVED (import graph + tools/csp-registry.mjs);
 // only what imports cannot reveal (env vars, scripts, config, data) is written by hand in the config.
+// A page's entry files are the patterns it imports directly (PageHero and SEOHead are page chrome, not part of the
+// feature); the config's `entry` overrides that for pages that render a pattern through data (the overview page).
 //   node tools/gen-pattern-files.mjs           write the JSON
 //   node tools/gen-pattern-files.mjs --check   fail if the JSON is stale or a config path is missing
 import fs from "node:fs";
@@ -89,13 +91,43 @@ const walk = (dir) =>
   });
 
 const hostKeys = ["scriptSrc", "connectSrc", "frameSrc", "imgSrc"];
+const chrome = new Set(["PageHero", "SEOHead"]);
+const pagesDir = path.join(root, "src", "pages", "standards");
+
+// Every standards page that renders the card, with the pattern files it imports directly.
+const pages = {};
+for (const name of fs.readdirSync(pagesDir).filter((n) => /(StandardPage|PatternPage)\.tsx$/.test(n)).sort()) {
+  const source = fs.readFileSync(path.join(pagesDir, name), "utf8");
+  const id = /<StandardFiles\s+id="([^"]+)"/.exec(source)?.[1];
+  if (!id) continue;
+  if (pages[id]) problems.push(`${name}: StandardFiles id "${id}" is already used by ${pages[id].name}`);
+  const entries = [...source.matchAll(/from\s+["']@\/components\/patterns\/([A-Za-z0-9-]+)["']/g)]
+    .map((m) => m[1])
+    .filter((n) => !chrome.has(n))
+    .map((n) => resolveFile(path.join(root, "src", "components", "patterns", n)))
+    .filter(Boolean)
+    .map(rel);
+  pages[id] = { name, entries: [...new Set(entries)] };
+}
+for (const id of Object.keys(config.examples)) if (!pages[id]) problems.push(`config id "${id}" is not used by any page's <StandardFiles id>`);
+
 const result = {};
-for (const [id, spec] of Object.entries(config.examples)) {
-  if (!fs.existsSync(path.join(root, spec.entry))) {
-    problems.push(`${id}: entry ${spec.entry} does not exist`);
+for (const [id, page] of Object.entries(pages)) {
+  const spec = config.examples[id] ?? {};
+  const entries = spec.entry ? [].concat(spec.entry) : page.entries;
+  if (!entries.length) {
+    problems.push(`${page.name}: imports no pattern; set "entry" for "${id}" in the config`);
     continue;
   }
-  const { files, packages } = trace(spec.entry);
+  const traced = entries.map((entry) => {
+    if (!fs.existsSync(path.join(root, entry))) {
+      problems.push(`${id}: entry ${entry} does not exist`);
+      return { files: [], packages: [] };
+    }
+    return trace(entry);
+  });
+  const files = [...new Set(traced.flatMap((t) => t.files))].sort();
+  const packages = [...new Set(traced.flatMap((t) => t.packages))].sort();
   const grouped = group(files);
   const csp = {};
   for (const file of grouped.patterns) {
@@ -109,8 +141,12 @@ for (const [id, spec] of Object.entries(config.examples)) {
     if (!fs.existsSync(path.join(root, dir))) problems.push(`${id}: toolDir ${dir} does not exist`);
     else tools.push(...walk(path.join(root, dir)).map(rel).filter((f) => !/\/(test|fixtures)\//.test(f)).sort());
   }
+  for (const file of spec.toolFiles ?? []) {
+    if (!fs.existsSync(path.join(root, file))) problems.push(`${id}: toolFile ${file} does not exist`);
+    else tools.push(file);
+  }
   result[id] = {
-    entry: spec.entry,
+    entries,
     files: grouped,
     tools,
     packages: packages.filter((p) => declared.has(p)),

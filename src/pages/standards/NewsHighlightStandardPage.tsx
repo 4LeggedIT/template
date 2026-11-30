@@ -11,6 +11,7 @@ import { blogExamplePosts } from "@/pages/examples/blogExampleData";
 import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet, rawCode } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const NewsHighlightStandardPage = () => {
   const { t } = useTranslation(["newsHighlight", "common"]);
@@ -99,6 +100,8 @@ const NewsHighlightStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="news-highlight" />
 
         <CollapsibleSection card title={t("newsHighlight:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

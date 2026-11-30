@@ -4,6 +4,7 @@ import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import ZeffyDonateEmbed from "@/components/patterns/ZeffyDonateEmbed";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const snippetExample = `import ZeffyDonateEmbed from "@/components/patterns/ZeffyDonateEmbed";
 
@@ -39,6 +40,8 @@ const ZeffyDonatePatternPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="zeffy-donate" />
 
         <CollapsibleSection card title={t("zeffyDonate:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

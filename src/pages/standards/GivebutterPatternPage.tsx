@@ -4,6 +4,7 @@ import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import GivebutterWidget from "@/components/patterns/GivebutterWidget";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const snippetExample = `import GivebutterWidget from "@/components/patterns/GivebutterWidget";
 
@@ -48,6 +49,8 @@ const GivebutterPatternPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="givebutter" />
 
         <CollapsibleSection card title={t("givebutter:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

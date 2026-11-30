@@ -6,6 +6,7 @@ import SEOHead from "@/components/patterns/SEOHead";
 import FormEmbedModal from "@/components/patterns/FormEmbedModal";
 import { Button } from "@/components/ui/button";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const EXAMPLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLScTemplateExampleGoogleForm/viewform?embedded=true";
@@ -81,6 +82,8 @@ const FormEmbedModalStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="form-embed-modal" />
 
         <CollapsibleSection card title={t("formEmbedModal:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

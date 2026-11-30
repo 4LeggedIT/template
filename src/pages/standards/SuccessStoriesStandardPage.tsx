@@ -8,6 +8,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 // Demonstrates the "splitting by status" convention (see the Standard card below): `status` is a
 // site-owned field, not part of SuccessStoryItem itself — a real site's own extended story type
@@ -220,6 +221,8 @@ const STORY_STATUS_BADGES = {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="success-stories" />
 
         <CollapsibleSection card title={t("successStories:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

@@ -11,6 +11,7 @@ import SEOHead from "@/components/patterns/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const relatedPages = [
   { key: "impactStats", href: "/standards/impact-stats" },
@@ -130,6 +131,8 @@ const ImpactAccountabilityStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="impact-accountability" />
 
         <CollapsibleSection card title={t("impactAccountability:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

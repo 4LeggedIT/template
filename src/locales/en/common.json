@@ -36,7 +36,7 @@
     "description": "The import, the component with its required props, and one sample data entry. Copy it and replace the sample values."
   },
   "files": {
-    "title": "Files to install",
+    "title": "Requirements",
     "description": "Everything a site needs for this example to compile and run. Code files, packages and security-policy hosts are generated from the code, so this list stays current. Copy the code files from the template; a site that scaffolds from the template already has most of them.",
     "patterns": "Pattern components",
     "ui": "UI components",

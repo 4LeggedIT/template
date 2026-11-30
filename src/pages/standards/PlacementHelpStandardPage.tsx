@@ -6,6 +6,7 @@ import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const PlacementHelpStandardPage = () => {
   const { t } = useTranslation(["placementHelp", "common"]);
@@ -88,6 +89,8 @@ const PlacementHelpStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="placement-help" />
 
         <CollapsibleSection card title={t("placementHelp:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

@@ -5,6 +5,7 @@ import StandardSnippet from "@/components/StandardSnippet";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 // Public posts used only as examples; swap for the site's own when copying this example.
 // Facebook: 4leggedIT's own post. Instagram and TikTok: public posts that pass the live checks
@@ -80,6 +81,8 @@ const SocialPostEmbedStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="social-post-embed" />
 
         <CollapsibleSection card title={t("socialPostEmbed:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

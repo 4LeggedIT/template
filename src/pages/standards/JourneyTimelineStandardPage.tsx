@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const JourneyTimelineStandardPage = () => {
   const { t } = useTranslation(["journeyTimeline", "common"]);
@@ -95,6 +96,8 @@ const JourneyTimelineStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="journey-timeline" />
 
         <CollapsibleSection card title={t("journeyTimeline:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

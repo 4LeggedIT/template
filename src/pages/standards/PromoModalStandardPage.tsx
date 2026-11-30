@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const EXAMPLE_STORAGE_KEY_PREFIX = "standards_promo_modal_example_dismissed_until";
 const EXAMPLE_PROMO_ID = "back-to-school-example";
@@ -77,6 +78,8 @@ const PromoModalStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="promo-modal" />
 
         <CollapsibleSection card title={t("promoModal:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

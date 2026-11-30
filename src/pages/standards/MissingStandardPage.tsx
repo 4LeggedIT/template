@@ -7,6 +7,7 @@ import { getLocalizedSampleMissingNotices } from "@/data/missing-dog-example-not
 import { toContentLocale } from "@/lib/localized-content";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 // Dated relative to today so the sample stays inside the default 60-day expiry and the snippet below matches it.
 
@@ -63,6 +64,8 @@ const MissingStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="missing" />
 
         <CollapsibleSection card title={t("missing:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

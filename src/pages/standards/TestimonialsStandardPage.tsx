@@ -5,6 +5,7 @@ import SEOHead from "@/components/patterns/SEOHead";
 import TestimonialsSection, { type TestimonialItem } from "@/components/patterns/TestimonialsSection";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const TestimonialsStandardPage = () => {
   const { t } = useTranslation(["testimonials", "common"]);
@@ -124,6 +125,8 @@ const TestimonialsStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="testimonials" />
 
         <CollapsibleSection card title={t("testimonials:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

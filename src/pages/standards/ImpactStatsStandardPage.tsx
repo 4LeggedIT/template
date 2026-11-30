@@ -19,6 +19,7 @@ import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import { buildExampleSnippet } from "@/lib/example-snippet";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const ImpactStatsStandardPage = () => {
   const { t } = useTranslation(["impactStats", "common"]);
@@ -122,6 +123,8 @@ const ImpactStatsStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="impact-stats" />
 
         <CollapsibleSection card title={t("impactStats:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

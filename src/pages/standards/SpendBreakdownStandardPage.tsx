@@ -8,6 +8,7 @@ import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const SpendBreakdownStandardPage = () => {
   const { t } = useTranslation(["spendBreakdown", "common"]);
@@ -74,6 +75,8 @@ const SpendBreakdownStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="spend-breakdown" />
 
         <CollapsibleSection card title={t("spendBreakdown:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

@@ -9,6 +9,7 @@ import SEOHead from "@/components/patterns/SEOHead";
 import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const PartnersStandardPage = () => {
   const { t } = useTranslation(["partnersPattern", "common"]);
@@ -131,6 +132,8 @@ const PartnersStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="partners" />
 
         <CollapsibleSection card title={t("partnersPattern:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

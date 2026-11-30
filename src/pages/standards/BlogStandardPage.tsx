@@ -9,6 +9,7 @@ import SEOHead from "@/components/patterns/SEOHead";
 import { blogExampleCategories, blogExamplePosts } from "@/pages/examples/blogExampleData";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const fullPost = blogExamplePosts.find((post) => post.slug === "maples-journey-home")!;
 const relatedPosts = getRelatedBlogPosts(blogExamplePosts, fullPost.slug);
@@ -89,6 +90,8 @@ const BlogStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="blog" />
 
         <CollapsibleSection card title={t("blog:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

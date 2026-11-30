@@ -6,6 +6,7 @@ import StandardSnippet from "@/components/StandardSnippet";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 // Hand-written on purpose (see HAND_WRITTEN_SNIPPET_OK): the labels are a mapping from the site's strings, not props
 // a generator can print.
@@ -106,6 +107,8 @@ const FlyerBuilderStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="flyer-builder" />
 
         <CollapsibleSection card title={t("flyerBuilder:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

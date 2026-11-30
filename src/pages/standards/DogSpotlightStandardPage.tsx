@@ -6,6 +6,7 @@ import SEOHead from "@/components/patterns/SEOHead";
 import { exampleCast, EXAMPLE_RESCUE } from "@/data/examples/cast";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const DogSpotlightStandardPage = () => {
   const { t } = useTranslation(["dogSpotlight", "common"]);
@@ -76,6 +77,8 @@ const DogSpotlightStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="dog-spotlight" />
 
         <CollapsibleSection card title={t("dogSpotlight:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

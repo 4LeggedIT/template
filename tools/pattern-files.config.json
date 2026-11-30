@@ -75,6 +75,44 @@
         "The site's own list of pets, passed as localPets",
         "The provider identifiers for the embed it shows beside the list"
       ]
+    },
+    "paypal-buttons-donate": {
+      "config": [
+        "hostedButtonId (and env: production or sandbox): from the rescue's own PayPal account"
+      ]
+    },
+    "paypal-buttons-hosted": {
+      "config": [
+        "clientId and hostedButtonId: from the rescue's own PayPal app and hosted button"
+      ]
+    },
+    "paypal-buttons": {
+      "config": [
+        "clientId and hostedButtonId: from the rescue's own PayPal app and hosted button"
+      ]
+    },
+    "givebutter": {
+      "config": [
+        "widgetId, accountId and campaignUrl: from the rescue's own Givebutter account"
+      ]
+    },
+    "zeffy-donate": {
+      "config": [
+        "formSlug: the rescue's own Zeffy donation form"
+      ]
+    },
+    "social-post-embed": {
+      "data": [
+        "The public post URLs to show (Facebook, Instagram, TikTok or YouTube)"
+      ]
+    },
+    "documents": {
+      "toolFiles": [
+        "tools/gen-document-pdf.mjs"
+      ],
+      "scripts": [
+        "npm run gen:document-pdf -- <slug> (needs the dev or preview server running and a local Chrome)"
+      ]
     }
   }
 }

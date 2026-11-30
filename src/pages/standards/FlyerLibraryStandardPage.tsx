@@ -7,6 +7,7 @@ import adoptionFridaysFlyer from "@/assets/flyers/adoption-fridays-flyer.svg";
 import basketRaffleFlyer from "@/assets/flyers/basket-raffle-flyer.svg";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const FlyerLibraryStandardPage = () => {
   const { t } = useTranslation(["flyerLibrary", "common"]);
@@ -64,6 +65,8 @@ const FlyerLibraryStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="flyer-library" />
 
         <CollapsibleSection card title={t("flyerLibrary:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

@@ -36,7 +36,7 @@
     "description": "La importación, el componente con sus propiedades obligatorias y una entrada de datos de ejemplo. Cópielo y reemplace los valores de ejemplo."
   },
   "files": {
-    "title": "Archivos que se instalan",
+    "title": "Requisitos",
     "description": "Todo lo que un sitio necesita para que este ejemplo compile y funcione. Los archivos de código, los paquetes y los hosts de la política de seguridad se generan a partir del código, por lo que esta lista se mantiene al día. Copie los archivos de código desde la plantilla; un sitio creado desde la plantilla ya tiene la mayoría.",
     "patterns": "Componentes de patrón",
     "ui": "Componentes de interfaz",

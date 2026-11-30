@@ -5,6 +5,7 @@ import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const modePages = [
   { key: "donateButton", href: "/standards/paypal-buttons/donate-button" },
@@ -56,6 +57,8 @@ const PayPalButtonsStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="paypal-buttons" />
 
         <CollapsibleSection card title={t("paypalButtons:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

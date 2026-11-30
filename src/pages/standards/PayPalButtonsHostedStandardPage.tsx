@@ -5,6 +5,7 @@ import PayPalHostedButton from "@/components/patterns/PayPalHostedButton";
 import SEOHead from "@/components/patterns/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
+import StandardFiles from "@/components/standards/StandardFiles";
 
 const snippetExample = `import PayPalHostedButton from "@/components/patterns/PayPalHostedButton";
 
@@ -59,6 +60,8 @@ const PayPalButtonsHostedStandardPage = () => {
         </Card>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="paypal-buttons-hosted" />
 
         <CollapsibleSection card title={t("paypalButtonsHosted:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">
