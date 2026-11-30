@@ -1,0 +1,62 @@
+// SHARED PATTERN: do not edit in a site repo.
+// Source: github.com/4LeggedIT/internal-tools
+//   4leggedit-websites/templates-sources/tools/animal-sync/
+// Change it there, then sync it to every site.
+// PawPlacer REST API v2 adapter. Config: { apiKeyEnv, baseUrl, imageBase, publicStatuses, fixture }
+const BASE = "https://www.pawplacer.com";
+// PawPlacer stores weights as "85lbs"; show "85 lbs".
+const weightLabel = (w) => (w ? String(w).trim().replace(/^(\d+(?:\.\d+)?)\s*([A-Za-z]+)$/, "$1 $2") : undefined);
+const day = (iso) => (iso ? String(iso).slice(0, 10) : undefined);
+const IMAGE_BASE = "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/"; // undocumented; mirror at sync time
+
+export const pawplacer = {
+  name: "pawplacer",
+
+  /** Pages through /api/pets (limit 100). `cfg.fixture` replays a recorded payload offline. */
+  async fetch(cfg, fetchImpl = globalThis.fetch) {
+    if (cfg.fixture) return cfg.fixture;
+    const key = process.env[cfg.apiKeyEnv ?? "PAWPLACER_API_KEY"];
+    if (!key) throw new Error(`pawplacer: env ${cfg.apiKeyEnv ?? "PAWPLACER_API_KEY"} is not set`);
+    const out = [];
+    for (let offset = 0; ; offset += 100) {
+      const res = await fetchImpl(`${cfg.baseUrl ?? BASE}/api/pets?limit=100&offset=${offset}`, { headers: { "x-api-key": key } });
+      if (!res.ok) throw new Error(`pawplacer: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`);
+      const page = await res.json();
+      out.push(...page.pets);
+      if (!page.hasMore) return { pets: out };
+    }
+  },
+
+  normalize(payload, cfg) {
+    const statuses = cfg.publicStatuses ?? ["Available"];
+    const imgBase = cfg.imageBase ?? IMAGE_BASE;
+    return payload.pets.map((r) => {
+      const images = (r.image_urls?.length ? r.image_urls : r.image_url ? [r.image_url] : []).map((u) => (/^https?:/.test(u) ? u : imgBase + u));
+      const gw = new Set(r.good_with ?? []), bw = new Set(r.bad_with ?? []);
+      const tri = (k) => (gw.has(k) ? true : bw.has(k) ? false : undefined);
+      let reason;
+      if (r.is_sample) reason = "sample";
+      else if (!r.show_public) reason = "show_public:false";
+      else if (!statuses.includes(r.status)) reason = `status:${r.status}`;
+      else if (!images.length) reason = "no-image";
+      const months = (Number(r.age_years) || 0) * 12 + (Number(r.age_months) || 0);
+      const hasAge = r.age_years != null || r.age_months != null;
+      const org = cfg.organizationId;
+      return {
+        id: `pawplacer:${r.id}`, source: "pawplacer", sourceId: r.id,
+        name: r.name, species: r.species, status: r.status,
+        eligible: !reason, ...(reason && { ineligibleReason: reason }),
+        images, breed: r.breed ?? [], color: r.color ?? [],
+        ageCategory: r.age_category || undefined, sex: r.sex || undefined, size: r.size || undefined,
+        weight: weightLabel(r.weight), description: r.description || undefined,
+        temperament: r.temperaments ?? [], goodWith: { dogs: tri("dogs"), kids: tri("kids"), cats: tri("cats") },
+        spayed: r.spayed,
+        birthDate: day(r.age_birthday),
+        ageMonths: !r.age_birthday && hasAge ? months : undefined,
+        ageAsOf: day(r.updated_at),
+        profileUrl: `${cfg.baseUrl ?? BASE}/search/${r.id}`,
+        applyUrl: org ? `${cfg.baseUrl ?? BASE}/adopter/${org}?petId=${r.id}` : undefined, createdAt: r.created_at, updatedAt: r.updated_at,
+      };
+    });
+  },
+};

@@ -1,11 +1,11 @@
 {
   "hero": {
-    "title": "Adoptable Pets — PawPlacer",
+    "title": "Adoptable Pets — PawPlacer embed",
     "description": "An organization's live PawPlacer pet listings, embedded via their script and an organization ID."
   },
   "breadcrumb": {
     "parent": "Adoptable Pets",
-    "current": "PawPlacer"
+    "current": "PawPlacer embed"
   },
   "example": {
     "title": "Example",

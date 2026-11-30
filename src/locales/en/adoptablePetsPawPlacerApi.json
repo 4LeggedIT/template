@@ -1,0 +1,36 @@
+{
+  "hero": {
+    "title": "Adoptable Pets — PawPlacer feed",
+    "description": "A rescue's PawPlacer animals shown as the site's own cards. A build-time tool reads PawPlacer's API, keeps only the animals that may be shown publicly, and writes the list the local mode displays, so no PawPlacer script runs on the page."
+  },
+  "breadcrumb": {
+    "parent": "Adoptable Pets",
+    "current": "PawPlacer feed"
+  },
+  "example": {
+    "title": "Listings from a PawPlacer feed",
+    "description": "Four dogs shown as the site's own cards, each with a photo, an age counted from the birthday, breed, size, color, weight and a button that opens that dog's adoption application. The site supplies only the generated list of dogs; the page around it, such as the heading and a general contact button, stays the site's own."
+  },
+  "listings": {
+    "title": "Adoptable Dogs"
+  },
+  "standard": {
+    "title": "Usage rules",
+    "items": [
+      "Use `mode=\"local\"` and pass the generated list to `localPets`; no PawPlacer script runs on the page.",
+      "Generate the list at build time with `tools/animal-sync` (`node tools/animal-sync/cli.mjs --config animal-sync.config.json`) and keep the PawPlacer API key in the build environment (`PAWPLACER_API_KEY`), never in the site's code or in a file the browser loads.",
+      "Use a read-only API key.",
+      "Set `publicStatuses` in the config to the statuses the rescue shows publicly, for example `[\"Available\"]`. PawPlacer's API returns every pet, and `show_public` is true even for pets on hold, so the list is not filtered for you.",
+      "Sample pets, pets with `show_public` off, and pets without a photo are left out automatically.",
+      "Set `organizationId` so each card links to that dog's PawPlacer adoption application; without it the cards show no apply button.",
+      "Run the tool with `--mirror` so the site serves its own copies of the photos instead of linking to PawPlacer's image host.",
+      "A card's age comes from the birthday when PawPlacer has one, then from the years and months, then from PawPlacer's age group.",
+      "PawPlacer text (breed, color, description) arrives in one language.",
+      "Rebuild the site on a schedule to refresh the list; the cards are as current as the last build.",
+      "Other listing sources use the same pipeline through their own adapter, so one list can combine several sources.",
+      "Component: `template/src/components/patterns/AdoptablePetsSection.tsx`",
+      "Tool: `template/tools/animal-sync/`",
+      "Data: `template/src/data/examples/pawplacer-feed.ts`"
+    ]
+  }
+}

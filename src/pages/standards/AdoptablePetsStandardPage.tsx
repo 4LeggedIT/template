@@ -15,6 +15,7 @@ const modePages = [
   { key: "adoptAPet", href: "/standards/adoptable-pets/adopt-a-pet" },
   { key: "getbuddy", href: "/standards/adoptable-pets/getbuddy" },
   { key: "pawPlacer", href: "/standards/adoptable-pets/pawplacer" },
+  { key: "pawPlacerApi", href: "/standards/adoptable-pets/pawplacer-api" },
   { key: "hybrid", href: "/standards/adoptable-pets/hybrid" },
 ];
 
@@ -22,7 +23,7 @@ const AdoptablePetsStandardPage = () => {
   const { t, i18n } = useTranslation(["adoptablePets", "common"]);
   const localPets = resolveLocalPets(toContentLocale(i18n.resolvedLanguage));
 
-  // One component, six modes: local is shown here; the dedicated pages cover petfinder, adoptapet, getbuddy, pawplacer and hybrid.
+  // One component, six modes: local is shown here; the dedicated pages cover petfinder, adoptapet, getbuddy, pawplacer (embed) and hybrid, plus the PawPlacer feed that local mode displays.
   const snippetExample = buildExampleSnippet({
     component: "AdoptablePetsSection",
     props: { mode: "local", title: "Adoptable Dogs", localPets },

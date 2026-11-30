@@ -1,11 +1,11 @@
 {
   "hero": {
-    "title": "Mascotas Adoptables — PawPlacer",
+    "title": "Mascotas Adoptables — inserción de PawPlacer",
     "description": "Los listados en vivo de mascotas de PawPlacer de una organización, incrustados mediante su script y el ID de la organización."
   },
   "breadcrumb": {
     "parent": "Mascotas Adoptables",
-    "current": "PawPlacer"
+    "current": "Inserción de PawPlacer"
   },
   "example": {
     "title": "Ejemplo",

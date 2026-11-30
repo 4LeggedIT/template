@@ -12,6 +12,7 @@ import enAdoptablePetsHybrid from "@/locales/en/adoptablePetsHybrid.json";
 import enAdoptablePetsLocal from "@/locales/en/adoptablePetsLocal.json";
 import enAdoptablePetsPetfinder from "@/locales/en/adoptablePetsPetfinder.json";
 import enAdoptablePetsPawPlacer from "@/locales/en/adoptablePetsPawPlacer.json";
+import enAdoptablePetsPawPlacerApi from "@/locales/en/adoptablePetsPawPlacerApi.json";
 import enDogSpotlight from "@/locales/en/dogSpotlight.json";
 import enEventsNews from "@/locales/en/eventsNews.json";
 import enJourneyTimeline from "@/locales/en/journeyTimeline.json";
@@ -59,6 +60,7 @@ import esAdoptablePetsHybrid from "@/locales/es/adoptablePetsHybrid.json";
 import esAdoptablePetsLocal from "@/locales/es/adoptablePetsLocal.json";
 import esAdoptablePetsPetfinder from "@/locales/es/adoptablePetsPetfinder.json";
 import esAdoptablePetsPawPlacer from "@/locales/es/adoptablePetsPawPlacer.json";
+import esAdoptablePetsPawPlacerApi from "@/locales/es/adoptablePetsPawPlacerApi.json";
 import esDogSpotlight from "@/locales/es/dogSpotlight.json";
 import esEventsNews from "@/locales/es/eventsNews.json";
 import esJourneyTimeline from "@/locales/es/journeyTimeline.json";
@@ -112,6 +114,7 @@ i18n.use(initReactI18next).init({
       adoptablePetsLocal: enAdoptablePetsLocal,
       adoptablePetsPetfinder: enAdoptablePetsPetfinder,
       adoptablePetsPawPlacer: enAdoptablePetsPawPlacer,
+      adoptablePetsPawPlacerApi: enAdoptablePetsPawPlacerApi,
       dogSpotlight: enDogSpotlight,
       eventsNews: enEventsNews,
       journeyTimeline: enJourneyTimeline,
@@ -160,6 +163,7 @@ i18n.use(initReactI18next).init({
       adoptablePetsLocal: esAdoptablePetsLocal,
       adoptablePetsPetfinder: esAdoptablePetsPetfinder,
       adoptablePetsPawPlacer: esAdoptablePetsPawPlacer,
+      adoptablePetsPawPlacerApi: esAdoptablePetsPawPlacerApi,
       dogSpotlight: esDogSpotlight,
       eventsNews: esEventsNews,
       journeyTimeline: esJourneyTimeline,
@@ -211,6 +215,7 @@ i18n.use(initReactI18next).init({
     "adoptablePetsLocal",
     "adoptablePetsPetfinder",
     "adoptablePetsPawPlacer",
+    "adoptablePetsPawPlacerApi",
     "dogSpotlight",
     "eventsNews",
     "journeyTimeline",

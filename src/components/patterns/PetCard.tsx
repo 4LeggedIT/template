@@ -5,7 +5,9 @@
  * Change it there, then sync it to every site.
  */
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import ContentLink from "@/components/patterns/ContentLink";
 import { resolvePetAgeLabel } from "@/lib/pet-age";
 import { cn } from "@/lib/utils";
 import { safeContentUrl } from "@/lib/safe-url";
@@ -46,6 +48,8 @@ export type PetCardItem = {
   isMicrochipped?: boolean;
   placementType?: "owner-surrender" | "shelter-transfer" | "stray-hold" | "courtesy-listing";
   inquiryMailto?: string;
+  /** Adoption application for this pet (adoptable variant renders an "apply" button). */
+  applyUrl?: string;
   shortDescription?: string;
 };
 
@@ -72,6 +76,7 @@ export type PetCardLabels = {
   monthsLabel?: string;
   yesLabel?: string;
   noLabel?: string;
+  applyLabel?: string;
 };
 
 type PetCardProps = {
@@ -133,6 +138,7 @@ const PetCard = ({
     monthsLabel = "months",
     yesLabel = "Yes",
     noLabel = "No",
+    applyLabel = "Apply to adopt",
   } = labels;
 
   const ageLabel = resolvePetAgeLabel(pet);
@@ -231,8 +237,8 @@ const PetCard = ({
   );
 
   return (
-    <Card className={cn("overflow-hidden border-border/80", pet.featured ? "ring-1 ring-primary/30" : "", className)}>
-      <CardContent className={cn("p-0", variant === "adoptable" ? "space-y-0" : undefined)}>
+    <Card className={cn("overflow-hidden border-border/80", variant === "adoptable" ? "flex h-full flex-col" : "", pet.featured ? "ring-1 ring-primary/30" : "", className)}>
+      <CardContent className={cn("p-0", variant === "adoptable" ? "flex flex-1 flex-col space-y-0" : undefined)}>
         {variant === "adoptable" ? (
           <>
             <div className="relative">
@@ -277,12 +283,18 @@ const PetCard = ({
                 </div>
                 {displayName ? <h5 className="mt-2 text-lg font-semibold text-white">{displayName}</h5> : null}
                 <p className="text-sm text-white/90">
-                  {[ageLabel, pet.gender, pet.breed, pet.size].filter(Boolean).join(" • ")}
+                  {[ageLabel, pet.gender, [pet.breed, pet.secondaryBreed].filter(Boolean).join(" / "), pet.size].filter(Boolean).join(" • ")}
                 </p>
               </div>
             </div>
-            <div className="space-y-3 p-4">
+            <div className="flex flex-1 flex-col gap-3 p-4">
               {pet.summary ? <p className="text-sm text-muted-foreground">{pet.summary}</p> : null}
+              {(pet.color || pet.weightLabel) ? (
+                <p className="text-xs text-muted-foreground">
+                  {[pet.color, pet.weightLabel].filter(Boolean).join(" • ")}
+                </p>
+              ) : null}
+              {healthLine}
               {(pet.temperament || goodWithItems.length > 0) ? (
                 <div className="space-y-1.5">
                   {pet.temperament ? (
@@ -304,9 +316,15 @@ const PetCard = ({
                 </div>
               ) : null}
               {descriptionBlock}
-              {healthLine}
               {pet.expiresAt ? (
                 <p className="text-[11px] text-muted-foreground">{expiresPrefix} {pet.expiresAt}</p>
+              ) : null}
+              {pet.applyUrl ? (
+                <Button asChild size="sm" className="mt-auto w-full">
+                  <ContentLink href={pet.applyUrl} external>
+                    {applyLabel}
+                  </ContentLink>
+                </Button>
               ) : null}
             </div>
           </>

@@ -27,7 +27,7 @@ const AdoptablePetsPawPlacerStandardPage = () => {
   return (
     <>
       <SEOHead
-        title="Adoptable Pets — PawPlacer"
+        title="Adoptable Pets — PawPlacer embed"
         canonicalPath="/standards/adoptable-pets/pawplacer"
         description="AdoptablePetsSection in pawplacer mode: PawPlacer's live listings widget, keyed off an organization ID."
       />

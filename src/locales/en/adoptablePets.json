@@ -9,7 +9,8 @@
     "petfinder": { "title": "Petfinder", "description": "Petfinder's own live pet-scroller widget, embedded via organization ID." },
     "adoptAPet": { "title": "Adopt-a-Pet", "description": "Links out to an org's Adopt-a-Pet shelter page, with fallback preview cards." },
     "getbuddy": { "title": "GetBuddy", "description": "GetBuddy's embeddable listings iframe, keyed off an organization ID." },
-    "pawPlacer": { "title": "PawPlacer", "description": "PawPlacer's own live embed script, keyed off an organization ID — has its own dedicated pattern page." },
+    "pawPlacer": { "title": "PawPlacer embed", "description": "PawPlacer's own live embed widget, keyed off an organization ID — has its own dedicated pattern page." },
+    "pawPlacerApi": { "title": "PawPlacer feed", "description": "PawPlacer's animals shown as the site's own cards, generated at build time from PawPlacer's API, with no embed script." },
     "hybrid": { "title": "Hybrid", "description": "Local listings shown alongside one or more provider adapters at once." }
   },
   "standard": {
@@ -21,7 +22,7 @@
       "Always provide provider fallbacks (links/cards) so content is usable without JS.",
       "Keep provider fallback text in the adapter component only (no page-level duplicates).",
       "Standard helper line is part of provider adapters (`Or view all pets on ...`) — set the sibling `petfinderUrl`/`adoptAPetUrl`/`getbuddyUrl`/`pawPlacerUrl` props on whichever adapter is active so it cross-links to every platform the org is actually listed on.",
-      "Keep conversion actions at section level (`ctas` + `footerCta`) instead of per-card apply buttons.",
+      "Keep conversion actions at section level (`ctas` + `footerCta`) instead of per-card apply buttons, unless a listing carries its own application link (`applyUrl`), which adds an apply button to that card.",
       "`headless=true` renders local listings/cards only, skipping provider embeds and the section title, for embedding inside a custom layout.",
       "`petVariant=\"placement\"` switches card styling/copy for placement (vs adoptable) listings; default is `\"adoptable\"`.",
       "`labels` overrides section copy (empty-state text, feed names) for i18n/site customization.",

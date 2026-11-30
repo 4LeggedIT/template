@@ -1,0 +1,14 @@
+{
+  "sources": {
+    "pawplacer": {
+      "apiKeyEnv": "PAWPLACER_API_KEY",
+      "organizationId": "YOUR-PAWPLACER-ORGANIZATION-ID",
+      "publicStatuses": ["Available", "Hold"],
+      "species": ["dog", "cat"],
+      "fixturePath": "fixtures/pawplacer-pets.json"
+    }
+  },
+  "sort": "newest",
+  "images": { "dir": "out/images/animals", "publicPrefix": "/images/animals" },
+  "output": { "out": "out/animals.json" }
+}

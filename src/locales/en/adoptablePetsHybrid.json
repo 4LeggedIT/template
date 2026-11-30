@@ -21,7 +21,7 @@
       "Use `mode=\"hybrid\"` when a site curates its own featured pets locally but also wants one or more live provider feeds on the same page.",
       "Combine `localPets` with any of `petfinder`, `adoptAPet`, `getBuddy` — each renders its own section in the order: local, then Petfinder, then Adopt-a-Pet, then GetBuddy.",
       "Every provider adapter used in hybrid mode still needs its own `listingsUrl`/sibling cross-link URLs — hybrid doesn't relax the no-JS-fallback requirement (the \"Or view all pets on...\" line) for any individual adapter.",
-      "Keep conversion actions at section level (`ctas` + `footerCta`) instead of per-card apply buttons — this applies across every mode, including hybrid's multiple sub-sections.",
+      "Keep conversion actions at section level (`ctas` + `footerCta`) instead of per-card apply buttons (except a listing's own `applyUrl`) — this applies across every mode, including hybrid's multiple sub-sections.",
       "`headless=true` renders local listings/cards only, skipping provider embeds and the section title, for embedding inside a custom layout.",
       "`labels` overrides section copy (empty-state text, feed names) for i18n/site customization.",
       "Component: `template/src/components/patterns/AdoptablePetsSection.tsx`"

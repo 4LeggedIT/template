@@ -1,0 +1,50 @@
+import type { AdoptablePetLocalItem } from "@/components/patterns/AdoptablePetsSection";
+import { exampleCast } from "@/data/examples/cast";
+import { daysAgoISO, yearsAgoISO } from "@/data/examples/dates";
+
+/**
+ * What `tools/animal-sync` writes for a PawPlacer organization, authored here for the fixed example cast: the listings that
+ * passed the site's public-status filter, already shaped as `AdoptablePetsSection` listings. Provider text (breed, color,
+ * description) arrives as one language, so it is not translated.
+ */
+type FeedDog = {
+  cast: keyof Pick<typeof exampleCast, "juniper" | "buster" | "willow" | "atlas">;
+  breed: string;
+  secondaryBreed?: string;
+  birthDate: string;
+  gender: string;
+  size: string;
+  color: string;
+  weightLabel: string;
+  description?: string;
+  postedDaysAgo: number;
+};
+
+const feedDogs: FeedDog[] = [
+  { cast: "willow", breed: "Border Collie", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(0, 8), gender: "Female", size: "Medium", color: "Black, White", weightLabel: "45 lbs", description: "Quick learner who loves a puzzle toy.", postedDaysAgo: 9 },
+  { cast: "buster", breed: "Boxer", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(4), gender: "Male", size: "Large", color: "Brown / Chocolate, White", weightLabel: "62 lbs", description: "Goofy, loyal, and always up for a walk.", postedDaysAgo: 30 },
+  { cast: "juniper", breed: "Labrador Retriever", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(2), gender: "Female", size: "Medium", color: "Yellow / Tan / Blond / Fawn", weightLabel: "55 lbs", postedDaysAgo: 60 },
+  { cast: "atlas", breed: "Great Pyrenees", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(3), gender: "Male", size: "Large", color: "White", weightLabel: "95 lbs", description: "A gentle giant who loves quiet evenings.", postedDaysAgo: 90 },
+];
+
+export const pawPlacerFeedExample: AdoptablePetLocalItem[] = feedDogs.map((dog) => {
+  const member = exampleCast[dog.cast];
+  return {
+    id: `pawplacer:${member.id}`,
+    name: member.name,
+    imageSrc: member.image,
+    imageAlt: member.name,
+    breed: dog.breed,
+    secondaryBreed: dog.secondaryBreed,
+    birthDate: dog.birthDate,
+    gender: dog.gender,
+    size: dog.size,
+    color: dog.color,
+    weightLabel: dog.weightLabel,
+    description: dog.description,
+    statusLabel: "Available",
+    isSpayedNeutered: true,
+    postedAt: daysAgoISO(dog.postedDaysAgo),
+    applyUrl: `https://example.org/adopt/${member.id}`,
+  };
+});
