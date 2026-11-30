@@ -77,5 +77,15 @@
       "Traduzca el cargo o la función de la persona. Nunca traduzca su nombre.",
       "Entregue la descripción de la calificación con estrellas y la etiqueta de \"leer más\" en el idioma del visitante."
     ]
+  },
+  "translated": {
+    "title": "Testimonio escrito en otro idioma",
+    "description": "Este testimonio se escribió en español. Cuando la página se muestra en inglés, el testimonio es nuestra traducción y una nota breve debajo lo indica. En español se muestran las palabras originales y no hay nota.",
+    "sectionTitle": "Testimonio traducido",
+    "quote": "Cuando adoptamos a Willow no sabíamos qué esperar, y todo el equipo respondió cada pregunta, hasta las más tontas. Ahora duerme a los pies de nuestra cama.",
+    "author": "Marisol",
+    "authorMeta": "Adoptante",
+    "note": "Escrito originalmente en {{language}}. Traducido por nosotros.",
+    "language": "español"
   }
 }

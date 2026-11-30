@@ -6,10 +6,13 @@ import TestimonialsSection, { type TestimonialItem } from "@/components/patterns
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import ExampleBlock from "@/components/standards/ExampleBlock";
+import { isTranslatedFrom, toContentLocale } from "@/lib/localized-content";
 import StandardLocalization from "@/components/standards/StandardLocalization";
 
 const TestimonialsStandardPage = () => {
-  const { t } = useTranslation(["testimonials", "common"]);
+  const { t, i18n } = useTranslation(["testimonials", "common"]);
+  const displayed = toContentLocale(i18n.resolvedLanguage);
 
   const sampleTestimonials: TestimonialItem[] = [
     {
@@ -46,6 +49,21 @@ const TestimonialsStandardPage = () => {
       authorTitle: t("testimonials:items.longform.authorTitle"),
       authorMeta: t("testimonials:items.longform.authorMeta"),
       rating: 5,
+    },
+  ];
+
+  // Written in Spanish: shown as our translation (with a note) in English, as the original (no note) in Spanish.
+  const translatedSample: TestimonialItem[] = [
+    {
+      id: "t-translated",
+      quote: t("testimonials:translated.quote"),
+      author: t("testimonials:translated.author"),
+      authorMeta: t("testimonials:translated.authorMeta"),
+      rating: 5,
+      sourceLocale: "es",
+      translationNote: isTranslatedFrom("es", displayed)
+        ? t("testimonials:translated.note", { language: t("testimonials:translated.language") })
+        : undefined,
     },
   ];
 
@@ -124,6 +142,15 @@ const TestimonialsStandardPage = () => {
             }}
           />
         </div>
+
+        <ExampleBlock title={t("testimonials:translated.title")} description={t("testimonials:translated.description")}>
+          <TestimonialsSection
+            title={t("testimonials:translated.sectionTitle")}
+            testimonials={translatedSample}
+            layout="featured"
+            labels={{ ratingLabel: t("testimonials:labels.ratingLabel") }}
+          />
+        </ExampleBlock>
 
         <StandardSnippet code={snippetExample} />
 

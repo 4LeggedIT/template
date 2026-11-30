@@ -77,5 +77,15 @@
       "Translate the person's role or title. Never translate their name.",
       "Pass the star-rating description and the \"read more\" label in the visitor's language."
     ]
+  },
+  "translated": {
+    "title": "Quote written in another language",
+    "description": "This quote was written in Spanish. When the page is shown in English, the quote is our translation and a short note under it says so. In Spanish the original words are shown and there is no note.",
+    "sectionTitle": "Translated testimonial",
+    "quote": "When we adopted Willow we didn't know what to expect, and the whole team answered every question, even the silly ones. She sleeps at the foot of our bed now.",
+    "author": "Marisol",
+    "authorMeta": "Adopter",
+    "note": "Originally written in {{language}}. Translated by us.",
+    "language": "Spanish"
   }
 }
