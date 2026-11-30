@@ -70,7 +70,7 @@ const TemplateStandardsHomePage = () => {
       <SEOHead
         title="Template Standards"
         canonicalPath="/standards"
-        description="Template standards for the standardized website baseline, with a page for each pattern."
+        description="Template standards for the standardized website baseline, with a page for each pattern, including a live example and usage rules."
       />
       <PageHero
         eyebrow={t("common:nav.standards")}
