@@ -1,12 +1,13 @@
 import { useTranslation } from "react-i18next";
 import AdoptablePetsSection from "@/components/patterns/AdoptablePetsSection";
 import StandardSnippet from "@/components/StandardSnippet";
+import StandardFiles from "@/components/standards/StandardFiles";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 
-const EXAMPLE_ORG_ID = "f2dde60b-b590-419c-8433-3df89bebf641";
+const EXAMPLE_ORG_ID = "00000000-0000-4000-8000-000000000000";
 
 const AdoptablePetsPawPlacerEmbedStandardPage = () => {
   const { t } = useTranslation(["adoptablePetsPawPlacerEmbed", "common"]);
@@ -61,6 +62,8 @@ const AdoptablePetsPawPlacerEmbedStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="adoptable-pets-pawplacer-embed" />
 
         <CollapsibleSection card title={t("adoptablePetsPawPlacerEmbed:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

@@ -5,12 +5,17 @@ export const daysAgoISO = (days: number) => new Date(Date.now() - days * DAY_MS)
 
 export const daysFromNowISO = (days: number) => new Date(Date.now() + days * DAY_MS).toISOString().slice(0, 10);
 
-/** A birth date `years` (and optional extra `months`) ago, so example ages never drift. */
+/**
+ * A birth date `years` (and optional extra `months`) ago, so example ages never drift. Built from local calendar parts (the
+ * same ones the age label reads), never `toISOString()`, which would shift the day in the evening and make an age one month short.
+ */
 export const yearsAgoISO = (years: number, months = 0) => {
-  const d = new Date();
-  d.setFullYear(d.getFullYear() - years);
-  d.setMonth(d.getMonth() - months);
-  return d.toISOString().slice(0, 10);
+  const now = new Date();
+  const target = new Date(now.getFullYear() - years, now.getMonth() - months, 1);
+  const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+  target.setDate(Math.min(now.getDate(), lastDay));
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(target.getDate())}`;
 };
 
 /** The most recent `weekday` (0 = Sunday ... 6 = Saturday) on or before `daysAgo` days ago, as YYYY-MM-DD. */
