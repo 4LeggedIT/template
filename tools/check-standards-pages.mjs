@@ -17,12 +17,19 @@ if (!fs.existsSync(pagesDir)) {
 }
 
 const failures = [];
+// "Files to install" card (<StandardFiles id="..." />): required on the pilot pages, and every id must have a generated manifest.
+const filesPilotPages = /^AdoptablePets/;
+const manifestPath = path.join(projectRoot, "src", "data", "generated", "pattern-files.json");
+const manifests = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
 const pages = fs.readdirSync(pagesDir).filter((name) => /(StandardPage|PatternPage)\.tsx$/.test(name));
 
 for (const name of pages) {
   const source = fs.readFileSync(path.join(pagesDir, name), "utf8");
   if (!/<StandardSnippet\b[^>]*\bcode=/.test(source)) failures.push(`${name}: missing the Snippet section (<StandardSnippet code={...} />)`);
   if (!/:standard\.title"/.test(source)) failures.push(`${name}: missing the Standard rules card (t("<ns>:standard.title"))`);
+  const filesId = /<StandardFiles\s+id="([^"]+)"/.exec(source)?.[1];
+  if (filesPilotPages.test(name) && !filesId) failures.push(`${name}: missing the Files to install card (<StandardFiles id="..." />)`);
+  if (filesId && !manifests[filesId]) failures.push(`${name}: StandardFiles id "${filesId}" has no manifest (run npm run gen:pattern-files)`);
 }
 
 if (failures.length) {

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import AdoptablePetsSection from "@/components/patterns/AdoptablePetsSection";
 import StandardSnippet from "@/components/StandardSnippet";
+import StandardFiles from "@/components/standards/StandardFiles";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import {
@@ -60,6 +61,8 @@ const AdoptablePetsPetfinderEmbedStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="adoptable-pets-petfinder-embed" />
 
         <CollapsibleSection card title={t("adoptablePetsPetfinderEmbed:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import AdoptablePetsSection from "@/components/patterns/AdoptablePetsSection";
 import StandardSnippet from "@/components/StandardSnippet";
+import StandardFiles from "@/components/standards/StandardFiles";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import ExampleBlock from "@/components/standards/ExampleBlock";
@@ -42,6 +43,8 @@ const AdoptablePetsPawPlacerApiStandardPage = () => {
         </ExampleBlock>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="adoptable-pets-pawplacer-api" />
 
         <CollapsibleSection card title={t("adoptablePetsPawPlacerApi:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

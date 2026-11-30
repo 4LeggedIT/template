@@ -1,0 +1,80 @@
+{
+  "_comment": "Per standards page: the entry file to trace and what imports cannot reveal. Everything else in src/data/generated/pattern-files.json is derived from the code by tools/gen-pattern-files.mjs. cspPatterns limits the CSP hosts to the patterns this mode actually loads (the files are all required because they are imported statically, but a site only allows the hosts of the embeds it uses); omit for all.",
+  "examples": {
+    "adoptable-pets": {
+      "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+      "data": [
+        "The adoptable pets list for the site (any mode that needs one)"
+      ]
+    },
+    "adoptable-pets-local": {
+      "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+      "data": [
+        "The site's own list of pets, passed as localPets"
+      ],
+      "cspPatterns": []
+    },
+    "adoptable-pets-petfinder-embed": {
+      "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+      "config": [
+        "petfinder.shelterId or petfinderUrl: the rescue's Petfinder identifiers"
+      ],
+      "cspPatterns": [
+        "PetfinderScrollerEmbed"
+      ]
+    },
+    "adoptable-pets-adopt-a-pet-embed": {
+      "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+      "config": [
+        "adoptAPet.shelterId: the rescue's Adopt-a-Pet shelter ID"
+      ],
+      "cspPatterns": [
+        "AdoptAPetEmbed"
+      ]
+    },
+    "adoptable-pets-getbuddy-embed": {
+      "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+      "config": [
+        "getBuddy.shelterId: the rescue's GetBuddy shelter ID"
+      ],
+      "cspPatterns": [
+        "AdoptablePetsSection"
+      ]
+    },
+    "adoptable-pets-pawplacer-embed": {
+      "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+      "config": [
+        "pawPlacer.organizationId: the rescue's PawPlacer organization ID"
+      ],
+      "cspPatterns": [
+        "PawPlacerEmbed"
+      ]
+    },
+    "adoptable-pets-pawplacer-api": {
+      "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+      "toolDirs": [
+        "tools/animal-sync"
+      ],
+      "env": [
+        "PAWPLACER_API_KEY (read-only key, build environment only)"
+      ],
+      "config": [
+        "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species"
+      ],
+      "scripts": [
+        "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror (before the site build)"
+      ],
+      "data": [
+        "out/animals.json and out/images/animals/ written by the tool, then passed as localPets"
+      ],
+      "cspPatterns": []
+    },
+    "adoptable-pets-hybrid": {
+      "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+      "data": [
+        "The site's own list of pets, passed as localPets",
+        "The provider identifiers for the embed it shows beside the list"
+      ]
+    }
+  }
+}

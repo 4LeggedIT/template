@@ -4,6 +4,7 @@ import { toContentLocale } from "@/lib/localized-content";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import { Link } from "react-router-dom";
 import StandardSnippet from "@/components/StandardSnippet";
+import StandardFiles from "@/components/standards/StandardFiles";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -64,6 +65,8 @@ const AdoptablePetsStandardPage = () => {
         </div>
 
         <StandardSnippet code={snippetExample} />
+
+        <StandardFiles id="adoptable-pets" />
 
         <CollapsibleSection card title={t("adoptablePets:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">

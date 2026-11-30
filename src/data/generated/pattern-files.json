@@ -1,0 +1,454 @@
+{
+  "adoptable-pets": {
+    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "'sha256-6xWqCbQkmS360Qo2i531yAtDF22LJu5b7iox6IogIzI='",
+        "https://images.adoptapet.com",
+        "https://www.pawplacer.com",
+        "https://www.petfinder.com"
+      ],
+      "frameSrc": [
+        "http://searchtools.adoptapet.com",
+        "https://searchtools.adoptapet.com",
+        "https://www.getbuddy.com",
+        "https://www.pawplacer.com"
+      ],
+      "imgSrc": [
+        "https://dbw3zep4prcju.cloudfront.net",
+        "https://images.adoptapet.com"
+      ],
+      "connectSrc": [
+        "https://psl.petfinder.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": [
+      "The adoptable pets list for the site (any mode that needs one)"
+    ]
+  },
+  "adoptable-pets-local": {
+    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": [
+      "The site's own list of pets, passed as localPets"
+    ]
+  },
+  "adoptable-pets-petfinder-embed": {
+    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://www.petfinder.com"
+      ],
+      "connectSrc": [
+        "https://psl.petfinder.com"
+      ],
+      "imgSrc": [
+        "https://dbw3zep4prcju.cloudfront.net"
+      ]
+    },
+    "env": [],
+    "config": [
+      "petfinder.shelterId or petfinderUrl: the rescue's Petfinder identifiers"
+    ],
+    "scripts": [],
+    "data": []
+  },
+  "adoptable-pets-adopt-a-pet-embed": {
+    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "'sha256-6xWqCbQkmS360Qo2i531yAtDF22LJu5b7iox6IogIzI='",
+        "https://images.adoptapet.com"
+      ],
+      "frameSrc": [
+        "http://searchtools.adoptapet.com",
+        "https://searchtools.adoptapet.com"
+      ],
+      "imgSrc": [
+        "https://images.adoptapet.com"
+      ]
+    },
+    "env": [],
+    "config": [
+      "adoptAPet.shelterId: the rescue's Adopt-a-Pet shelter ID"
+    ],
+    "scripts": [],
+    "data": []
+  },
+  "adoptable-pets-getbuddy-embed": {
+    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "frameSrc": [
+        "https://www.getbuddy.com"
+      ]
+    },
+    "env": [],
+    "config": [
+      "getBuddy.shelterId: the rescue's GetBuddy shelter ID"
+    ],
+    "scripts": [],
+    "data": []
+  },
+  "adoptable-pets-pawplacer-embed": {
+    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "https://www.pawplacer.com"
+      ],
+      "frameSrc": [
+        "https://www.pawplacer.com"
+      ]
+    },
+    "env": [],
+    "config": [
+      "pawPlacer.organizationId: the rescue's PawPlacer organization ID"
+    ],
+    "scripts": [],
+    "data": []
+  },
+  "adoptable-pets-pawplacer-api": {
+    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [
+      "tools/animal-sync/README.md",
+      "tools/animal-sync/adapters/manifest.mjs",
+      "tools/animal-sync/adapters/pawplacer.mjs",
+      "tools/animal-sync/animal-sync.config.json",
+      "tools/animal-sync/cli.mjs",
+      "tools/animal-sync/core/petcard.mjs",
+      "tools/animal-sync/core/pipeline.mjs",
+      "tools/animal-sync/core/schema.mjs",
+      "tools/animal-sync/core/vocab.mjs",
+      "tools/animal-sync/sinks/images-local.mjs",
+      "tools/animal-sync/sinks/json-file.mjs"
+    ],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [
+      "PAWPLACER_API_KEY (read-only key, build environment only)"
+    ],
+    "config": [
+      "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species"
+    ],
+    "scripts": [
+      "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror (before the site build)"
+    ],
+    "data": [
+      "out/animals.json and out/images/animals/ written by the tool, then passed as localPets"
+    ]
+  },
+  "adoptable-pets-hybrid": {
+    "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx"
+      ],
+      "lib": [
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "scriptSrc": [
+        "'sha256-6xWqCbQkmS360Qo2i531yAtDF22LJu5b7iox6IogIzI='",
+        "https://images.adoptapet.com",
+        "https://www.pawplacer.com",
+        "https://www.petfinder.com"
+      ],
+      "frameSrc": [
+        "http://searchtools.adoptapet.com",
+        "https://searchtools.adoptapet.com",
+        "https://www.getbuddy.com",
+        "https://www.pawplacer.com"
+      ],
+      "imgSrc": [
+        "https://dbw3zep4prcju.cloudfront.net",
+        "https://images.adoptapet.com"
+      ],
+      "connectSrc": [
+        "https://psl.petfinder.com"
+      ]
+    },
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": [
+      "The site's own list of pets, passed as localPets",
+      "The provider identifiers for the embed it shows beside the list"
+    ]
+  }
+}

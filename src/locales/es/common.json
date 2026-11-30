@@ -34,5 +34,27 @@
   "snippet": {
     "title": "Fragmento de código",
     "description": "La importación, el componente con sus propiedades obligatorias y una entrada de datos de ejemplo. Cópielo y reemplace los valores de ejemplo."
+  },
+  "files": {
+    "title": "Archivos que se instalan",
+    "description": "Todo lo que un sitio necesita para que este ejemplo compile y funcione. Los archivos de código, los paquetes y los hosts de la política de seguridad se generan a partir del código, por lo que esta lista se mantiene al día. Copie los archivos de código desde la plantilla; un sitio creado desde la plantilla ya tiene la mayoría.",
+    "patterns": "Componentes de patrón",
+    "ui": "Componentes de interfaz",
+    "lib": "Funciones auxiliares",
+    "types": "Tipos",
+    "other": "Otros archivos de código",
+    "tools": "Archivos de herramientas de compilación",
+    "packages": "Paquetes de npm",
+    "csp": "Hosts que la política de seguridad debe permitir (Content-Security-Policy)",
+    "scriptSrc": "Scripts",
+    "connectSrc": "Solicitudes de red",
+    "frameSrc": "Marcos",
+    "imgSrc": "Imágenes",
+    "env": "Variables de entorno",
+    "config": "Configuración",
+    "scripts": "Comandos que se ejecutan",
+    "data": "Datos que se deben proporcionar",
+    "none": "No hay nada que permitir: este ejemplo no carga hosts de terceros.",
+    "staticNote": "Todos los archivos de patrón son necesarios aunque el sitio use un solo modo, porque se importan de forma estática."
   }
 }

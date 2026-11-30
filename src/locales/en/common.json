@@ -34,5 +34,27 @@
   "snippet": {
     "title": "Snippet",
     "description": "The import, the component with its required props, and one sample data entry. Copy it and replace the sample values."
+  },
+  "files": {
+    "title": "Files to install",
+    "description": "Everything a site needs for this example to compile and run. Code files, packages and security-policy hosts are generated from the code, so this list stays current. Copy the code files from the template; a site that scaffolds from the template already has most of them.",
+    "patterns": "Pattern components",
+    "ui": "UI components",
+    "lib": "Helpers",
+    "types": "Types",
+    "other": "Other source files",
+    "tools": "Build tool files",
+    "packages": "npm packages",
+    "csp": "Security-policy hosts to allow (Content-Security-Policy)",
+    "scriptSrc": "Scripts",
+    "connectSrc": "Network requests",
+    "frameSrc": "Frames",
+    "imgSrc": "Images",
+    "env": "Environment variables",
+    "config": "Configuration",
+    "scripts": "Scripts to run",
+    "data": "Data to provide",
+    "none": "Nothing to allow: this example loads no third-party hosts.",
+    "staticNote": "All pattern files are required even when a site uses one mode, because they are imported statically."
   }
 }
