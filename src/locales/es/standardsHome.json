@@ -1,11 +1,7 @@
 {
   "hero": {
     "title": "Estándares de la plantilla",
-    "description": "Estándares operativos y guía de migración para la plantilla. Cada página de patrón incluye su propio ejemplo en vivo."
-  },
-  "status": {
-    "label": "Estado:",
-    "text": "Los estándares se mantienen en este centro. Los cambios deben incluir una actualización de estándares y notas de migración."
+    "description": "Estándares operativos para la plantilla. Cada página de patrón incluye su propio ejemplo en vivo."
   },
   "sections": {
     "adoptablePets": { "title": "Patrón de Mascotas Adoptables", "description": "Estructura unificada de mascotas adoptables con adaptadores de proveedores y comportamiento de respaldo." },

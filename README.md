@@ -77,7 +77,7 @@ If you want the technical details, examples, or implementation standards, use th
 - **Template repository (source):** https://github.com/4LeggedIT/template
 - **4leggedIT website:** https://www.4leggedit.com
 
-These resources explain the current standards (including form fallbacks, FAQ patterns, no-JS checks, and migration guidance).
+These resources explain the current standards (including form fallbacks, FAQ patterns, and no-JS checks).
 
 ---
 

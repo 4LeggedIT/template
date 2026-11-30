@@ -70,7 +70,7 @@ const TemplateStandardsHomePage = () => {
       <SEOHead
         title="Template Standards"
         canonicalPath="/standards"
-        description="Template standards and migration documentation for the standardized website baseline, with a page for each pattern and workflow."
+        description="Template standards for the standardized website baseline, with a page for each pattern."
       />
       <PageHero
         eyebrow={t("common:nav.standards")}
@@ -81,14 +81,6 @@ const TemplateStandardsHomePage = () => {
           { label: t("common:nav.standards") },
         ]}
       />
-      <section className="container px-4 pt-6">
-        <div className="mx-auto max-w-5xl rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm text-muted-foreground">
-          <p>
-            <span className="font-medium text-foreground">{t("standardsHome:status.label")}</span>{" "}
-            {t("standardsHome:status.text")}
-          </p>
-        </div>
-      </section>
       <section className="container space-y-8 px-4 py-10">
         {groupedSections.map(({ group, sections }) => (
           <div key={group} className="space-y-3">

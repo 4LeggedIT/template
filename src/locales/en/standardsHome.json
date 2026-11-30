@@ -1,11 +1,7 @@
 {
   "hero": {
     "title": "Template standards",
-    "description": "Operational standards and migration guidance for the template. Each pattern page below includes its own live example."
-  },
-  "status": {
-    "label": "Status:",
-    "text": "Standards are maintained in this hub. Changes should include a standards update and migration notes."
+    "description": "Operational standards for the template. Each pattern page below includes its own live example."
   },
   "sections": {
     "adoptablePets": { "title": "Adoptable Pets Pattern", "description": "Unified adoptable pets shell with provider adapters and fallback behavior." },
