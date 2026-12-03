@@ -5,12 +5,14 @@
   },
   "breadcrumb": "Home Highlight Pattern",
   "example": {
-    "imageAlt": "Volunteers and a rescued dog at a community adoption event"
+    "imageAlt": "Volunteers and a rescued dog at a community adoption event",
+    "newsLink": "More News & Events",
+    "blogLink": "Read the Blog"
   },
   "sections": {
     "withImage": {
       "title": "Events and News, with a photo",
-      "description": "The highlighted item has a photo, so the card shows it."
+      "description": "The highlighted item has a photo, so the card shows it. The buttons underneath link to the News and Blog pages."
     },
     "withoutImage": {
       "title": "Events and News, without a photo",
@@ -22,7 +24,7 @@
     },
     "mixed": {
       "title": "Mixed, up to three items",
-      "description": "Up to three highlighted items from News/Events and the blog, newest first. One shows as a large card; two or three show as a row of smaller ones."
+      "description": "Up to three highlighted items from News/Events and the blog, newest first. One shows as a large card; two or three show as a row of smaller ones. The buttons underneath link to the News and Blog pages."
     }
   },
   "standard": {
@@ -34,6 +36,7 @@
       "To mix content types (e.g. events/news plus blog) on one homepage, call both selectors, concatenate the results, sort by each item's `sortMs` descending, then slice to the first 3 before passing to `HomeHighlightSection`. `HomeHighlightSection` also defensively caps at `MAX_HOME_HIGHLIGHT_ITEMS` (3) itself.",
       "One item renders the original horizontal featured card; two or three render as a responsive grid of compact cards instead — the component switches layout automatically based on `items.length`.",
       "When nothing is flagged, a selector returns `[]` and `HomeHighlightSection` renders nothing at all — deliberately no fallback to \"most recent entry\" and no empty-state placeholder. An editor must explicitly flag each item they want surfaced; never auto-pin a site's first/only entry.",
+      "Pass `links` (`{ href, label }[]`) to add buttons under the cards that lead to the News and Blog listing pages. Include a link only when that section has published content: the page decides, so a site with no blog simply omits the Blog button. The first link is the filled button, the rest are outlined. Omit `links` for no buttons.",
       "Renders `imageSrc`/`imageAlt` only when present; never a broken-image placeholder for items without one.",
       "Distinct from `HomeEventBanner` (dismissible, time-bound event announcements) and from a full `EventsNewsSection`/`BlogSection` listing (shows everything) — this is a small set of curated highlights, not a listing.",
       "No dedicated site-specific wrapper file is required; a site's `Index.tsx` (or equivalent home page) calls the relevant selector(s) and passes the result straight into `HomeHighlightSection`.",

@@ -50,10 +50,19 @@ const NewsHighlightStandardPage = () => {
     .sort((a, b) => b.sortMs - a.sortMs)
     .slice(0, 3);
 
+  // The "see all" buttons a real Home.tsx passes when the site has News/Events entries and Blog posts.
+  const highlightLinks = [
+    { href: "/standards/events-news", label: t("newsHighlight:example.newsLink") },
+    { href: "/standards/blog", label: t("newsHighlight:example.blogLink") },
+  ];
+
   const snippetExample = buildExampleSnippet({
     component: "HomeHighlightSection",
     imports: ['import { getEventsNewsHighlightItems } from "@/components/patterns/EventsNewsSection.helpers";'],
-    props: { items: rawCode("getEventsNewsHighlightItems(eventsNewsEntries)") },
+    props: {
+      items: rawCode("getEventsNewsHighlightItems(eventsNewsEntries)"),
+      links: rawCode('[{ href: "/news", label: "More News & Events" }, { href: "/blog", label: "Read the Blog" }]'),
+    },
   });
 
   return (
@@ -78,7 +87,7 @@ const NewsHighlightStandardPage = () => {
         <div className="space-y-3">
           <h2 className="text-lg font-semibold">{t("newsHighlight:sections.withImage.title")}</h2>
           <p className="text-sm text-muted-foreground">{t("newsHighlight:sections.withImage.description")}</p>
-          <HomeHighlightSection items={getEventsNewsHighlightItems(withImageEntries)} />
+          <HomeHighlightSection items={getEventsNewsHighlightItems(withImageEntries)} links={highlightLinks} />
         </div>
 
         <div className="space-y-3">
@@ -96,7 +105,7 @@ const NewsHighlightStandardPage = () => {
         <div className="space-y-3">
           <h2 className="text-lg font-semibold">{t("newsHighlight:sections.mixed.title")}</h2>
           <p className="text-sm text-muted-foreground">{t("newsHighlight:sections.mixed.description")}</p>
-          <HomeHighlightSection items={mixedItems} />
+          <HomeHighlightSection items={mixedItems} links={highlightLinks} />
         </div>
 
         <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("newsHighlight:sections.withImage.title") })} />

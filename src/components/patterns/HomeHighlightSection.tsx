@@ -37,6 +37,15 @@ export type HomeHighlightSectionLabels = {
   ctaLabel?: string;
 };
 
+/**
+ * A "see all" button rendered under the cards (e.g. "All news and events", "Read the blog").
+ * The page decides which to pass, so a link to a section that has no content yet is simply omitted.
+ */
+export type HomeHighlightLink = {
+  href: string;
+  label: string;
+};
+
 type HomeHighlightSectionProps = {
   /**
    * Pre-selected via one or more source modules' `get*HighlightItems()` selectors — merge and
@@ -49,6 +58,12 @@ type HomeHighlightSectionProps = {
   description?: string;
   className?: string;
   labels?: HomeHighlightSectionLabels;
+  /**
+   * Optional buttons centered under the cards, linking to the site's News and/or Blog listing
+   * pages. Pass only the ones whose section has published content; an empty or omitted list
+   * renders no buttons. The first is the filled primary button, the rest are outlined.
+   */
+  links?: HomeHighlightLink[];
 };
 
 const FeaturedHighlightCard = ({
@@ -149,7 +164,7 @@ const CompactHighlightCard = ({
   </Card>
 );
 
-const HomeHighlightSection = ({ items, title, description, className, labels = {} }: HomeHighlightSectionProps) => {
+const HomeHighlightSection = ({ items, title, description, className, labels = {}, links = [] }: HomeHighlightSectionProps) => {
   const { eyebrow = "Featured update", ctaLabel = "Read more" } = labels;
   const visibleItems = items.slice(0, MAX_HOME_HIGHLIGHT_ITEMS);
 
@@ -173,6 +188,18 @@ const HomeHighlightSection = ({ items, title, description, className, labels = {
           ))}
         </div>
       )}
+
+      {links.length > 0 ? (
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          {links.map((link, index) => (
+            <Button key={link.href} asChild size="lg" variant={index === 0 ? "default" : "outline"} className="rounded-full">
+              <ContentLink href={link.href} external={false}>
+                {link.label}
+              </ContentLink>
+            </Button>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 };
