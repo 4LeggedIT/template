@@ -43,14 +43,14 @@
   "standard": {
     "title": "Reglas de uso",
     "items": [
-      "Usa `MediaCarouselSection` en lugar de un carrusel de fotos local de la página.",
+      "Use `MediaCarouselSection` en lugar de un carrusel de fotos local de la página.",
       "`name`, `description` y `href` son opcionales e independientes: una tarjeta sin ninguno se muestra como una foto simple.",
       "Varias tarjetas pueden compartir un mismo `href`; una historia suele tener más de una foto.",
       "El encabezado pertenece a la página, no al módulo: así los niveles de encabezado se mantienen correctos.",
       "Las fotos nunca se recortan: las tarjetas usan `aspect-[3/4]` con `object-contain`, de modo que siempre se ve la imagen completa.",
       "`href` pasa por `safeContentUrl`; un esquema no permitido deja la tarjeta sin enlace en vez de descartarla.",
       "Los destinos de ancla necesitan un `scroll-mt-*` acorde al encabezado fijo del sitio, o quedarán ocultos debajo.",
-      "Deja `autoPlayDelayMs` sin definir cuando las tarjetas sean enlaces: un carrusel que avanza solo mueve el enlace bajo el puntero.",
+      "Deje `autoPlayDelayMs` sin definir cuando las tarjetas sean enlaces: un carrusel que avanza solo mueve el enlace bajo el puntero.",
       "Una tarjeta de video enlaza solo desde su pie; envolver `<video controls>` en un enlace navegaría al pulsar reproducir.",
       "Componente: `template/src/components/patterns/MediaCarouselSection.tsx`"
     ]

@@ -58,7 +58,7 @@
     },
     "relatedLinks": {
       "before": "enlaza a la historia detrás de la etapa — la noticia o entrada de blog que la anunció. Un href que empieza con",
-      "mid": "se renderiza como enlace del lado del cliente; cualquier otro abre en una pestaña nueva. Nunca uses",
+      "mid": "se renderiza como enlace del lado del cliente; cualquier otro abre en una pestaña nueva. Nunca use",
       "after": "para una ruta interna — siempre abre una pestaña nueva, así que el sitio se abriría a sí mismo en una segunda."
     },
     "emptyState": {

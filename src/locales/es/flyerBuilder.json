@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "Patrón de creador de volantes",
-    "description": "Usa FlyerBuilderSection para que una persona cree un volante imprimible o una imagen con una foto, unos datos y un teléfono, todo en el navegador."
+    "description": "Use FlyerBuilderSection para que una persona cree un volante imprimible o una imagen con una foto, unos datos y un teléfono, todo en el navegador."
   },
   "breadcrumb": "Patrón de Creador de Volantes",
   "sections": {
@@ -13,8 +13,8 @@
   "standard": {
     "title": "Reglas de uso",
     "items": [
-      "Usa `FlyerBuilderSection` cuando una persona deba crear su propio volante (perro perdido, perro encontrado) con una foto, unos datos y un teléfono. Para volantes ya hechos que publica la organización, usa `FlyerLibrarySection`.",
-      "Un tipo de volante es un `FlyerSpec` (datos): texto fijo por idioma, paleta, diseño y campos. Parte de `lostDogFlyerSpec` o `foundDogFlyerSpec` en `FlyerBuilderSection.specs.ts` y extiéndelo para cambiar el texto. Importa el tipo `FlyerSpec` del patrón; nunca lo vuelvas a declarar.",
+      "Use `FlyerBuilderSection` cuando una persona deba crear su propio volante (perro perdido, perro encontrado) con una foto, unos datos y un teléfono. Para volantes ya hechos que publica la organización, use `FlyerLibrarySection`.",
+      "Un tipo de volante es un `FlyerSpec` (datos): texto fijo por idioma, paleta, diseño y campos. Parta de `lostDogFlyerSpec` o `foundDogFlyerSpec` en `FlyerBuilderSection.specs.ts` y extiéndalo para cambiar el texto. Importe el tipo `FlyerSpec` del patrón; nunca lo vuelva a declarar.",
       "El volante no lleva nombre, logotipo ni teléfono de la organización. El teléfono es el de la persona.",
       "Todo ocurre en el navegador. No se sube nada, se descartan los datos de ubicación de la foto y el patrón no hace llamadas de red, así que no necesita entrada en el registro de CSP.",
       "La foto nunca se recorta: se dibuja completa, con sus proporciones, dentro de los márgenes de la página.",
