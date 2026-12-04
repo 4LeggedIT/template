@@ -49,6 +49,7 @@ import DocumentsStandardPage from "@/pages/standards/DocumentsStandardPage";
 import BlogStandardPage from "@/pages/standards/BlogStandardPage";
 import EventsNewsExampleEventDetailPage from "@/pages/examples/EventsNewsExampleEventDetailPage";
 import BlogExamplePostPage from "@/pages/examples/BlogExamplePostPage";
+import PetProfileExamplePage from "@/pages/examples/PetProfileExamplePage";
 import NewsArticleExamplePage from "@/pages/news/NewsArticleExamplePage";
 import NewsVideoArticleExamplePage from "@/pages/news/NewsVideoArticleExamplePage";
 import NewsSocialEmbedArticleExamplePage from "@/pages/news/NewsSocialEmbedArticleExamplePage";
@@ -109,6 +110,7 @@ const AppRoutes = () => {
         <Route path="/news/example-video-article" element={<NewsVideoArticleExamplePage />} />
         <Route path="/news/example-social-embed-article" element={<NewsSocialEmbedArticleExamplePage />} />
         <Route path="/examples/blog/:slug" element={<BlogExamplePostPage />} />
+        <Route path="/examples/adoptable-pets/:slug" element={<PetProfileExamplePage />} />
         <Route path="/standards" element={<TemplateStandardsHomePage />} />
         <Route path="/standards/adoptable-pets" element={<AdoptablePetsStandardPage />} />
         <Route path="/standards/adoptable-pets/local" element={<AdoptablePetsLocalStandardPage />} />

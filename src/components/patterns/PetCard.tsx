@@ -5,15 +5,20 @@
  * Change it there, then sync it to every site.
  */
 import { useEffect, useState } from "react";
+import { Calendar, ChevronLeft, ChevronRight, PawPrint } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import ContentLink from "@/components/patterns/ContentLink";
 import { resolvePetAgeLabel } from "@/lib/pet-age";
+import { statusPillClass } from "@/lib/pet-status";
 import { cn } from "@/lib/utils";
 import { safeContentUrl } from "@/lib/safe-url";
 
 export type PetCardItem = {
   id: string;
+  /** URL-safe profile slug (animal-sync fills it); used with `profilePath` on the section. */
+  slug?: string;
+  species?: string;
   name?: string;
   alias?: string;
   imageSrc: string;
@@ -51,6 +56,10 @@ export type PetCardItem = {
   /** Adoption application for this pet (adoptable variant renders an "apply" button). */
   applyUrl?: string;
   shortDescription?: string;
+  /** Link to this pet's own profile page; the adoptable card then shows "View profile". */
+  profileHref?: string;
+  /** Optional quiet link under the buttons (for example a sponsor page). Off unless set. */
+  secondaryAction?: { label: string; href: string; external?: boolean };
 };
 
 export type PetCardLabels = {
@@ -77,6 +86,8 @@ export type PetCardLabels = {
   yesLabel?: string;
   noLabel?: string;
   applyLabel?: string;
+  viewProfileLabel?: string;
+  readFullBioLabel?: string;
 };
 
 type PetCardProps = {
@@ -139,6 +150,8 @@ const PetCard = ({
     yesLabel = "Yes",
     noLabel = "No",
     applyLabel = "Apply to adopt",
+    viewProfileLabel = "View profile",
+    readFullBioLabel = "Read full bio",
   } = labels;
 
   const ageLabel = resolvePetAgeLabel(pet);
@@ -157,6 +170,9 @@ const PetCard = ({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setActiveImageIndex(0);
   }, [pet.id, gallery.length]);
+
+  const breedLine = [pet.breed, pet.secondaryBreed].filter(Boolean).join(" / ");
+  const ageGenderLine = [ageLabel, pet.gender].filter(Boolean).join(" • ");
 
   const goodWithItems = [
     pet.goodWithDogs ? goodWithDogsLabel : null,
@@ -195,25 +211,27 @@ const PetCard = ({
     </details>
   ) : null;
 
+  const navButtonClass =
+    "absolute top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-background/85 text-foreground shadow-sm transition-opacity hover:bg-background focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100";
   const galleryNav = hasGallery ? (
     <>
       <button
         type="button"
         aria-label={galleryPrev}
         onClick={() => setActiveImageIndex((current) => (current - 1 + gallery.length) % gallery.length)}
-        className="absolute left-2 top-2 rounded-full bg-black/55 px-2 py-1 text-xs text-white hover:bg-black/70"
+        className={cn(navButtonClass, "left-2")}
       >
-        {galleryPrev}
+        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
       </button>
       <button
         type="button"
         aria-label={galleryNext}
         onClick={() => setActiveImageIndex((current) => (current + 1) % gallery.length)}
-        className="absolute right-2 top-2 rounded-full bg-black/55 px-2 py-1 text-xs text-white hover:bg-black/70"
+        className={cn(navButtonClass, "right-2")}
       >
-        {galleryNext}
+        <ChevronRight className="h-4 w-4" aria-hidden="true" />
       </button>
-      <span className="absolute right-2 bottom-2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] text-white">
+      <span className="absolute bottom-2 right-2 z-10 rounded-full bg-background/85 px-2 py-0.5 text-[11px] font-medium text-foreground">
         {activeImageIndex + 1}/{gallery.length}
       </span>
     </>
@@ -241,13 +259,23 @@ const PetCard = ({
       <CardContent className={cn("p-0", variant === "adoptable" ? "flex flex-1 flex-col space-y-0" : undefined)}>
         {variant === "adoptable" ? (
           <>
-            <div className="relative">
+            <div className="group relative aspect-[4/3] w-full overflow-hidden bg-muted">
+              {(pet.imageFit ?? imageFit) === "contain" ? (
+                <img
+                  src={activeImageSrc}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : null}
               {safeActiveImageHref ? (
-                <a href={safeActiveImageHref} target="_blank" rel="noreferrer" className="block">
+                <a href={safeActiveImageHref} target="_blank" rel="noreferrer" className="relative block h-full w-full">
                   <img
                     src={activeImageSrc}
                     alt={pet.imageAlt ?? `Meet ${pet.name ?? "this pet"}`}
-                    className={cn("h-56 w-full", imageObjectFit)}
+                    className={cn("h-full w-full", imageObjectFit)}
                     loading="lazy"
                     decoding="async"
                   />
@@ -256,43 +284,68 @@ const PetCard = ({
                 <img
                   src={activeImageSrc}
                   alt={pet.imageAlt ?? `Meet ${pet.name ?? "this pet"}`}
-                  className={cn("h-56 w-full", imageObjectFit)}
+                  className={cn("relative h-full w-full", imageObjectFit)}
                   loading="lazy"
                   decoding="async"
                 />
               )}
               {galleryNav}
-              <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/70 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  {pet.statusLabel ? (
-                    <span className="rounded-full bg-white/90 px-2 py-0.5 text-xs font-medium text-foreground">
-                      {pet.statusLabel}
-                    </span>
-                  ) : null}
-                  {pet.featured ? (
-                    <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
-                      {featuredLabel}
-                    </span>
-                  ) : null}
-                  {pet.urgency ? (
-                    <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", urgencyBadgeClass(pet.urgency))}>
-                      {pet.urgency}
-                    </span>
-                  ) : null}
-                </div>
-                {displayName ? <h5 className="mt-2 text-lg font-semibold text-white">{displayName}</h5> : null}
-                <p className="text-sm text-white/90">
-                  {[ageLabel, pet.gender, [pet.breed, pet.secondaryBreed].filter(Boolean).join(" / "), pet.size].filter(Boolean).join(" • ")}
-                </p>
+              <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-2">
+                {pet.featured ? (
+                  <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-medium text-primary-foreground shadow-sm">
+                    {featuredLabel}
+                  </span>
+                ) : null}
+                {pet.urgency ? (
+                  <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium shadow-sm", urgencyBadgeClass(pet.urgency))}>
+                    {pet.urgency}
+                  </span>
+                ) : null}
               </div>
+              {pet.statusLabel ? (
+                <span
+                  className={cn(
+                    "pointer-events-none absolute right-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-medium shadow-sm",
+                    statusPillClass(pet.statusLabel),
+                  )}
+                >
+                  {pet.statusLabel}
+                </span>
+              ) : null}
             </div>
-            <div className="flex flex-1 flex-col gap-3 p-4">
-              {pet.summary ? <p className="text-sm text-muted-foreground">{pet.summary}</p> : null}
-              {(pet.color || pet.weightLabel) ? (
-                <p className="text-xs text-muted-foreground">
-                  {[pet.color, pet.weightLabel].filter(Boolean).join(" • ")}
-                </p>
+            <div className="flex flex-1 flex-col gap-3 p-5">
+              <div className="space-y-1.5">
+                {displayName ? <h5 className="text-xl font-semibold leading-tight text-foreground">{displayName}</h5> : null}
+                {breedLine ? (
+                  <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <PawPrint className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {breedLine}
+                  </p>
+                ) : null}
+                {ageGenderLine ? (
+                  <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {ageGenderLine}
+                  </p>
+                ) : null}
+              </div>
+              {(pet.color || pet.size || pet.weightLabel) ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {[pet.size, pet.color, pet.weightLabel].filter(Boolean).map((chip) => (
+                    <span key={chip} className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+              {pet.summary ? <p className="line-clamp-3 text-sm text-muted-foreground">{pet.summary}</p> : null}
+              {pet.profileHref && pet.description && !pet.summary ? (
+                <p className="line-clamp-3 text-sm text-muted-foreground">{pet.description.split("\n\n")[0]}</p>
+              ) : null}
+              {pet.profileHref && (pet.summary || pet.description) ? (
+                <ContentLink href={pet.profileHref} className="w-fit text-sm font-medium text-primary hover:underline">
+                  {readFullBioLabel}
+                </ContentLink>
               ) : null}
               {healthLine}
               {(pet.temperament || goodWithItems.length > 0) ? (
@@ -315,22 +368,44 @@ const PetCard = ({
                   ) : null}
                 </div>
               ) : null}
-              {descriptionBlock}
+              {pet.profileHref ? null : descriptionBlock}
               {pet.expiresAt ? (
                 <p className="text-[11px] text-muted-foreground">{expiresPrefix} {pet.expiresAt}</p>
               ) : null}
-              {pet.applyUrl ? (
-                <Button asChild size="sm" className="mt-auto w-full">
-                  <ContentLink href={pet.applyUrl} external>
-                    {applyLabel}
-                  </ContentLink>
-                </Button>
+              {(pet.profileHref || pet.applyUrl || pet.secondaryAction) ? (
+                <div className="mt-auto space-y-2 pt-2">
+                  {(pet.profileHref || pet.applyUrl) ? (
+                    <div className="flex gap-2">
+                      {pet.profileHref ? (
+                        <Button asChild size="sm" variant="outline" className="flex-1">
+                          <ContentLink href={pet.profileHref}>{viewProfileLabel}</ContentLink>
+                        </Button>
+                      ) : null}
+                      {pet.applyUrl ? (
+                        <Button asChild size="sm" className="flex-1">
+                          <ContentLink href={pet.applyUrl} external>
+                            {applyLabel}
+                          </ContentLink>
+                        </Button>
+                      ) : null}
+                    </div>
+                  ) : null}
+                  {pet.secondaryAction ? (
+                    <ContentLink
+                      href={pet.secondaryAction.href}
+                      external={Boolean(pet.secondaryAction.external)}
+                      className="block text-center text-sm font-medium text-primary hover:underline"
+                    >
+                      {pet.secondaryAction.label}
+                    </ContentLink>
+                  ) : null}
+                </div>
               ) : null}
             </div>
           </>
         ) : (
           <>
-            <div className="relative">
+            <div className="group relative">
               {hasGallery ? (
                 <img
                   src={activeImageSrc}

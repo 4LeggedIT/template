@@ -18,19 +18,22 @@ type FeedDog = {
   weightLabel: string;
   description?: string;
   postedDaysAgo: number;
+  goodWith?: { dogs?: boolean; kids?: boolean; cats?: boolean };
 };
 
 const feedDogs: FeedDog[] = [
-  { cast: "willow", breed: "Border Collie", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(0, 8), gender: "Female", size: "Medium", color: "Black, White", weightLabel: "45 lbs", description: "Quick learner who loves a puzzle toy.", postedDaysAgo: 9 },
-  { cast: "buster", breed: "Boxer", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(4), gender: "Male", size: "Large", color: "Brown / Chocolate, White", weightLabel: "62 lbs", description: "Goofy, loyal, and always up for a walk.", postedDaysAgo: 30 },
-  { cast: "juniper", breed: "Labrador Retriever", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(2), gender: "Female", size: "Medium", color: "Yellow / Tan / Blond / Fawn", weightLabel: "55 lbs", postedDaysAgo: 60 },
-  { cast: "atlas", breed: "Great Pyrenees", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(3), gender: "Male", size: "Large", color: "White", weightLabel: "95 lbs", description: "A gentle giant who loves quiet evenings.", postedDaysAgo: 90 },
+  { cast: "willow", breed: "Border Collie", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(0, 8), gender: "Female", size: "Medium", color: "Black, White", weightLabel: "45 lbs", description: "Quick learner who loves a puzzle toy.", postedDaysAgo: 9, goodWith: { dogs: true, kids: true } },
+  { cast: "buster", breed: "Boxer", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(4), gender: "Male", size: "Large", color: "Brown / Chocolate, White", weightLabel: "62 lbs", description: "Goofy, loyal, and always up for a walk.", postedDaysAgo: 30, goodWith: { kids: true } },
+  { cast: "juniper", breed: "Labrador Retriever", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(2), gender: "Female", size: "Medium", color: "Yellow / Tan / Blond / Fawn", weightLabel: "55 lbs", postedDaysAgo: 60, goodWith: { dogs: true, cats: true } },
+  { cast: "atlas", breed: "Great Pyrenees", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(3), gender: "Male", size: "Large", color: "White", weightLabel: "95 lbs", description: "A gentle giant who loves quiet evenings.", postedDaysAgo: 90, goodWith: { dogs: true, kids: true, cats: true } },
 ];
 
 export const pawPlacerFeedExample: AdoptablePetLocalItem[] = feedDogs.map((dog) => {
   const member = exampleCast[dog.cast];
   return {
     id: `pawplacer:${member.id}`,
+    slug: member.id,
+    species: "dog",
     name: member.name,
     imageSrc: member.image,
     imageAlt: member.name,
@@ -44,6 +47,9 @@ export const pawPlacerFeedExample: AdoptablePetLocalItem[] = feedDogs.map((dog) 
     description: dog.description,
     statusLabel: "Available",
     isSpayedNeutered: true,
+    goodWithDogs: dog.goodWith?.dogs,
+    goodWithKids: dog.goodWith?.kids,
+    goodWithCats: dog.goodWith?.cats,
     postedAt: daysAgoISO(dog.postedDaysAgo),
     applyUrl: `https://example.org/adopt/${member.id}`,
   };

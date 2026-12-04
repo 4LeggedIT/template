@@ -1,0 +1,268 @@
+/**
+ * SHARED PATTERN: do not edit in a site repo.
+ * Source: github.com/4LeggedIT/internal-tools
+ *   4leggedit-websites/templates-sources/patterns/PetProfileSection.tsx
+ * Change it there, then sync it to every site.
+ */
+import { useEffect, useState } from "react";
+import { ArrowLeft, Calendar, Check, Link2, Mail, Palette, PawPrint, Ruler, Scale } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import ContentLink from "@/components/patterns/ContentLink";
+import type { PetCardItem } from "@/components/patterns/PetCard";
+import { resolvePetAgeLabel } from "@/lib/pet-age";
+import { petParagraphs } from "@/lib/pet-profile";
+import { statusPillClass } from "@/lib/pet-status";
+import { cn } from "@/lib/utils";
+
+export type PetProfileLabels = {
+  back?: string;
+  age?: string;
+  sex?: string;
+  size?: string;
+  weight?: string;
+  color?: string;
+  about?: string;
+  goodWith?: string;
+  kids?: string;
+  dogs?: string;
+  cats?: string;
+  health?: string;
+  spayNeuter?: string;
+  vaccinated?: string;
+  microchipped?: string;
+  yes?: string;
+  no?: string;
+  apply?: string;
+  share?: string;
+  copyLink?: string;
+  linkCopied?: string;
+  email?: string;
+  emailSubject?: string;
+  photoOf?: string;
+};
+
+type PetProfileSectionProps = {
+  pet: PetCardItem;
+  backHref: string;
+  className?: string;
+  labels?: PetProfileLabels;
+};
+
+const PetProfileSection = ({ pet, backHref, className, labels = {} }: PetProfileSectionProps) => {
+  const {
+    back = "Back to all pets",
+    age: ageLabelText = "Age",
+    sex: sexLabelText = "Sex",
+    size: sizeLabelText = "Size",
+    weight: weightLabelText = "Weight",
+    color: colorLabelText = "Color",
+    about = "About",
+    goodWith = "Good with",
+    kids = "Kids",
+    dogs = "Dogs",
+    cats = "Cats",
+    health = "Health",
+    spayNeuter = "Spayed or neutered",
+    vaccinated = "Vaccinated",
+    microchipped = "Microchipped",
+    yes = "Yes",
+    no = "No",
+    apply = "Apply to adopt",
+    share = "Share",
+    copyLink = "Copy link",
+    linkCopied = "Link copied",
+    email = "Email",
+    emailSubject = "Meet {name}",
+    photoOf = "Photo {n} of {total}",
+  } = labels;
+
+  const gallery = pet.images?.filter(Boolean).length ? (pet.images.filter(Boolean) as string[]) : [pet.imageSrc];
+  const [active, setActive] = useState(0);
+  const [pageUrl, setPageUrl] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    // The address is only known in the browser, so the share links are filled in after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPageUrl(window.location.href);
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setActive(0);
+  }, [pet.id]);
+
+  const name = pet.name ?? "";
+  const displayName = pet.alias ? `${name} (aka ${pet.alias})` : name;
+  const breed = [pet.breed, pet.secondaryBreed].filter(Boolean).join(" / ");
+  const currentImage = gallery[Math.min(active, gallery.length - 1)] ?? pet.imageSrc;
+  const fit = pet.imageFit ?? "contain";
+  const stats = [
+    { icon: Calendar, label: ageLabelText, value: resolvePetAgeLabel(pet) },
+    { icon: PawPrint, label: sexLabelText, value: pet.gender },
+    { icon: Ruler, label: sizeLabelText, value: pet.size },
+    { icon: Scale, label: weightLabelText, value: pet.weightLabel },
+    { icon: Palette, label: colorLabelText, value: pet.color },
+  ].filter((stat): stat is typeof stat & { value: string } => Boolean(stat.value));
+  const goodWithItems = [
+    pet.goodWithKids ? kids : null,
+    pet.goodWithDogs ? dogs : null,
+    pet.goodWithCats ? cats : null,
+  ].filter(Boolean) as string[];
+  const healthItems = [
+    [spayNeuter, pet.isSpayedNeutered],
+    [vaccinated, pet.isVaccinated],
+    [microchipped, pet.isMicrochipped],
+  ].filter((entry): entry is [string, boolean] => typeof entry[1] === "boolean");
+  const paragraphs = petParagraphs(pet.description ?? pet.summary);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const mailto = `mailto:?subject=${encodeURIComponent(emailSubject.replace("{name}", name))}${
+    pageUrl ? `&body=${encodeURIComponent(pageUrl)}` : ""
+  }`;
+
+  return (
+    <article className={cn("space-y-6", className)}>
+      <ContentLink href={backHref} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        {back}
+      </ContentLink>
+
+      <div className="grid gap-8 lg:grid-cols-2">
+        <div className="space-y-3">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-muted">
+            {fit === "contain" ? (
+              <img src={currentImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl" />
+            ) : null}
+            <img
+              src={currentImage}
+              alt={pet.imageAlt ?? `Meet ${name || "this pet"}`}
+              className={cn("relative h-full w-full", fit === "contain" ? "object-contain" : "object-cover")}
+            />
+            {pet.statusLabel ? (
+              <span className={cn("absolute right-3 top-3 rounded-full px-3 py-1 text-xs font-medium shadow-sm", statusPillClass(pet.statusLabel))}>
+                {pet.statusLabel}
+              </span>
+            ) : null}
+          </div>
+          {gallery.length > 1 ? (
+            <ul className="flex flex-wrap gap-2">
+              {gallery.map((src, index) => (
+                <li key={src}>
+                  <button
+                    type="button"
+                    onClick={() => setActive(index)}
+                    aria-label={photoOf.replace("{n}", String(index + 1)).replace("{total}", String(gallery.length))}
+                    aria-current={index === active}
+                    className={cn(
+                      "h-16 w-16 overflow-hidden rounded-lg border-2 bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      index === active ? "border-primary" : "border-transparent opacity-80 hover:opacity-100",
+                    )}
+                  >
+                    <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1">
+              <h1 className="text-3xl font-semibold tracking-tight">{displayName}</h1>
+              {breed ? <p className="text-muted-foreground">{breed}</p> : null}
+            </div>
+            <div className="flex items-center gap-2" aria-label={share}>
+              <button
+                type="button"
+                onClick={copy}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+              >
+                {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Link2 className="h-3.5 w-3.5" aria-hidden="true" />}
+                <span aria-live="polite">{copied ? linkCopied : copyLink}</span>
+              </button>
+              <ContentLink
+                href={mailto}
+                external
+                className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                {email}
+              </ContentLink>
+            </div>
+          </div>
+
+          {stats.length ? (
+            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {stats.map(({ icon: Icon, label, value }) => (
+                <div key={label} className="rounded-xl border border-border bg-card p-3 text-center">
+                  <Icon className="mx-auto h-4 w-4 text-primary" aria-hidden="true" />
+                  <dt className="mt-1 text-xs text-muted-foreground">{label}</dt>
+                  <dd className="text-sm font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+
+          {pet.applyUrl ? (
+            <Button asChild size="lg" className="w-full sm:w-auto">
+              <ContentLink href={pet.applyUrl} external>
+                {apply}
+              </ContentLink>
+            </Button>
+          ) : null}
+
+          {paragraphs.length ? (
+            <section className="space-y-3 rounded-xl border border-border bg-card p-5">
+              <h2 className="text-lg font-semibold">
+                {about} {name}
+              </h2>
+              <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+                {paragraphs.map((paragraph, index) => (
+                  <p key={`${pet.id}-${index}`}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {goodWithItems.length || pet.temperament ? (
+            <div className="space-y-2">
+              {pet.temperament ? <p className="text-sm italic text-muted-foreground">{pet.temperament}</p> : null}
+              {goodWithItems.length ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium">{goodWith}</span>
+                  {goodWithItems.map((item) => (
+                    <span key={item} className="rounded-full bg-muted px-3 py-0.5 text-xs font-medium text-muted-foreground">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {healthItems.length ? (
+            <div className="space-y-1">
+              <h2 className="text-sm font-medium">{health}</h2>
+              <p className="text-sm text-muted-foreground">
+                {healthItems.map(([label, value]) => `${label}: ${value ? yes : no}`).join(" • ")}
+              </p>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+};
+
+export default PetProfileSection;

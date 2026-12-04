@@ -16,7 +16,7 @@ const AdoptablePetsPawPlacerApiStandardPage = () => {
 
   const snippetExample = buildExampleSnippet({
     component: "AdoptablePetsSection",
-    props: { mode: "local", title, localSort: "none", localPets: pawPlacerFeedExample },
+    props: { mode: "local", title, localFilters: true, profilePath: "/examples/adoptable-pets", localPets: pawPlacerFeedExample },
   });
 
   return (
@@ -40,7 +40,7 @@ const AdoptablePetsPawPlacerApiStandardPage = () => {
 
       <section className="container space-y-10 px-4 py-10">
         <ExampleBlock title={t("adoptablePetsPawPlacerApi:example.title")} description={t("adoptablePetsPawPlacerApi:example.description")}>
-          <AdoptablePetsSection mode="local" title={title} localSort="none" localPets={pawPlacerFeedExample} />
+          <AdoptablePetsSection mode="local" title={title} localFilters profilePath="/examples/adoptable-pets" localPets={pawPlacerFeedExample} />
         </ExampleBlock>
 
         <StandardSnippet code={snippetExample} />

@@ -28,7 +28,13 @@
       "PawPlacer text (breed, color, description) arrives in one language.",
       "Rebuild the site on a schedule to refresh the list; the cards are as current as the last build.",
       "Other listing sources use the same pipeline through their own adapter, so one list can combine several sources.",
+      "Set `localFilters` to add a search box, a Filters menu and a sort menu above the list. Filter choices are built from the pets you pass, so a choice nobody matches is never shown; the list is complete without JavaScript and is filtered only after the page loads.",
+      "Pass `profileHref` on a pet to show View profile and Read full bio on its card; without it the card keeps its expandable About section. Pass `secondaryAction` for a quiet link under the buttons.",
+      "Set `profilePath` on the section (for example `\"/adopt\"`) and each pet with a `slug` links to `<profilePath>/<slug>` with View profile and Read full bio. Render that route with `PetProfileSection`, looking the pet up with `findPetBySlug`.",
+      "List one prerender route per pet in `PRERENDER_EXTRA_ROUTES` so each profile is a static page; a pet that leaves the feed stops being listed on the next build.",
+      "`tools/animal-sync` gives every pet a `slug` (its name plus the end of its id) and a `species`; keep the slug as it is so profile links stay stable.",
       "Component: `template/src/components/patterns/AdoptablePetsSection.tsx`",
+      "Component: `template/src/components/patterns/PetProfileSection.tsx`",
       "Tool: `template/tools/animal-sync/`",
       "Data: `template/src/data/examples/pawplacer-feed.ts`"
     ]

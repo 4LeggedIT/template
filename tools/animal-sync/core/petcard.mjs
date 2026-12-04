@@ -3,6 +3,7 @@
 //   4leggedit-websites/templates-sources/tools/animal-sync/
 // Change it there, then sync it to every site.
 // NormalizedPet -> PetCardItem (templates-sources/patterns/PetCard.tsx), for AdoptablePetsSection mode="local".
+import { petSlug } from "./slug.mjs";
 import { ageLabel, sexLabel, sizeLabel } from "./vocab.mjs";
 const drop = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== "" && !(Array.isArray(v) && !v.length)));
 
@@ -10,6 +11,8 @@ export function toPetCardItem(p) {
   const [imageSrc, ...rest] = p.images;
   return drop({
     id: p.id,
+    slug: petSlug(p.name, p.sourceId),
+    species: p.species,
     name: p.name,
     imageSrc,
     images: p.images.length > 1 ? p.images : undefined,

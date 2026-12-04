@@ -5,13 +5,22 @@
  * Change it there, then sync it to every site.
  */
 import { useEffect, useState } from "react";
-import { Heart, MessageCircle } from "lucide-react";
+import { Heart, MessageCircle, SearchX } from "lucide-react";
 import AdoptAPetEmbed from "@/components/patterns/AdoptAPetEmbed";
 import GetBuddyEmbed from "@/components/patterns/GetBuddyEmbed";
 import PawPlacerEmbed from "@/components/patterns/PawPlacerEmbed";
 import PetCard, { type PetCardItem, type PetCardLabels } from "@/components/patterns/PetCard";
+import PetFilterBar, { type PetFilterBarLabels } from "@/components/patterns/PetFilterBar";
 import PetfinderScrollerEmbed from "@/components/patterns/PetfinderScrollerEmbed";
 import { parseYmdUtc, toExpiryMs } from "@/lib/pet-expiry";
+import {
+  emptyPetFilters,
+  matchesPetFilters,
+  petFilterOptions,
+  sortPets,
+  type PetFilterState,
+  type PetSort,
+} from "@/lib/pet-filters";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -21,6 +30,9 @@ export type AdoptablePetLocalItem = PetCardItem;
 
 export type AdoptablePetsSectionLabels = PetCardLabels & {
   noLocalListings?: string;
+  noMatchingListings?: string;
+  clearFilters?: string;
+  filterBar?: PetFilterBarLabels;
   petfinderFeed?: string;
   adoptAPetFeed?: string;
   pawPlacerFeed?: string;
@@ -34,6 +46,10 @@ type AdoptablePetsSectionProps = {
   localPets?: AdoptablePetLocalItem[];
   localSort?: "name_asc" | "urgency" | "none";
   localImageFit?: "cover" | "contain";
+  /** Adds a search box, filters and a sort menu above the local list. Off by default. */
+  localFilters?: boolean | { defaultSort?: PetSort };
+  /** Site path of the profile pages (for example "/adopt"); each pet with a `slug` then links to `<profilePath>/<slug>`. */
+  profilePath?: string;
   headless?: boolean;
   petVariant?: "adoptable" | "placement";
   showExpiredListings?: boolean;
@@ -150,6 +166,8 @@ const AdoptablePetsSection = ({
   localPets = [],
   localSort = "name_asc",
   localImageFit = "contain",
+  localFilters = false,
+  profilePath,
   headless = false,
   petVariant = "adoptable",
   showExpiredListings = false,
@@ -165,6 +183,9 @@ const AdoptablePetsSection = ({
 }: AdoptablePetsSectionProps) => {
   const {
     noLocalListings = "No local adoptable listings are posted right now.",
+    noMatchingListings = "No pets match your search.",
+    clearFilters = "Clear filters",
+    filterBar: filterBarLabels,
     petfinderFeed = "Petfinder feed",
     adoptAPetFeed = "Adopt-a-Pet feed",
     pawPlacerFeed = "PawPlacer feed",
@@ -210,6 +231,51 @@ const AdoptablePetsSection = ({
   // right after hydration.
   const nowMs = now ?? Number.NEGATIVE_INFINITY;
 
+  const filtersOn = showLocal && petVariant === "adoptable" && Boolean(localFilters);
+  const defaultSort: PetSort =
+    typeof localFilters === "object" && localFilters.defaultSort
+      ? localFilters.defaultSort
+      : petFilterOptions(localPets).hasPostedAt
+        ? "longest"
+        : "name";
+  const [filters, setFilters] = useState<PetFilterState>(() => emptyPetFilters(defaultSort));
+  const [filtersReady, setFiltersReady] = useState(false);
+
+  useEffect(() => {
+    // Restored after hydration only, so the prerendered list is always the unfiltered one.
+    if (!filtersOn) return;
+    const params = new URLSearchParams(window.location.search);
+    const list = (key: string) => params.get(key)?.split(",").filter(Boolean) ?? [];
+    const sort = params.get("sort") as PetSort | null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setFilters((current) => ({
+      ...current,
+      query: params.get("q") ?? "",
+      status: list("status"),
+      sex: list("sex"),
+      size: list("size"),
+      age: list("age") as PetFilterState["age"],
+      goodWith: list("with") as PetFilterState["goodWith"],
+      sort: sort && ["longest", "newest", "name", "youngest", "oldest"].includes(sort) ? sort : current.sort,
+    }));
+    setFiltersReady(true);
+  }, [filtersOn]);
+
+  useEffect(() => {
+    if (!filtersOn || !filtersReady) return;
+    const params = new URLSearchParams(window.location.search);
+    const put = (key: string, value: string) => (value ? params.set(key, value) : params.delete(key));
+    put("q", filters.query.trim());
+    put("status", filters.status.join(","));
+    put("sex", filters.sex.join(","));
+    put("size", filters.size.join(","));
+    put("age", filters.age.join(","));
+    put("with", filters.goodWith.join(","));
+    put("sort", filters.sort === defaultSort ? "" : filters.sort);
+    const query = params.toString();
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+  }, [filters, filtersOn, filtersReady, defaultSort]);
+
   const processedLocalPets = (() => {
     const withExpiry = localPets.map((pet) => {
       const expiryMs = toExpiryMs(pet, defaultExpiryMonths);
@@ -238,14 +304,32 @@ const AdoptablePetsSection = ({
     return filtered;
   })();
 
+  const visibleLocalPets = (() => {
+    if (!filtersOn) return processedLocalPets;
+    const today = new Date();
+    const kept = processedLocalPets.filter(({ pet }) => matchesPetFilters(pet, filters, today));
+    const order = new Map(sortPets(kept.map(({ pet }) => pet), filters.sort, today).map((pet, index) => [pet.id, index]));
+    return [...kept].sort((a, b) => (order.get(a.pet.id) ?? 0) - (order.get(b.pet.id) ?? 0));
+  })();
+
   const localGrid = showLocal ? (
     <div className="space-y-4">
-      {processedLocalPets.length ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {processedLocalPets.map(({ pet, isExpired }) => (
+      {/* Shown only once the page is interactive: without JavaScript a search box would do nothing. */}
+      {filtersOn && filtersReady && processedLocalPets.length ? (
+        <PetFilterBar
+          pets={processedLocalPets.map(({ pet }) => pet)}
+          state={filters}
+          onChange={setFilters}
+          shown={visibleLocalPets.length}
+          labels={filterBarLabels}
+        />
+      ) : null}
+      {visibleLocalPets.length ? (
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {visibleLocalPets.map(({ pet, isExpired }) => (
             <PetCard
               key={pet.id}
-              pet={pet}
+              pet={profilePath && pet.slug && !pet.profileHref ? { ...pet, profileHref: `${profilePath.replace(/\/+$/, "")}/${pet.slug}` } : pet}
               variant={petVariant}
               imageFit={localImageFit}
               imageHref={pet.imageSrc}
@@ -255,6 +339,16 @@ const AdoptablePetsSection = ({
             />
           ))}
         </div>
+      ) : processedLocalPets.length ? (
+        <Card className="border-dashed">
+          <CardContent className="flex flex-col items-center gap-3 py-8 text-center text-sm text-muted-foreground">
+            <SearchX className="h-6 w-6" aria-hidden="true" />
+            <p>{noMatchingListings}</p>
+            <Button type="button" variant="outline" size="sm" onClick={() => setFilters(emptyPetFilters(filters.sort))}>
+              {clearFilters}
+            </Button>
+          </CardContent>
+        </Card>
       ) : (
         <Card className="border-dashed">
           <CardContent className="py-6 text-sm text-muted-foreground">

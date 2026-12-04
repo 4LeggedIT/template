@@ -89,3 +89,22 @@ export const resolvePetAgeLabel = (input: PetAgeInput, now = new Date()) => {
   }
   return input.ageLabel;
 };
+
+/** Age in whole months when it can be computed from the structured inputs; undefined for a text-only age. */
+export const resolvePetAgeMonths = (input: PetAgeInput, now = new Date()): number | undefined => {
+  if (input.birthDate) return monthsBetween(input.birthDate, now);
+  if (typeof input.ageAtReferenceMonths === "number") {
+    if (!input.ageReferenceDate) return input.ageAtReferenceMonths;
+    return Math.max(input.ageAtReferenceMonths + monthsBetween(input.ageReferenceDate, now), 0);
+  }
+  const label = input.ageLabelOverride ?? input.ageLabel;
+  if (!label) return undefined;
+  const years = /(\d+)\s*(?:years?|yrs?|y)\b/i.exec(label);
+  const months = /(\d+)\s*(?:months?|mos?)\b/i.exec(label);
+  if (years || months) return (years ? Number(years[1]) * 12 : 0) + (months ? Number(months[1]) : 0);
+  if (/puppy|kitten|baby/i.test(label)) return 6;
+  if (/young/i.test(label)) return 24;
+  if (/senior/i.test(label)) return 96;
+  if (/adult/i.test(label)) return 60;
+  return undefined;
+};

@@ -102,3 +102,13 @@ test("weight gets a space between number and unit; other shapes pass through", (
   const w = (weight) => pawplacer.normalize({ pets: [{ ...fx.pets[0], weight }] }, cfg)[0].weight;
   assert.deepEqual([w("85lbs"), w("85 lbs"), w("12.5kg"), w(null), w("about 60")], ["85 lbs", "85 lbs", "12.5 kg", undefined, "about 60"]);
 });
+
+test("petcard mapping: slug is name plus the id tail, unique per pet, and species is kept", async () => {
+  const { petSlug } = await import("../core/slug.mjs");
+  assert.equal(petSlug("Zoë & Co.", "abcdef-123456"), "zoe-co-123456");
+  assert.equal(petSlug("", "9"), "pet-9");
+  const { pets } = await runPipeline({ sources: { pawplacer: cfg }, adapters });
+  const cards = pets.map(toPetCardItem);
+  assert.equal(new Set(cards.map((c) => c.slug)).size, cards.length);
+  assert.ok(cards.every((c) => /^[a-z0-9-]+$/.test(c.slug) && c.species));
+});

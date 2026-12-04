@@ -11,16 +11,20 @@
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
         "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
         "src/components/patterns/petfinder-url.ts"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/popover.tsx"
       ],
       "lib": [
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -29,6 +33,7 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
@@ -70,16 +75,20 @@
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
         "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
         "src/components/patterns/petfinder-url.ts"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/popover.tsx"
       ],
       "lib": [
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -88,6 +97,7 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
@@ -121,16 +131,20 @@
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
         "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
         "src/components/patterns/petfinder-url.ts"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/popover.tsx"
       ],
       "lib": [
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -139,6 +153,7 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
@@ -189,16 +204,20 @@
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
         "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
         "src/components/patterns/petfinder-url.ts"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/popover.tsx"
       ],
       "lib": [
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -207,6 +226,7 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
@@ -236,16 +256,20 @@
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
         "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
         "src/components/patterns/petfinder-url.ts"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/popover.tsx"
       ],
       "lib": [
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -261,11 +285,13 @@
       "tools/animal-sync/core/petcard.mjs",
       "tools/animal-sync/core/pipeline.mjs",
       "tools/animal-sync/core/schema.mjs",
+      "tools/animal-sync/core/slug.mjs",
       "tools/animal-sync/core/vocab.mjs",
       "tools/animal-sync/sinks/images-local.mjs",
       "tools/animal-sync/sinks/json-file.mjs"
     ],
     "packages": [
+      "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
@@ -301,16 +327,20 @@
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
         "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
         "src/components/patterns/petfinder-url.ts"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/popover.tsx"
       ],
       "lib": [
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -319,6 +349,7 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
@@ -355,16 +386,20 @@
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
         "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
         "src/components/patterns/petfinder-url.ts"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/popover.tsx"
       ],
       "lib": [
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -373,6 +408,7 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
@@ -412,16 +448,20 @@
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
         "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
         "src/components/patterns/petfinder-url.ts"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/popover.tsx"
       ],
       "lib": [
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -430,6 +470,7 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
@@ -638,17 +679,21 @@
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
         "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
         "src/components/patterns/adoptable-local-manifest.ts",
         "src/components/patterns/petfinder-url.ts"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/popover.tsx"
       ],
       "lib": [
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -657,6 +702,7 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
@@ -1125,6 +1171,7 @@
       ],
       "lib": [
         "src/lib/pet-age.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -1136,6 +1183,7 @@
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
+      "lucide-react",
       "react",
       "react-router-dom",
       "tailwind-merge"
@@ -1600,17 +1648,21 @@
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
         "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
         "src/components/patterns/PlacementHelpSection.tsx",
         "src/components/patterns/petfinder-url.ts"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/popover.tsx"
       ],
       "lib": [
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"
       ],
@@ -1621,6 +1673,7 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",

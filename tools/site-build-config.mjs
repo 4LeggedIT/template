@@ -11,6 +11,11 @@ export const PRERENDER_EXTRA_ROUTES = [
   "/examples/blog/simple-social-media-routine",
   "/examples/blog/maples-journey-home",
   "/examples/blog/volunteer-spotlight-maria",
+  // One profile page per dog in src/data/examples/pawplacer-feed.ts (the slug is the example cast id).
+  "/examples/adoptable-pets/willow",
+  "/examples/adoptable-pets/buster",
+  "/examples/adoptable-pets/juniper",
+  "/examples/adoptable-pets/atlas",
 ];
 
 // CSP rollout: true emits an enforcing Content-Security-Policy header,
