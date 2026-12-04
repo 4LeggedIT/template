@@ -45,10 +45,12 @@ type PetProfileSectionProps = {
   pet: PetCardItem;
   backHref: string;
   className?: string;
+  /** Address the Email button writes to (the organization's contact email). Without it the button opens a blank "to". */
+  emailTo?: string;
   labels?: PetProfileLabels;
 };
 
-const PetProfileSection = ({ pet, backHref, className, labels = {} }: PetProfileSectionProps) => {
+const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {} }: PetProfileSectionProps) => {
   const {
     back = "Back to all pets",
     age: ageLabelText = "Age",
@@ -126,7 +128,7 @@ const PetProfileSection = ({ pet, backHref, className, labels = {} }: PetProfile
     }
   };
 
-  const mailto = `mailto:?subject=${encodeURIComponent(emailSubject.replace("{name}", name))}${
+  const mailto = `mailto:${emailTo ? encodeURIComponent(emailTo).replace(/%40/g, "@") : ""}?subject=${encodeURIComponent(emailSubject.replace("{name}", name))}${
     pageUrl ? `&body=${encodeURIComponent(pageUrl)}` : ""
   }`;
 

@@ -53,6 +53,22 @@ describe("PetProfileSection", () => {
     expect(screen.getByAltText("Meet Nora")).toHaveAttribute("src", "https://example.org/nora2.jpg");
   });
 
+  it("addresses the email button to the organization when emailTo is given", () => {
+    const { rerender } = render(
+      <MemoryRouter>
+        <PetProfileSection pet={pet} backHref="/adopt" emailTo="info@example.org" />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: "Email" }).getAttribute("href")).toMatch(/^mailto:info@example\.org\?subject=Meet%20Nora/);
+
+    rerender(
+      <MemoryRouter>
+        <PetProfileSection pet={pet} backHref="/adopt" />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: "Email" }).getAttribute("href")).toMatch(/^mailto:\?subject=/);
+  });
+
   it("finds a pet by slug and splits paragraphs", () => {
     expect(findPetBySlug([pet], "nora-abc123")?.name).toBe("Nora");
     expect(findPetBySlug([pet], "nope")).toBeUndefined();

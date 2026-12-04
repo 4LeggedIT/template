@@ -37,7 +37,7 @@ const PetProfileExamplePage = () => {
         description={`Profile page for ${pet.name}, an example dog built with PetProfileSection from the same list of pets that drives the adoptable pet cards.`}
       />
       <section className="container px-4 py-10">
-        <PetProfileSection pet={pet} backHref="/standards/adoptable-pets/pawplacer-api" labels={{ back: "Back to the PawPlacer feed pattern" }} />
+        <PetProfileSection pet={pet} backHref="/standards/adoptable-pets/pawplacer-api" emailTo="adopt@example.org" labels={{ back: "Back to the PawPlacer feed pattern" }} />
       </section>
     </>
   );
