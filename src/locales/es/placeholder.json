@@ -40,15 +40,15 @@
     "items": [
       "`Placeholder`: una afirmación sobre cómo opera el negocio u organización que redactó el autor del sitio y el dueño no ha confirmado.",
       "`PlaceholderSection`: contenido que solo el dueño puede dar — su historia, su equipo, credenciales, detalles del día a día. Nunca se inventa; se marca el espacio.",
-      "Ninguno: un dato que simplemente falta (usa el texto “detalles próximamente”), etiquetas de la interfaz, texto de botones, páginas de error, o cualquier cosa tomada de los flyers, mensajes o redes del propio dueño — eso ya es suyo.",
-      "Construye la sección con `PlaceholderSection` antes de que llegue el contenido del dueño; no la omitas.",
-      "Importa ambos desde `@/components/patterns/` — nunca hagas un marcador parecido a mano en un sitio.",
-      "`Placeholder` va en línea (un `span`). Colócalo dentro de un párrafo o título; nunca envuelvas elementos de bloque con él.",
-      "Usa `note` para decir exactamente qué falta confirmar, así la revisión es rápida.",
-      "Pasa `label` en el idioma del sitio (por ejemplo `borrador`, `Nos falta tu parte`).",
+      "Ninguno: un dato que simplemente falta (use el texto “detalles próximamente”), etiquetas de la interfaz, texto de botones, páginas de error, o cualquier cosa tomada de los flyers, mensajes o redes del propio dueño — eso ya es suyo.",
+      "Construya la sección con `PlaceholderSection` antes de que llegue el contenido del dueño; no la omita.",
+      "Importe ambos desde `@/components/patterns/` — nunca haga un marcador parecido a mano en un sitio.",
+      "`Placeholder` va en línea (un `span`). Colóquelo dentro de un párrafo o título; nunca envuelva elementos de bloque con él.",
+      "Use `note` para decir exactamente qué falta confirmar, así la revisión es rápida.",
+      "Pase `label` en el idioma del sitio (por ejemplo `borrador`, `Nos falta tu parte`).",
       "Los marcadores nunca se ocultan en producción — ni con opciones de compilación, ni con CSS, ni con un “quitar” automático. Publicar el texto sin marcar significa borrar el envoltorio.",
       "Ambos usan solo tokens compartidos del tema (`muted`, `muted-foreground`, `background`, `accent`, `accent-foreground`, `foreground`). El `accent-foreground` del tema debe leerse bien sobre `accent`.",
-      "Configura `npm run drafts` (`tools/list-drafts.mjs`) en todo sitio que use los marcadores; lista cada uno pendiente y sirve para comprobar que no queda ninguno tras quitar un envoltorio. Quita las importaciones que queden sin usar. Una página de documentación que muestra marcadores a propósito se excluye con un comentario `drafts:ignore-file`.",
+      "Configure `npm run drafts` (`tools/list-drafts.mjs`) en todo sitio que use los marcadores; lista cada uno pendiente y sirve para comprobar que no queda ninguno tras quitar un envoltorio. Quite las importaciones que queden sin usar. Una página de documentación que muestra marcadores a propósito se excluye con un comentario `drafts:ignore-file`.",
       "Componentes: `template/src/components/patterns/Placeholder.tsx`, `template/src/components/patterns/PlaceholderSection.tsx`"
     ]
   }
