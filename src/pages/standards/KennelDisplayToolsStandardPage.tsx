@@ -74,7 +74,10 @@ const KennelDisplayToolsStandardPage = () => {
           ))}
         </div>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet
+          code={snippetExample}
+          description={t("common:snippet.forTool", { tool: t("kennelDisplayTools:tools.kennelCards2Up.title") })}
+        />
 
         <StandardFiles id="kennel-display-tools" />
 

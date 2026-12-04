@@ -98,7 +98,10 @@ const DocumentsStandardPage = () => {
           ))}
         </div>
 
-        <StandardSnippet code={snippetExample} />
+        <StandardSnippet
+          code={snippetExample}
+          description={t("common:snippet.forTool", { tool: t("documents:tools.adoptionCertificate.title") })}
+        />
 
         <StandardFiles id="documents" />
 

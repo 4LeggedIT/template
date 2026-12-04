@@ -9,7 +9,7 @@ import StandardSnippet from "@/components/StandardSnippet";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { buildExampleSnippet } from "@/lib/example-snippet";
+import { buildExampleSnippet, combineExampleSnippets } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
 
@@ -58,10 +58,30 @@ const ImpactAccountabilityStandardPage = () => {
     { id: "fy2026", label: "FY2026", metrics: { adopted: 480, helped: 610 } },
   ];
 
-  const snippetExample = buildExampleSnippet({
-    component: "ImpactStatsSection",
-    props: { title: t("impactAccountability:sampleData.combinedTitle"), lifetimeStats: [], periods },
-  });
+  // The example renders both patterns, so the snippet is built from both sets of props.
+  const statsProps = {
+    title: t("impactAccountability:sampleData.combinedTitle"),
+    description: t("impactAccountability:sampleData.combinedDescription"),
+    lifetimeStats: [],
+    periods,
+    periodMetrics: {
+      adopted: { label: t("impactAccountability:sampleData.metrics.adopted") },
+      helped: { label: t("impactAccountability:sampleData.metrics.helped") },
+    },
+  };
+  const spendProps = {
+    categories,
+    periodLabel: t("impactAccountability:sampleData.periodLabel"),
+    costPerOutcome: {
+      amountLabel: "$84",
+      outcomeLabel: t("impactAccountability:sampleData.costPerOutcomeLabel"),
+    },
+    labels: { totalLabel: t("impactAccountability:sampleData.totalLabel") },
+  };
+  const snippetExample = combineExampleSnippets(
+    buildExampleSnippet({ component: "ImpactStatsSection", props: statsProps }),
+    buildExampleSnippet({ component: "SpendBreakdownSection", props: spendProps }),
+  );
 
   return (
     <>
@@ -86,25 +106,8 @@ const ImpactAccountabilityStandardPage = () => {
           <h2 className="text-lg font-semibold">{t("impactAccountability:sections.example.title")}</h2>
           <p className="text-sm text-muted-foreground">{t("impactAccountability:sections.example.description")}</p>
           <div className="space-y-8">
-            <ImpactStatsSection
-              title={t("impactAccountability:sampleData.combinedTitle")}
-              description={t("impactAccountability:sampleData.combinedDescription")}
-              lifetimeStats={[]}
-              periods={periods}
-              periodMetrics={{
-                adopted: { label: t("impactAccountability:sampleData.metrics.adopted") },
-                helped: { label: t("impactAccountability:sampleData.metrics.helped") },
-              }}
-            />
-            <SpendBreakdownSection
-              categories={categories}
-              periodLabel={t("impactAccountability:sampleData.periodLabel")}
-              costPerOutcome={{
-                amountLabel: "$84",
-                outcomeLabel: t("impactAccountability:sampleData.costPerOutcomeLabel"),
-              }}
-              labels={{ totalLabel: t("impactAccountability:sampleData.totalLabel") }}
-            />
+            <ImpactStatsSection {...statsProps} />
+            <SpendBreakdownSection {...spendProps} />
           </div>
         </div>
 

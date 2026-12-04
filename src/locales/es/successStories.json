@@ -60,10 +60,6 @@
     "carousel": {
       "title": "Vista previa con rotación automática (carrusel de página de inicio)",
       "description": "Un adelanto para la página de inicio que rota solo. Se detiene al pasar el cursor o al enfocarlo, y se queda quieto para quienes prefieren menos movimiento."
-    },
-    "badgeDictionary": {
-      "title": "Idea: botones según el estado",
-      "description": "Una idea, no parte del estándar: dar a cada historia una etiqueta de estado que también decida qué botones muestra la página propia de ese perro."
     }
   },
   "standard": {

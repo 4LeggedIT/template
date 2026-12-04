@@ -35,18 +35,13 @@
       "why": "La sección se queda en la página para que el espacio se vea hasta que se llene."
     }
   },
-  "whenToUse": {
-    "title": "Cuándo usar cuál",
-    "items": [
-      "`Placeholder`: una afirmación sobre cómo opera el negocio u organización que redactamos nosotros y el dueño no ha confirmado.",
-      "`PlaceholderSection`: contenido que solo el dueño puede dar — su historia, su equipo, credenciales, detalles del día a día. Nunca se inventa; se marca el espacio.",
-      "Ninguno: un dato que simplemente falta (usa el texto “detalles próximamente”), etiquetas de la interfaz, texto de botones, páginas de error, o cualquier cosa tomada de los flyers, mensajes o redes del propio dueño — eso ya es suyo.",
-      "Construye la sección de todos modos. Una sección omitida no se ve, y los espacios que no se ven se quedan para siempre."
-    ]
-  },
   "standard": {
     "title": "Reglas de uso",
     "items": [
+      "`Placeholder`: una afirmación sobre cómo opera el negocio u organización que redactó el autor del sitio y el dueño no ha confirmado.",
+      "`PlaceholderSection`: contenido que solo el dueño puede dar — su historia, su equipo, credenciales, detalles del día a día. Nunca se inventa; se marca el espacio.",
+      "Ninguno: un dato que simplemente falta (usa el texto “detalles próximamente”), etiquetas de la interfaz, texto de botones, páginas de error, o cualquier cosa tomada de los flyers, mensajes o redes del propio dueño — eso ya es suyo.",
+      "Construye la sección con `PlaceholderSection` antes de que llegue el contenido del dueño; no la omitas.",
       "Importa ambos desde `@/components/patterns/` — nunca hagas un marcador parecido a mano en un sitio.",
       "`Placeholder` va en línea (un `span`). Colócalo dentro de un párrafo o título; nunca envuelvas elementos de bloque con él.",
       "Usa `note` para decir exactamente qué falta confirmar, así la revisión es rápida.",

@@ -34,7 +34,8 @@
   "snippet": {
     "title": "Fragmento de código",
     "description": "La importación, el componente con sus propiedades obligatorias y una entrada de datos de ejemplo. Cópielo y reemplace los valores de ejemplo.",
-    "forExample": "Este fragmento corresponde al ejemplo titulado «{{example}}». Los demás ejemplos usan el mismo componente con otras propiedades."
+    "forExample": "Este fragmento corresponde al ejemplo titulado «{{example}}». Los demás ejemplos usan el mismo componente con otras propiedades.",
+    "forTool": "Este fragmento es para la herramienta «{{tool}}». Las demás herramientas se montan de la misma forma, cada una con su propio componente."
   },
   "files": {
     "title": "Requisitos",

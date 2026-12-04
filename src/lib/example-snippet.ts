@@ -97,3 +97,18 @@ export const buildExampleSnippet = ({ component, importPath, props, imports: ext
   const above = beforeTag.length ? `${beforeTag.join("\n")}\n` : "";
   return `${imports.join("\n")}\n\n${consts.join("\n\n")}${consts.length ? "\n\n" : ""}${above}${tag}`;
 };
+
+/**
+ * Joins snippets from `buildExampleSnippet()` for an example that renders several patterns together: every import
+ * line once at the top, then each snippet's constants and tag in render order.
+ */
+export const combineExampleSnippets = (...snippets: string[]): string => {
+  const imports: string[] = [];
+  const bodies: string[] = [];
+  for (const snippet of snippets) {
+    const split = snippet.indexOf("\n\n");
+    for (const line of snippet.slice(0, split).split("\n")) if (!imports.includes(line)) imports.push(line);
+    bodies.push(snippet.slice(split + 2));
+  }
+  return `${imports.join("\n")}\n\n${bodies.join("\n\n")}`;
+};

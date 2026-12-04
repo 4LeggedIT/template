@@ -189,38 +189,6 @@ const SuccessStoriesStandardPage = () => {
           </Carousel>
         </div>
 
-        <div className="space-y-3">
-          <h2 className="text-lg font-semibold">{t("successStories:sections.badgeDictionary.title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("successStories:sections.badgeDictionary.description")}</p>
-          <pre className="overflow-x-auto rounded-lg border border-border bg-muted/50 p-4 text-xs leading-relaxed">
-            <code>{`type StoryCtaAction = "adopt" | "foster" | "volunteer" | "contact" | "donate";
-
-const STORY_STATUS_BADGES = {
-  availableForAdoption: {
-    label: { en: "Available for Adoption", es: "Disponible para Adopción" },
-    ctaActions: ["adopt"],
-  },
-  needsFosterHome: {
-    label: { en: "Needs a Foster Home", es: "Necesita un Hogar de Acogida" },
-    ctaActions: ["foster"],
-  },
-  inFosterCare: {
-    label: { en: "In Foster Care", es: "En Hogar de Acogida" },
-    // Already has a foster — point people at other ways to help instead.
-    ctaActions: ["contact", "foster", "volunteer"],
-  },
-  adopted: {
-    label: { en: "Found Their Forever Home", es: "Encontró Su Hogar Para Siempre" },
-    // Ask shifts from "help this one" to "help the next one".
-    ctaActions: ["adopt", "donate", "volunteer"],
-  },
-} satisfies Record<string, { label: LocalizedText; ctaActions?: StoryCtaAction[] }>;
-
-// Detail page: look up STORY_STATUS_BADGES[story.badge] once — same object drives
-// both the badge pill text and which CTA button(s) to render, in order.`}</code>
-          </pre>
-        </div>
-
         <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("successStories:sections.example.title") })} />
 
         <StandardFiles id="success-stories" />

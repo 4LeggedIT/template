@@ -35,18 +35,13 @@
       "why": "The section stays on the page so the gap is visible until it is filled."
     }
   },
-  "whenToUse": {
-    "title": "When to use which",
-    "items": [
-      "`Placeholder`: a statement about how the business or organization operates that we wrote and the owner has not confirmed.",
-      "`PlaceholderSection`: content only the owner can provide — their story, team, credentials, day-to-day details. Never invent it; mark the gap instead.",
-      "Neither: a fact that is simply missing (use “details coming soon” text), interface labels, button text, error-page copy, or anything taken from the owner's own flyers, messages or social posts — that material is already theirs.",
-      "Build the section anyway. An omitted section is invisible, and invisible gaps become permanent."
-    ]
-  },
   "standard": {
     "title": "Usage rules",
     "items": [
+      "`Placeholder`: a statement about how the business or organization operates that the site author wrote and the owner has not confirmed.",
+      "`PlaceholderSection`: content only the owner can provide — their story, team, credentials, day-to-day details. Never invent it; mark the gap instead.",
+      "Neither: a fact that is simply missing (use “details coming soon” text), interface labels, button text, error-page copy, or anything taken from the owner's own flyers, messages or social posts — that material is already theirs.",
+      "Build the section with `PlaceholderSection` before the owner's content arrives; do not leave it out.",
       "Import both from `@/components/patterns/` — never hand-roll a lookalike marker on a site.",
       "`Placeholder` renders inline (a `span`). Put it inside a paragraph or heading; never wrap block elements in it.",
       "Use `note` to say exactly what is unconfirmed, so a reviewer can confirm quickly.",

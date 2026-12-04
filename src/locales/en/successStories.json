@@ -60,10 +60,6 @@
     "carousel": {
       "title": "Auto-rotating teaser (home-page carousel)",
       "description": "A home-page teaser that rotates by itself. It pauses on hover or focus and stays still for visitors who prefer less motion."
-    },
-    "badgeDictionary": {
-      "title": "Idea: status-driven buttons",
-      "description": "An idea, not part of the standard: give each story a status label that also decides which buttons that dog's own page shows."
     }
   },
   "standard": {
