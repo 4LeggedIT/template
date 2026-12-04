@@ -27,6 +27,7 @@
     "mediaGallery": { "title": "Patrón de Galería de Medios", "description": "Galería unificada de fotos y videos con filtrado opcional y renderizado seguro sin JS." },
     "faq": { "title": "Patrón de Preguntas Frecuentes", "description": "Esquema de contenido y datos estructurados de preguntas frecuentes, más el requisito nativo `<details>/<summary>` sin JavaScript." },
     "formEmbedModal": { "title": "Estándar de FormEmbedModal", "description": "Patrón de modal de formulario independiente del proveedor con ayuda y respaldo sin JS." },
+    "applicationProcess": { "title": "Patrón de proceso de solicitud", "description": "Una definición por cada recorrido de solicitud (adopción, hogar temporal, voluntariado, entrega y más) que gobierna los pasos del proceso, la ventana del formulario y la página de confirmación." },
     "paypalButtons": { "title": "Patrón de Botones de PayPal", "description": "Dos productos de botón de PayPal incompatibles (Botón de Donación vs Botones Alojados) — elija el modo que coincida con el botón real de la organización." },
     "givebutter": { "title": "Patrón de Givebutter", "description": "Widget de campaña de Givebutter con un enlace de respaldo seguro sin JS y carga diferida opcional." },
     "zeffyDonate": { "title": "Patrón de Donación por Zeffy", "description": "Widget de formulario de donación de Zeffy con un respaldo funcional seguro sin JS como estado predeterminado." },

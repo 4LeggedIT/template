@@ -90,6 +90,16 @@
         "formSlug: the rescue's own Zeffy donation form"
       ]
     },
+    "application-process": {
+      "data": [
+        "The site's journeys file (one entry per form: steps, form addresses, confirmation text), shaped like src/data/examples/journeys.ts",
+        "A thin confirmation page that renders ApplicationConfirmation, plus one route per journey with a form at /received/<journey> (hide the header and footer on those routes when the page is framed)",
+        "The confirmation routes in the prerender list and out of the sitemap"
+      ],
+      "config": [
+        "At the form provider, each form's Redirect after submit set to the site address followed by /received/<journey>"
+      ]
+    },
     "social-post-embed": {
       "data": [
         "The public post URLs to show (Facebook, Instagram, TikTok or YouTube)"

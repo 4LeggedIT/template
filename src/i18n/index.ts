@@ -31,6 +31,7 @@ import enMediaGallery from "@/locales/en/mediaGallery.json";
 import enFaqPattern from "@/locales/en/faqPattern.json";
 import enNewsHighlight from "@/locales/en/newsHighlight.json";
 import enFormEmbedModal from "@/locales/en/formEmbedModal.json";
+import enApplicationProcess from "@/locales/en/applicationProcess.json";
 import enPaypalButtons from "@/locales/en/paypalButtons.json";
 import enPaypalButtonsDonate from "@/locales/en/paypalButtonsDonate.json";
 import enPaypalButtonsHosted from "@/locales/en/paypalButtonsHosted.json";
@@ -79,6 +80,7 @@ import esMediaGallery from "@/locales/es/mediaGallery.json";
 import esFaqPattern from "@/locales/es/faqPattern.json";
 import esNewsHighlight from "@/locales/es/newsHighlight.json";
 import esFormEmbedModal from "@/locales/es/formEmbedModal.json";
+import esApplicationProcess from "@/locales/es/applicationProcess.json";
 import esPaypalButtons from "@/locales/es/paypalButtons.json";
 import esPaypalButtonsDonate from "@/locales/es/paypalButtonsDonate.json";
 import esPaypalButtonsHosted from "@/locales/es/paypalButtonsHosted.json";
@@ -133,6 +135,7 @@ i18n.use(initReactI18next).init({
       faqPattern: enFaqPattern,
       newsHighlight: enNewsHighlight,
       formEmbedModal: enFormEmbedModal,
+      applicationProcess: enApplicationProcess,
       paypalButtons: enPaypalButtons,
       paypalButtonsDonate: enPaypalButtonsDonate,
       paypalButtonsHosted: enPaypalButtonsHosted,
@@ -182,6 +185,7 @@ i18n.use(initReactI18next).init({
       faqPattern: esFaqPattern,
       newsHighlight: esNewsHighlight,
       formEmbedModal: esFormEmbedModal,
+      applicationProcess: esApplicationProcess,
       paypalButtons: esPaypalButtons,
       paypalButtonsDonate: esPaypalButtonsDonate,
       paypalButtonsHosted: esPaypalButtonsHosted,
@@ -234,6 +238,7 @@ i18n.use(initReactI18next).init({
     "faqPattern",
     "newsHighlight",
     "formEmbedModal",
+    "applicationProcess",
     "paypalButtons",
     "paypalButtonsDonate",
     "paypalButtonsHosted",

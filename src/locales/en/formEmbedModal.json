@@ -30,6 +30,7 @@
       "`asButton` (default `true`) renders the trigger as a styled button; pass `false` with custom `children` to use your own trigger element.",
       "`triggerVariant`/`triggerSize` (both default `\"default\"`) control button styling when `asButton` is used.",
       "Standard helper text: `Having trouble? Open the application in a new tab`",
+      "`newTabUrl` (optional) is the address the trigger, the fallback link and \"Open in new tab\" open, for providers whose full page cannot be framed; the pop-up itself keeps loading `formUrl`.",
       "Component: `template/src/components/patterns/FormEmbedModal.tsx`"
     ]
   }

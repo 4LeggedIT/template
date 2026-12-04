@@ -30,6 +30,7 @@
       "`asButton` (predeterminado `true`) renderiza el disparador como un botón con estilo; pase `false` con `children` personalizados para usar su propio elemento disparador.",
       "`triggerVariant`/`triggerSize` (ambos predeterminados a `\"default\"`) controlan el estilo del botón cuando se usa `asButton`.",
       "Texto auxiliar estándar: `¿Tiene problemas? Abra la solicitud en una pestaña nueva`",
+      "`newTabUrl` (opcional) es la dirección que abren el disparador, el enlace de respaldo y \"Abrir en pestaña nueva\", para proveedores cuya página completa no se puede mostrar en un marco; la ventana emergente sigue cargando `formUrl`.",
       "Componente: `template/src/components/patterns/FormEmbedModal.tsx`"
     ]
   }

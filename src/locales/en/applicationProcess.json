@@ -1,0 +1,59 @@
+{
+  "breadcrumb": "Application Process Pattern",
+  "hero": {
+    "title": "Application process pattern",
+    "description": "One definition per application journey (adoption, foster, volunteer, surrender) that drives the process steps, the form pop-up and the confirmation page."
+  },
+  "steps": {
+    "title": "Process steps",
+    "description": "The numbered steps a visitor reads before applying, as a stacked list. Each step is marked as coming before the application, being the application, or coming after it. The site writes the steps once and this list shows all of them."
+  },
+  "grid": {
+    "title": "Steps as cards",
+    "description": "The same steps from another journey, shown as two columns of cards. A journey with no steps shows nothing here."
+  },
+  "button": {
+    "title": "Form button",
+    "description": "A button that opens the journey's form in a pop-up, with a link to open it in a new tab. In this example the form is a sample confirmation page on this site, so you can see the pop-up close from inside; a real site uses its form provider's address."
+  },
+  "confirmation": {
+    "title": "Confirmation page",
+    "description": "What the visitor sees after submitting, shown here as it appears inside the pop-up. Only the steps that come after the application are listed, taken from the same definition. On its own, in a new tab, it is a full page.",
+    "fullPageLink": "Open the full page",
+    "supportiveLink": "Open a supportive example (surrender)"
+  },
+  "sampleLabels": {
+    "whatHappensNext": "What happens next",
+    "close": "Close",
+    "closeTab": "You can close this tab when you're done.",
+    "backToHome": "Back to the standards",
+    "questions": "Have questions in the meantime?",
+    "contactUs": "Contact us",
+    "fallbackLink": "Having trouble? Open the application in a new tab",
+    "openInNewTab": "Open in new tab"
+  },
+  "standard": {
+    "title": "Usage rules",
+    "items": [
+      "Keep one list of journeys per site, one entry for each form the site runs (adoption, foster, volunteer, surrender, donor or any other). Nothing else on the site retypes a step or a form address.",
+      "Mark each step as coming before the application, being the application, or coming after it. The confirmation page lists only the steps after the application.",
+      "A step can stay off the confirmation page, or give shorter wording there, without changing the process page.",
+      "A journey with no form, or with a placeholder address, gets no confirmation page, no route and no redirect address. Its steps still show on the process page.",
+      "Confirmation pages live at /received/<journey>. Keep them out of the menu and the sitemap, mark them noindex, and include them when the site is built.",
+      "Set each form's \"Redirect after submit\" at the form provider to the full confirmation address: the site address followed by /received/<journey>.",
+      "The site's layout hides the header and footer when a confirmation page is shown inside the pop-up. The page then shows a short version with a Close button.",
+      "Opened on its own, the confirmation page is the full page and says the tab can be closed. Browsers do not let a page close a tab it did not open.",
+      "Pick the tone to match the journey: celebratory for adoption, foster and volunteer, warm for gifts, supportive for surrender or help requests. A supportive page leads with a person to contact and offers no celebratory buttons.",
+      "The pop-up loads the form's embed address when the provider's full page cannot be framed. The new-tab links always open the full page.",
+      "Write fees, agreements and similar details as plain text inside the step; they are not separate fields."
+    ]
+  },
+  "localization": {
+    "items": [
+      "Write every title, description and confirmation text in both languages. The pattern shows the language the visitor chose and falls back to English.",
+      "Pass the visitor's language to each component, and pass the fixed labels (Close, What happens next, the new-tab link) in that language too.",
+      "The provider's form appears in the language the provider shows it. A rescue that needs both languages offers one form per language.",
+      "Form names, email addresses and web addresses are never translated."
+    ]
+  }
+}

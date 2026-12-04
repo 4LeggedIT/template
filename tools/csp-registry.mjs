@@ -112,7 +112,9 @@ export const patternCspRequirements = {
     // CSP/cookie issue), so sign-in-gated Google Forms use requiresGoogleAccount
     // to bypass the iframe/modal entirely and open as a plain new-tab link instead.
     // www.zeffy.com: event ticketing, registrationUrl = zeffy.com/embed/ticketing/<slug>.
-    frameSrc: ["https://form.jotform.com", "https://docs.google.com", "https://www.zeffy.com"],
+    // www.pawplacer.com: application forms, framed from /embed/component/<adopter|foster|volunteer>/<orgId>
+    // (the full /adopter|foster|volunteer/<orgId> pages send frame-ancestors 'self' and cannot be framed).
+    frameSrc: ["https://form.jotform.com", "https://docs.google.com", "https://www.zeffy.com", "https://www.pawplacer.com"],
   },
   SocialPostEmbed: {
     // Facebook: loadScript() -> connect.facebook.net/en_US/sdk.js (renders the .fb-post/.fb-video markup into an

@@ -21,7 +21,10 @@ type ButtonVariant = "default" | "destructive" | "outline" | "secondary" | "ghos
 type ButtonSize = "default" | "sm" | "lg" | "icon";
 
 type FormEmbedModalProps = {
+  /** URL loaded in the modal's iframe. */
   formUrl: string;
+  /** Page opened by the trigger link, the fallback link and "Open in new tab" when it differs from `formUrl` (for example a provider's full branded page when the iframe needs its embed page). */
+  newTabUrl?: string;
   title: string;
   children?: ReactNode;
   triggerClassName?: string;
@@ -44,6 +47,7 @@ type FormEmbedModalProps = {
 
 const FormEmbedModal = ({
   formUrl: rawFormUrl,
+  newTabUrl: rawNewTabUrl,
   title,
   children,
   triggerClassName,
@@ -66,6 +70,7 @@ const FormEmbedModal = ({
   } = labels;
   // Unsafe schemes (javascript:, data:) fall back to an inert blank target.
   const formUrl = safeContentUrl(rawFormUrl) ?? "about:blank";
+  const linkUrl = (rawNewTabUrl ? safeContentUrl(rawNewTabUrl) : null) ?? formUrl;
   const [internalOpen, setInternalOpen] = useState(false);
   const isControlled = typeof open === "boolean" && typeof onOpenChange === "function";
   const isLegacyControlled = typeof isOpen === "boolean";
@@ -98,13 +103,13 @@ const FormEmbedModal = ({
 
   const trigger = children ? (asButton ? (
       <Button variant={triggerVariant} size={triggerSize} className={triggerClassName} asChild>
-        <a href={formUrl} target="_blank" rel="noopener noreferrer" aria-label={triggerAriaLabel} onClick={onTriggerClick}>
+        <a href={linkUrl} target="_blank" rel="noopener noreferrer" aria-label={triggerAriaLabel} onClick={onTriggerClick}>
           {children}
         </a>
       </Button>
     ) : (
       <a
-        href={formUrl}
+        href={linkUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={triggerAriaLabel}
@@ -121,7 +126,7 @@ const FormEmbedModal = ({
         {trigger}
         {fallbackLink && (
           <a
-            href={formUrl}
+            href={linkUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
@@ -143,7 +148,7 @@ const FormEmbedModal = ({
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription className="sr-only">{formDescription}</DialogDescription>
             <a
-              href={formUrl}
+              href={linkUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"

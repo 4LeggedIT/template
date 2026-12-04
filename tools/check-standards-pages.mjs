@@ -24,7 +24,7 @@ const localizationPages = new Set([
   "BlogStandardPage.tsx", "SuccessStoriesStandardPage.tsx", "TestimonialsStandardPage.tsx", "FaqStandardPage.tsx",
   "AdoptablePetsLocalStandardPage.tsx", "AdoptablePetsHybridStandardPage.tsx",
   "AdoptablePetsPawPlacerApiStandardPage.tsx",
-  "CuratedLinksStandardPage.tsx", "SocialPostEmbedStandardPage.tsx",
+  "CuratedLinksStandardPage.tsx", "SocialPostEmbedStandardPage.tsx", "ApplicationProcessStandardPage.tsx",
 ]);
 const readLocale = (lang, ns) => {
   const file = path.join(projectRoot, "src", "locales", lang, `${ns}.json`);

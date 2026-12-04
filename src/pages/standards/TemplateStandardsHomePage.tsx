@@ -34,6 +34,7 @@ const docSections: DocSection[] = [
   { key: "mediaCarouselTile", href: "/standards/media-carousel-tile", group: "mediaLibraries" },
   { key: "mediaGallery", href: "/standards/media-gallery", group: "mediaLibraries" },
   { key: "formEmbedModal", href: "/standards/form-embed-modal", group: "formsPayments" },
+  { key: "applicationProcess", href: "/standards/application-process", group: "formsPayments" },
   { key: "paypalButtons", href: "/standards/paypal-buttons", group: "formsPayments" },
   { key: "zeffyDonate", href: "/standards/zeffy-donate", group: "formsPayments" },
   { key: "givebutter", href: "/standards/givebutter", group: "formsPayments" },

@@ -436,6 +436,65 @@
     "scripts": [],
     "data": []
   },
+  "application-process": {
+    "entries": [
+      "src/components/patterns/ApplicationProcessSteps.tsx",
+      "src/components/patterns/ApplicationFormButton.tsx",
+      "src/components/patterns/ApplicationConfirmation.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/ApplicationConfirmation.tsx",
+        "src/components/patterns/ApplicationFormButton.tsx",
+        "src/components/patterns/ApplicationProcessSteps.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/FormEmbedModal.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/dialog.tsx"
+      ],
+      "lib": [
+        "src/lib/application-messages.ts",
+        "src/lib/application-process.ts",
+        "src/lib/localized-content.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/use-is-framed.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {
+      "frameSrc": [
+        "https://docs.google.com",
+        "https://form.jotform.com",
+        "https://www.pawplacer.com",
+        "https://www.zeffy.com"
+      ]
+    },
+    "env": [],
+    "config": [
+      "At the form provider, each form's Redirect after submit set to the site address followed by /received/<journey>"
+    ],
+    "scripts": [],
+    "data": [
+      "The site's journeys file (one entry per form: steps, form addresses, confirmation text), shaped like src/data/examples/journeys.ts",
+      "A thin confirmation page that renders ApplicationConfirmation, plus one route per journey with a form at /received/<journey> (hide the header and footer on those routes when the page is framed)",
+      "The confirmation routes in the prerender list and out of the sitemap"
+    ]
+  },
   "blog": {
     "entries": [
       "src/components/patterns/BlogPostDetail.tsx",
@@ -718,6 +777,7 @@
         "https://web.facebook.com",
         "https://www.facebook.com",
         "https://www.instagram.com",
+        "https://www.pawplacer.com",
         "https://www.tiktok.com",
         "https://www.zeffy.com"
       ],
@@ -868,6 +928,7 @@
       "frameSrc": [
         "https://docs.google.com",
         "https://form.jotform.com",
+        "https://www.pawplacer.com",
         "https://www.zeffy.com"
       ]
     },
@@ -1362,6 +1423,7 @@
         "https://web.facebook.com",
         "https://www.facebook.com",
         "https://www.instagram.com",
+        "https://www.pawplacer.com",
         "https://www.tiktok.com",
         "https://www.zeffy.com"
       ],

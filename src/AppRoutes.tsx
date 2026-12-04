@@ -23,6 +23,8 @@ import FaqStandardPage from "@/pages/standards/FaqStandardPage";
 import FoundStandardPage from "@/pages/standards/FoundStandardPage";
 import MissingStandardPage from "@/pages/standards/MissingStandardPage";
 import FormEmbedModalStandardPage from "@/pages/standards/FormEmbedModalStandardPage";
+import ApplicationProcessStandardPage from "@/pages/standards/ApplicationProcessStandardPage";
+import ApplicationConfirmationExamplePage from "@/pages/examples/ApplicationConfirmationExamplePage";
 import FlyerLibraryStandardPage from "@/pages/standards/FlyerLibraryStandardPage";
 import FlyerBuilderStandardPage from "@/pages/standards/FlyerBuilderStandardPage";
 import PartnersStandardPage from "@/pages/standards/PartnersStandardPage";
@@ -132,6 +134,7 @@ const AppRoutes = () => {
         <Route path="/standards/found" element={<FoundStandardPage />} />
         <Route path="/standards/missing" element={<MissingStandardPage />} />
         <Route path="/standards/form-embed-modal" element={<FormEmbedModalStandardPage />} />
+        <Route path="/standards/application-process" element={<ApplicationProcessStandardPage />} />
         <Route path="/standards/flyer-library" element={<FlyerLibraryStandardPage />} />
         <Route path="/standards/flyer-builder" element={<FlyerBuilderStandardPage />} />
         <Route path="/standards/partners" element={<PartnersStandardPage />} />
@@ -157,6 +160,7 @@ const AppRoutes = () => {
         <Route path="/standards/blog" element={<BlogStandardPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
+      <Route path="/examples/application-process/received/:id" element={<ApplicationConfirmationExamplePage />} />
       <Route path="/tools/adoptable-slideshow" element={<AdoptableSlideshowPage />} />
       <Route path="/tools/kennel-binder-2up" element={<KennelBinder2UpPage />} />
       <Route path="/tools/kennel-cards-2up" element={<KennelCards2UpPage />} />

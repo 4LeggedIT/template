@@ -45,6 +45,7 @@ export const templateNavItems: NavItem[] = [
       { label: "Media Carousel Tile", href: "/standards/media-carousel-tile", group: "mediaLibraries" },
       { label: "Media Gallery", href: "/standards/media-gallery", group: "mediaLibraries" },
       { label: "FormEmbedModal", href: "/standards/form-embed-modal", group: "formsPayments" },
+      { label: "Application Process", href: "/standards/application-process", group: "formsPayments" },
       { label: "PayPal Buttons", href: "/standards/paypal-buttons", group: "formsPayments" },
       { label: "Zeffy Donate", href: "/standards/zeffy-donate", group: "formsPayments" },
       { label: "Givebutter", href: "/standards/givebutter", group: "formsPayments" },

@@ -1,0 +1,59 @@
+{
+  "breadcrumb": "Patrón de proceso de solicitud",
+  "hero": {
+    "title": "Patrón de proceso de solicitud",
+    "description": "Una definición por recorrido de solicitud (adopción, hogar temporal, voluntariado, entrega) que gobierna los pasos, el formulario emergente y la confirmación."
+  },
+  "steps": {
+    "title": "Pasos del proceso",
+    "description": "Los pasos numerados que la persona lee antes de solicitar, en una lista vertical. Cada paso se marca como anterior a la solicitud, como la solicitud misma o como posterior. El sitio escribe los pasos una sola vez y esta lista los muestra todos."
+  },
+  "grid": {
+    "title": "Pasos en tarjetas",
+    "description": "Los pasos de otro recorrido, mostrados en dos columnas de tarjetas. Un recorrido sin pasos no muestra nada aquí."
+  },
+  "button": {
+    "title": "Botón del formulario",
+    "description": "Un botón que abre el formulario del recorrido en una ventana emergente, con un enlace para abrirlo en una pestaña nueva. En este ejemplo el formulario es una página de confirmación de muestra de este sitio, para que vea cómo se cierra la ventana desde dentro; un sitio real usa la dirección de su proveedor de formularios."
+  },
+  "confirmation": {
+    "title": "Página de confirmación",
+    "description": "Lo que ve la persona después de enviar, aquí tal como aparece dentro de la ventana emergente. Solo se listan los pasos posteriores a la solicitud, tomados de la misma definición. Sola, en una pestaña nueva, es una página completa.",
+    "fullPageLink": "Abrir la página completa",
+    "supportiveLink": "Abrir un ejemplo de tono de apoyo (entrega)"
+  },
+  "sampleLabels": {
+    "whatHappensNext": "Qué sigue",
+    "close": "Cerrar",
+    "closeTab": "Puede cerrar esta pestaña cuando termine.",
+    "backToHome": "Volver a los estándares",
+    "questions": "¿Tiene preguntas mientras tanto?",
+    "contactUs": "Escríbanos",
+    "fallbackLink": "¿Problemas? Abra la solicitud en una pestaña nueva",
+    "openInNewTab": "Abrir en una pestaña nueva"
+  },
+  "standard": {
+    "title": "Reglas de uso",
+    "items": [
+      "Mantenga una sola lista de recorridos por sitio, con una entrada por cada formulario que el sitio ofrece (adopción, hogar temporal, voluntariado, entrega, donación u otro). Nada más en el sitio vuelve a escribir un paso ni la dirección de un formulario.",
+      "Marque cada paso como anterior a la solicitud, como la solicitud misma o como posterior. La página de confirmación lista solo los pasos posteriores a la solicitud.",
+      "Un paso puede quedar fuera de la página de confirmación, o usar allí un texto más corto, sin cambiar la página del proceso.",
+      "Un recorrido sin formulario, o con una dirección de relleno, no tiene página de confirmación, ni ruta, ni dirección de redirección. Sus pasos sí aparecen en la página del proceso.",
+      "Las páginas de confirmación viven en /received/<recorrido>. Manténgalas fuera del menú y del mapa del sitio, márquelas como noindex e inclúyalas al construir el sitio.",
+      "Configure en el proveedor del formulario el campo \"Redirect after submit\" con la dirección completa de confirmación: la dirección del sitio seguida de /received/<recorrido>.",
+      "El diseño del sitio oculta el encabezado y el pie cuando la página de confirmación se muestra dentro de la ventana emergente. La página muestra entonces una versión corta con un botón Cerrar.",
+      "Abierta por sí sola, la página de confirmación es la página completa e indica que se puede cerrar la pestaña. Los navegadores no permiten que una página cierre una pestaña que no abrió.",
+      "Elija el tono según el recorrido: festivo para adopción, hogar temporal y voluntariado, cálido para donaciones, de apoyo para entregas o solicitudes de ayuda. Una página de apoyo empieza con una persona a quien escribir y no ofrece botones festivos.",
+      "La ventana emergente carga la dirección de inserción del formulario cuando la página completa del proveedor no se puede mostrar en un marco. Los enlaces de pestaña nueva abren siempre la página completa.",
+      "Escriba las tarifas, los acuerdos y detalles similares como texto dentro del paso; no son campos aparte."
+    ]
+  },
+  "localization": {
+    "items": [
+      "Escriba cada título, descripción y texto de confirmación en los dos idiomas. El patrón muestra el idioma que la persona eligió y recurre al inglés si falta.",
+      "Pase el idioma de la persona a cada componente, y pase también en ese idioma los textos fijos (Cerrar, Qué sigue, el enlace de pestaña nueva).",
+      "El formulario del proveedor aparece en el idioma que el proveedor muestra. Una organización que necesite ambos idiomas ofrece un formulario por idioma.",
+      "Los nombres de formularios, los correos y las direcciones web nunca se traducen."
+    ]
+  }
+}
