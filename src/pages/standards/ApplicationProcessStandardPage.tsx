@@ -30,7 +30,7 @@ const ApplicationProcessStandardPage = () => {
   };
 
   const snippetExample = combineExampleSnippets(
-    buildExampleSnippet({ component: "ApplicationProcessSteps", props: { steps: adoption.steps, layout: "list" } }),
+    buildExampleSnippet({ component: "ApplicationProcessSteps", props: { steps: adoption.steps, form: adoption.form, layout: "list" } }),
     buildExampleSnippet({ component: "ApplicationFormButton", props: { form: adoption.form } }),
     buildExampleSnippet({ component: "ApplicationConfirmation", props: { journey: adoption } }),
   );
@@ -55,7 +55,7 @@ const ApplicationProcessStandardPage = () => {
 
       <section className="container space-y-10 px-4 py-10">
         <ExampleBlock title={t("applicationProcess:steps.title")} description={t("applicationProcess:steps.description")}>
-          <ApplicationProcessSteps steps={adoption.steps} layout="list" locale={locale} />
+          <ApplicationProcessSteps steps={adoption.steps} form={adoption.form} layout="list" locale={locale} />
         </ExampleBlock>
 
         <ExampleBlock title={t("applicationProcess:grid.title")} description={t("applicationProcess:grid.description")}>

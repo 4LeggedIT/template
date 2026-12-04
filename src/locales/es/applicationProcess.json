@@ -6,7 +6,7 @@
   },
   "steps": {
     "title": "Pasos del proceso",
-    "description": "Los pasos numerados que la persona lee antes de solicitar, en una lista vertical. Cada paso se marca como anterior a la solicitud, como la solicitud misma o como posterior. El sitio escribe los pasos una sola vez y esta lista los muestra todos."
+    "description": "Los pasos numerados que la persona lee antes de solicitar, en una lista vertical. Cada paso se marca como anterior a la solicitud, como la solicitud misma o como posterior. El paso de la solicitud termina con un enlace que abre el formulario, y un paso puede llevar su propio enlace."
   },
   "grid": {
     "title": "Pasos en tarjetas",
@@ -38,6 +38,8 @@
       "Mantenga una sola lista de recorridos por sitio, con una entrada por cada formulario que el sitio ofrece (adopción, hogar temporal, voluntariado, entrega, donación u otro). Nada más en el sitio vuelve a escribir un paso ni la dirección de un formulario.",
       "Marque cada paso como anterior a la solicitud, como la solicitud misma o como posterior. La página de confirmación lista solo los pasos posteriores a la solicitud.",
       "Un paso puede quedar fuera de la página de confirmación, o usar allí un texto más corto, sin cambiar la página del proceso.",
+      "Cada paso puede llevar un enlace (por ejemplo a la página con los perros disponibles). Si a los pasos se les entrega el formulario del recorrido, el paso de la solicitud termina con un enlace que abre la ventana emergente.",
+      "El estándar no define el aspecto. Un sitio que ya tiene su propio diseño de pasos usa `renderStep` y dibuja cada paso con su propio marcado; el patrón sigue entregando el texto en el idioma de la persona y los enlaces del paso.",
       "Un recorrido sin formulario, o con una dirección de relleno, no tiene página de confirmación, ni ruta, ni dirección de redirección. Sus pasos sí aparecen en la página del proceso.",
       "Las páginas de confirmación viven en /received/<recorrido>. Manténgalas fuera del menú y del mapa del sitio, márquelas como noindex e inclúyalas al construir el sitio.",
       "Configure en el proveedor del formulario el campo \"Redirect after submit\" con la dirección completa de confirmación: la dirección del sitio seguida de /received/<recorrido>.",

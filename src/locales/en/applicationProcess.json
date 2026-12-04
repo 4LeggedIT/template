@@ -6,7 +6,7 @@
   },
   "steps": {
     "title": "Process steps",
-    "description": "The numbered steps a visitor reads before applying, as a stacked list. Each step is marked as coming before the application, being the application, or coming after it. The site writes the steps once and this list shows all of them."
+    "description": "The numbered steps a visitor reads before applying, as a stacked list. Each step is marked as coming before the application, being the application, or coming after it. The application step ends with a link that opens the form, and a step can carry a link of its own."
   },
   "grid": {
     "title": "Steps as cards",
@@ -38,6 +38,8 @@
       "Keep one list of journeys per site, one entry for each form the site runs (adoption, foster, volunteer, surrender, donor or any other). Nothing else on the site retypes a step or a form address.",
       "Mark each step as coming before the application, being the application, or coming after it. The confirmation page lists only the steps after the application.",
       "A step can stay off the confirmation page, or give shorter wording there, without changing the process page.",
+      "Each step can carry a link (for example to the page that lists the available dogs). When the steps are given the journey's form, the application step ends with a link that opens the pop-up.",
+      "The standard does not set the look. A site that already has its own step design passes `renderStep` and draws each step with its own markup; the pattern still supplies the text in the visitor's language and the step's links.",
       "A journey with no form, or with a placeholder address, gets no confirmation page, no route and no redirect address. Its steps still show on the process page.",
       "Confirmation pages live at /received/<journey>. Keep them out of the menu and the sitemap, mark them noindex, and include them when the site is built.",
       "Set each form's \"Redirect after submit\" at the form provider to the full confirmation address: the site address followed by /received/<journey>.",

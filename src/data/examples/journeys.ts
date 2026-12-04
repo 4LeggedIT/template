@@ -22,6 +22,7 @@ export const exampleJourneys = {
         phase: "before",
         title: { en: "Meet a dog you like", es: "Conozca a un perro que le guste" },
         description: { en: "Browse the dogs who are available and pick one.", es: "Vea los perros disponibles y elija uno." },
+        link: { label: { en: "View available dogs", es: "Ver perros disponibles" }, to: "/standards" },
       },
       {
         id: "apply",

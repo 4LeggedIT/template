@@ -31,6 +31,8 @@ export type JourneyStep = {
   confirmationDescription?: LocalizedText;
   /** false keeps an "after" step off the confirmation page. */
   showOnConfirmation?: boolean;
+  /** A link shown under the step on the process page, e.g. "View adoptable pets" (a site path or an external address). */
+  link?: { label: LocalizedText; to: string };
 };
 
 export type JourneyForm = {

@@ -4,7 +4,7 @@
  *   4leggedit-websites/templates-sources/patterns/ApplicationFormButton.tsx
  * Change it there, then sync it to every site.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import FormEmbedModal from "./FormEmbedModal";
 import { resolveText, type ContentLocale } from "@/lib/localized-content";
 import type { JourneyForm } from "@/lib/application-process";
@@ -15,10 +15,13 @@ type ApplicationFormButtonProps = {
   form: JourneyForm;
   /** Button content; defaults to the form's button label. */
   children?: ReactNode;
-  triggerSize?: "default" | "sm" | "lg" | "icon";
+  triggerVariant?: ComponentProps<typeof FormEmbedModal>["triggerVariant"];
+  triggerSize?: ComponentProps<typeof FormEmbedModal>["triggerSize"];
   triggerClassName?: string;
+  /** false renders the trigger as a plain link (for inline use in a sentence or a step) instead of a button. */
+  asButton?: boolean;
   locale?: ContentLocale;
-  /** The "Having trouble?" link under the button. Pass the visitor's language. */
+  /** The "Having trouble?" link under the button. Pass the visitor's language; an empty string hides it. */
   fallbackLink?: string;
   /** "Open in new tab" link text in the modal. */
   openInNewTab?: string;
@@ -32,8 +35,10 @@ type ApplicationFormButtonProps = {
 const ApplicationFormButton = ({
   form,
   children,
+  triggerVariant,
   triggerSize,
   triggerClassName,
+  asButton,
   locale = "en",
   fallbackLink = "Having trouble? Open the application in a new tab",
   openInNewTab,
@@ -57,8 +62,10 @@ const ApplicationFormButton = ({
       title={resolveText(form.title, locale)}
       open={open}
       onOpenChange={setOpen}
+      triggerVariant={triggerVariant}
       triggerSize={triggerSize}
       triggerClassName={triggerClassName}
+      asButton={asButton}
       labels={{ fallbackLink, ...(openInNewTab ? { openInNewTab } : {}) }}
     >
       {children ?? resolveText(form.buttonLabel, locale)}
