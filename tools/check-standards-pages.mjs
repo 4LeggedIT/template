@@ -22,7 +22,7 @@ const failures = [];
 const localizationPages = new Set([
   "EventsNewsStandardPage.tsx", "PartnersStandardPage.tsx", "MissingStandardPage.tsx", "PromoModalStandardPage.tsx",
   "BlogStandardPage.tsx", "SuccessStoriesStandardPage.tsx", "TestimonialsStandardPage.tsx", "FaqStandardPage.tsx",
-  "AdoptablePetsStandardPage.tsx", "AdoptablePetsLocalStandardPage.tsx", "AdoptablePetsHybridStandardPage.tsx",
+  "AdoptablePetsLocalStandardPage.tsx", "AdoptablePetsHybridStandardPage.tsx",
   "AdoptablePetsPawPlacerApiStandardPage.tsx",
   "CuratedLinksStandardPage.tsx", "SocialPostEmbedStandardPage.tsx",
 ]);

@@ -436,78 +436,6 @@
     "scripts": [],
     "data": []
   },
-  "adoptable-pets": {
-    "entries": [
-      "src/components/patterns/AdoptablePetsSection.tsx"
-    ],
-    "files": {
-      "patterns": [
-        "src/components/patterns/AdoptAPetEmbed.tsx",
-        "src/components/patterns/AdoptablePetsSection.tsx",
-        "src/components/patterns/ContentLink.tsx",
-        "src/components/patterns/GetBuddyEmbed.tsx",
-        "src/components/patterns/PawPlacerEmbed.tsx",
-        "src/components/patterns/PetCard.tsx",
-        "src/components/patterns/PetFilterBar.tsx",
-        "src/components/patterns/PetfinderScrollerEmbed.tsx",
-        "src/components/patterns/petfinder-url.ts"
-      ],
-      "ui": [
-        "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx",
-        "src/components/ui/popover.tsx"
-      ],
-      "lib": [
-        "src/lib/pet-age.ts",
-        "src/lib/pet-expiry.ts",
-        "src/lib/pet-filters.ts",
-        "src/lib/pet-status.ts",
-        "src/lib/safe-url.ts",
-        "src/lib/utils.ts"
-      ],
-      "types": [],
-      "other": []
-    },
-    "tools": [],
-    "packages": [
-      "@radix-ui/react-popover",
-      "@radix-ui/react-slot",
-      "class-variance-authority",
-      "clsx",
-      "lucide-react",
-      "react",
-      "react-helmet-async",
-      "react-router-dom",
-      "tailwind-merge"
-    ],
-    "csp": {
-      "scriptSrc": [
-        "'sha256-6xWqCbQkmS360Qo2i531yAtDF22LJu5b7iox6IogIzI='",
-        "https://images.adoptapet.com",
-        "https://www.pawplacer.com",
-        "https://www.petfinder.com"
-      ],
-      "frameSrc": [
-        "http://searchtools.adoptapet.com",
-        "https://searchtools.adoptapet.com",
-        "https://www.getbuddy.com",
-        "https://www.pawplacer.com"
-      ],
-      "imgSrc": [
-        "https://dbw3zep4prcju.cloudfront.net",
-        "https://images.adoptapet.com"
-      ],
-      "connectSrc": [
-        "https://psl.petfinder.com"
-      ]
-    },
-    "env": [],
-    "config": [],
-    "scripts": [],
-    "data": [
-      "The adoptable pets list for the site (any mode that needs one)"
-    ]
-  },
   "blog": {
     "entries": [
       "src/components/patterns/BlogPostDetail.tsx",
@@ -1529,51 +1457,6 @@
     ],
     "files": {
       "patterns": [
-        "src/components/patterns/PayPalHostedButton.tsx"
-      ],
-      "ui": [],
-      "lib": [
-        "src/lib/utils.ts"
-      ],
-      "types": [],
-      "other": []
-    },
-    "tools": [],
-    "packages": [
-      "clsx",
-      "react",
-      "tailwind-merge"
-    ],
-    "csp": {
-      "scriptSrc": [
-        "https://www.paypal.com",
-        "https://www.paypalobjects.com"
-      ],
-      "connectSrc": [
-        "https://www.paypal.com"
-      ],
-      "frameSrc": [
-        "https://www.paypal.com"
-      ],
-      "imgSrc": [
-        "https://www.paypalobjects.com"
-      ]
-    },
-    "env": [],
-    "config": [
-      "clientId and hostedButtonId: from the rescue's own PayPal app and hosted button"
-    ],
-    "scripts": [],
-    "data": []
-  },
-  "paypal-buttons": {
-    "entries": [
-      "src/components/patterns/PayPalDonateButton.tsx",
-      "src/components/patterns/PayPalHostedButton.tsx"
-    ],
-    "files": {
-      "patterns": [
-        "src/components/patterns/PayPalDonateButton.tsx",
         "src/components/patterns/PayPalHostedButton.tsx"
       ],
       "ui": [],

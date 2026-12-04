@@ -17,7 +17,7 @@ if (!fs.existsSync(dirs[0])) {
 // Pages whose snippet stays hand-written by design: payment/embed providers and the print-tool link pages, where the
 // snippet shows placeholder ids or config rather than the rendered widget. Everything else must generate its snippet.
 const HAND_WRITTEN_SNIPPET_OK = new Set([
-  "PayPalButtonsStandardPage.tsx", "PayPalButtonsDonateStandardPage.tsx",
+  "PayPalButtonsDonateStandardPage.tsx",
   "PayPalButtonsHostedStandardPage.tsx", "ZeffyDonatePatternPage.tsx", "GivebutterPatternPage.tsx",
   "FormEmbedModalStandardPage.tsx", "SocialPostEmbedStandardPage.tsx", "PlaceholderStandardPage.tsx",
   "KennelDisplayToolsStandardPage.tsx",

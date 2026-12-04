@@ -13,9 +13,7 @@
     "items": [
       "Never assume which product an org's button ID belongs to from the ID's shape alone — check which embed snippet PayPal's dashboard actually gave them.",
       "`donate-sdk.js` snippet (script src ends in `/donate/sdk/donate-sdk.js`) → PayPalDonateButton, see its dedicated page.",
-      "`paypal.com/sdk/js?...components=hosted-buttons` snippet → PayPalHostedButton, see its dedicated page.",
-      "A wrong/nonexistent hosted-button-id under the Hosted Buttons SDK surfaces as a CORS error (no Access-Control-Allow-Origin header on PayPal's backend response), not a clear \"invalid ID\" error. Verify the ID with the exact literal snippet PayPal's dashboard provides before chasing CORS config.",
-      "Both components render non-breaking fallback messaging (a clearly labeled \"not configured\" box) when required props are missing, rather than a blank area."
+      "`paypal.com/sdk/js?...components=hosted-buttons` snippet → PayPalHostedButton, see its dedicated page."
     ]
   }
 }

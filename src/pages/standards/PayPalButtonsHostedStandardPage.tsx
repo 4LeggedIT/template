@@ -3,7 +3,6 @@ import StandardSnippet from "@/components/StandardSnippet";
 import PageHero from "@/components/patterns/PageHero";
 import PayPalHostedButton from "@/components/patterns/PayPalHostedButton";
 import SEOHead from "@/components/patterns/SEOHead";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
 
@@ -49,15 +48,6 @@ const PayPalButtonsHostedStandardPage = () => {
             </a>
           </p>
         </div>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("paypalButtonsHosted:gotcha.title")}</CardTitle>
-          </CardHeader>
-          <CardContent className="text-sm text-muted-foreground">
-            <p>{t("paypalButtonsHosted:gotcha.text")}</p>
-          </CardContent>
-        </Card>
 
         <StandardSnippet code={snippetExample} />
 

@@ -3,7 +3,7 @@ import SiteLayout from "@/components/patterns/SiteLayout";
 import HomePage from "@/pages/HomePage";
 import NotFound from "@/pages/NotFound";
 import Oops from "@/pages/Oops";
-import AdoptablePetsStandardPage from "@/pages/standards/AdoptablePetsStandardPage";
+import AdoptablePetsOverviewPage from "@/pages/standards/AdoptablePetsOverviewPage";
 import AdoptablePetsLocalStandardPage from "@/pages/standards/AdoptablePetsLocalStandardPage";
 import AdoptablePetsPetfinderEmbedStandardPage from "@/pages/standards/AdoptablePetsPetfinderEmbedStandardPage";
 import AdoptablePetsAdoptAPetEmbedStandardPage from "@/pages/standards/AdoptablePetsAdoptAPetEmbedStandardPage";
@@ -35,7 +35,7 @@ import MediaCarouselStandardPage from "@/pages/standards/MediaCarouselStandardPa
 import MediaCarouselTileStandardPage from "@/pages/standards/MediaCarouselTileStandardPage";
 import PlaceholderStandardPage from "@/pages/standards/PlaceholderStandardPage";
 import MediaGalleryStandardPage from "@/pages/standards/MediaGalleryStandardPage";
-import PayPalButtonsStandardPage from "@/pages/standards/PayPalButtonsStandardPage";
+import PayPalButtonsOverviewPage from "@/pages/standards/PayPalButtonsOverviewPage";
 import PayPalButtonsDonateStandardPage from "@/pages/standards/PayPalButtonsDonateStandardPage";
 import PayPalButtonsHostedStandardPage from "@/pages/standards/PayPalButtonsHostedStandardPage";
 import PlacementHelpStandardPage from "@/pages/standards/PlacementHelpStandardPage";
@@ -112,7 +112,7 @@ const AppRoutes = () => {
         <Route path="/examples/blog/:slug" element={<BlogExamplePostPage />} />
         <Route path="/examples/adoptable-pets/:slug" element={<PetProfileExamplePage />} />
         <Route path="/standards" element={<TemplateStandardsHomePage />} />
-        <Route path="/standards/adoptable-pets" element={<AdoptablePetsStandardPage />} />
+        <Route path="/standards/adoptable-pets" element={<AdoptablePetsOverviewPage />} />
         <Route path="/standards/adoptable-pets/local" element={<AdoptablePetsLocalStandardPage />} />
         <Route path="/standards/adoptable-pets/petfinder-embed" element={<AdoptablePetsPetfinderEmbedStandardPage />} />
         <Route path="/standards/adoptable-pets/adopt-a-pet-embed" element={<AdoptablePetsAdoptAPetEmbedStandardPage />} />
@@ -144,7 +144,7 @@ const AppRoutes = () => {
         <Route path="/standards/media-carousel-tile" element={<MediaCarouselTileStandardPage />} />
         <Route path="/standards/placeholder" element={<PlaceholderStandardPage />} />
         <Route path="/standards/media-gallery" element={<MediaGalleryStandardPage />} />
-        <Route path="/standards/paypal-buttons" element={<PayPalButtonsStandardPage />} />
+        <Route path="/standards/paypal-buttons" element={<PayPalButtonsOverviewPage />} />
         <Route path="/standards/paypal-buttons/donate-button" element={<PayPalButtonsDonateStandardPage />} />
         <Route path="/standards/paypal-buttons/hosted-buttons" element={<PayPalButtonsHostedStandardPage />} />
         <Route path="/standards/zeffy-donate" element={<ZeffyDonatePatternPage />} />

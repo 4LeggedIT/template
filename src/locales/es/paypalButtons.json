@@ -13,9 +13,7 @@
     "items": [
       "Nunca asuma a qué producto pertenece el ID de botón de una organización solo por la forma del ID — verifique qué fragmento de inserción le dio realmente el panel de PayPal.",
       "Fragmento `donate-sdk.js` (el script src termina en `/donate/sdk/donate-sdk.js`) → PayPalDonateButton, vea su página dedicada.",
-      "Fragmento `paypal.com/sdk/js?...components=hosted-buttons` → PayPalHostedButton, vea su página dedicada.",
-      "Un ID de botón alojado incorrecto/inexistente bajo el SDK de Botones Alojados aparece como un error CORS (sin encabezado Access-Control-Allow-Origin en la respuesta del backend de PayPal), no como un error claro de \"ID inválido\". Verifique el ID con el fragmento literal exacto que proporciona el panel de PayPal antes de perseguir la configuración de CORS.",
-      "Ambos componentes muestran un mensaje de respaldo no disruptivo (un cuadro claramente etiquetado \"no configurado\") cuando faltan las props requeridas, en lugar de un área en blanco."
+      "Fragmento `paypal.com/sdk/js?...components=hosted-buttons` → PayPalHostedButton, vea su página dedicada."
     ]
   }
 }

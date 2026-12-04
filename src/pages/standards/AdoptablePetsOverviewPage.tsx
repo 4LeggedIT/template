@@ -1,11 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { resolveLocalPets } from "@/data/adoptable-pets";
-import { toContentLocale } from "@/lib/localized-content";
-import { buildExampleSnippet } from "@/lib/example-snippet";
 import { Link } from "react-router-dom";
-import StandardSnippet from "@/components/StandardSnippet";
-import StandardFiles from "@/components/standards/StandardFiles";
-import StandardLocalization from "@/components/standards/StandardLocalization";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,15 +15,10 @@ const modePages = [
   { key: "hybrid", href: "/standards/adoptable-pets/hybrid" },
 ];
 
-const AdoptablePetsStandardPage = () => {
-  const { t, i18n } = useTranslation(["adoptablePets", "common"]);
-  const localPets = resolveLocalPets(toContentLocale(i18n.resolvedLanguage));
-
-  // One component, six modes: local is shown here; the dedicated pages cover petfinder, adoptapet, getbuddy, pawplacer (embed) and hybrid, plus the PawPlacer feed that local mode displays.
-  const snippetExample = buildExampleSnippet({
-    component: "AdoptablePetsSection",
-    props: { mode: "local", title: "Adoptable Dogs", localPets },
-  });
+// Overview page: links to one page per mode. Each mode page carries its own example, Snippet, Requirements and
+// Localization; this page keeps only the rules shared by every mode (standards-page-contract.md, "Overview pages").
+const AdoptablePetsOverviewPage = () => {
+  const { t } = useTranslation(["adoptablePets", "common"]);
 
   return (
     <>
@@ -65,10 +54,6 @@ const AdoptablePetsStandardPage = () => {
           ))}
         </div>
 
-        <StandardSnippet code={snippetExample} />
-
-        <StandardFiles id="adoptable-pets" />
-
         <CollapsibleSection card title={t("adoptablePets:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">
             {(t("adoptablePets:standard.items", { returnObjects: true }) as string[]).map((item) => (
@@ -76,11 +61,9 @@ const AdoptablePetsStandardPage = () => {
             ))}
           </div>
         </CollapsibleSection>
-
-        <StandardLocalization ns="adoptablePets" />
       </section>
     </>
   );
 };
 
-export default AdoptablePetsStandardPage;
+export default AdoptablePetsOverviewPage;

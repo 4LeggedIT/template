@@ -1,25 +1,18 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import StandardSnippet from "@/components/StandardSnippet";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
-import StandardFiles from "@/components/standards/StandardFiles";
 
 const modePages = [
   { key: "donateButton", href: "/standards/paypal-buttons/donate-button" },
   { key: "hostedButtons", href: "/standards/paypal-buttons/hosted-buttons" },
 ];
 
-const snippetExample = `import PayPalDonateButton from "@/components/patterns/PayPalDonateButton";
-import PayPalHostedButton from "@/components/patterns/PayPalHostedButton";
-
-// Pick the one that matches the button PayPal gave you:
-<PayPalDonateButton hostedButtonId="YOUR_HOSTED_BUTTON_ID" /> // classic donate button
-<PayPalHostedButton clientId="YOUR_PAYPAL_CLIENT_ID" hostedButtonId="YOUR_HOSTED_BUTTON_ID" /> // hosted button`;
-
-const PayPalButtonsStandardPage = () => {
+// Overview page: links to one page per PayPal product. Each product page carries its own example, Snippet and
+// Requirements; this page keeps only the rules for choosing between them (standards-page-contract.md, "Overview pages").
+const PayPalButtonsOverviewPage = () => {
   const { t } = useTranslation(["paypalButtons", "common"]);
 
   return (
@@ -56,10 +49,6 @@ const PayPalButtonsStandardPage = () => {
           ))}
         </div>
 
-        <StandardSnippet code={snippetExample} />
-
-        <StandardFiles id="paypal-buttons" />
-
         <CollapsibleSection card title={t("paypalButtons:standard.title")}>
           <div className="space-y-2 break-words text-sm text-muted-foreground">
             {(t("paypalButtons:standard.items", { returnObjects: true }) as string[]).map((item) => (
@@ -72,4 +61,4 @@ const PayPalButtonsStandardPage = () => {
   );
 };
 
-export default PayPalButtonsStandardPage;
+export default PayPalButtonsOverviewPage;
