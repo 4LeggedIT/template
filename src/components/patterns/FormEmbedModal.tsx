@@ -31,6 +31,10 @@ type FormEmbedModalProps = {
   triggerVariant?: ButtonVariant;
   triggerSize?: ButtonSize;
   triggerAriaLabel?: string;
+  /** Classes for the wrapper around the trigger and its fallback link (default: a left-aligned inline column). */
+  wrapperClassName?: string;
+  /** Classes added to the "Having trouble?" fallback link. */
+  fallbackClassName?: string;
   asButton?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -54,6 +58,8 @@ const FormEmbedModal = ({
   triggerVariant = "default",
   triggerSize = "default",
   triggerAriaLabel,
+  wrapperClassName,
+  fallbackClassName,
   asButton = true,
   open,
   onOpenChange,
@@ -122,14 +128,14 @@ const FormEmbedModal = ({
 
   const triggerWithFallback = trigger ? (
     fallbackLink || requiresGoogleAccount ? (
-      <div className="inline-flex flex-col items-start gap-1.5">
+      <div className={cn("inline-flex flex-col items-start gap-1.5", wrapperClassName)}>
         {trigger}
         {fallbackLink && (
           <a
             href={linkUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className={cn("text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground", fallbackClassName)}
           >
             {fallbackLink}
           </a>

@@ -20,6 +20,10 @@ type ApplicationFormButtonProps = {
   triggerClassName?: string;
   /** false renders the trigger as a plain link (for inline use in a sentence or a step) instead of a button. */
   asButton?: boolean;
+  /** Classes for the wrapper around the button and its fallback link (e.g. `flex w-full flex-col gap-3` for a full-width button). */
+  wrapperClassName?: string;
+  /** Classes added to the fallback link (e.g. `self-center` to centre it under a full-width button). */
+  fallbackClassName?: string;
   locale?: ContentLocale;
   /** The "Having trouble?" link under the button. Pass the visitor's language; an empty string hides it. */
   fallbackLink?: string;
@@ -39,6 +43,8 @@ const ApplicationFormButton = ({
   triggerSize,
   triggerClassName,
   asButton,
+  wrapperClassName,
+  fallbackClassName,
   locale = "en",
   fallbackLink = "Having trouble? Open the application in a new tab",
   openInNewTab,
@@ -66,6 +72,8 @@ const ApplicationFormButton = ({
       triggerSize={triggerSize}
       triggerClassName={triggerClassName}
       asButton={asButton}
+      wrapperClassName={wrapperClassName}
+      fallbackClassName={fallbackClassName}
       labels={{ fallbackLink, ...(openInNewTab ? { openInNewTab } : {}) }}
     >
       {children ?? resolveText(form.buttonLabel, locale)}

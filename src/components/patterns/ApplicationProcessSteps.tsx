@@ -16,6 +16,8 @@ type ApplicationProcessStepsProps = {
   steps: JourneyStep[];
   /** When given, the step marked `apply` ends with a link that opens this form in the pop-up (text: the form's button label). */
   form?: JourneyForm;
+  /** Classes for the links row under a step (default `mt-3 flex flex-wrap items-center gap-x-4 gap-y-1`). */
+  linksClassName?: string;
   /** list = stacked cards with large numbers; grid = two-column cards. */
   layout?: "list" | "grid";
   /**
@@ -42,11 +44,21 @@ export type StepRenderContext = {
 const LINK_CLASS = "inline-flex items-center text-sm font-semibold text-primary hover:underline";
 
 /** The links under a step: the step's own `link`, and the pop-up form link on the `apply` step. */
-const StepLinks = ({ step, form, locale }: { step: JourneyStep; form?: JourneyForm; locale: ContentLocale }) => {
+const StepLinks = ({
+  step,
+  form,
+  locale,
+  className,
+}: {
+  step: JourneyStep;
+  form?: JourneyForm;
+  locale: ContentLocale;
+  className?: string;
+}) => {
   const showForm = !!form && step.phase === "apply";
   if (!step.link && !showForm) return null;
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+    <div className={className ?? "mt-3 flex flex-wrap items-center gap-x-4 gap-y-1"}>
       {step.link ? (
         <ContentLink href={step.link.to} className={LINK_CLASS}>
           {resolveText(step.link.label, locale)}
@@ -62,6 +74,7 @@ const StepLinks = ({ step, form, locale }: { step: JourneyStep; form?: JourneyFo
 const ApplicationProcessSteps = ({
   steps,
   form,
+  linksClassName,
   layout = "list",
   renderStep,
   locale = "en",
@@ -79,7 +92,7 @@ const ApplicationProcessSteps = ({
               index,
               title: resolveText(step.title, locale),
               description: resolveText(step.description, locale),
-              links: <StepLinks step={step} form={form} locale={locale} />,
+              links: <StepLinks step={step} form={form} locale={locale} className={linksClassName} />,
             })}
           </Fragment>
         ))}
@@ -99,7 +112,7 @@ const ApplicationProcessSteps = ({
               <h3 className="font-heading text-lg font-bold text-foreground">{resolveText(step.title, locale)}</h3>
             </div>
             <p className="text-sm text-muted-foreground">{resolveText(step.description, locale)}</p>
-            <StepLinks step={step} form={form} locale={locale} />
+            <StepLinks step={step} form={form} locale={locale} className={linksClassName} />
           </div>
         ))}
       </div>
@@ -116,7 +129,7 @@ const ApplicationProcessSteps = ({
           <div>
             <h3 className="mb-1 font-heading text-lg font-bold text-foreground">{resolveText(step.title, locale)}</h3>
             <p className="text-muted-foreground">{resolveText(step.description, locale)}</p>
-            <StepLinks step={step} form={form} locale={locale} />
+            <StepLinks step={step} form={form} locale={locale} className={linksClassName} />
           </div>
         </div>
       ))}
