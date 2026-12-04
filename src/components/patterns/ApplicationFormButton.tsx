@@ -72,6 +72,7 @@ const ApplicationFormButton = ({
       triggerSize={triggerSize}
       triggerClassName={triggerClassName}
       asButton={asButton}
+      requiresGoogleAccount={form.requiresGoogleAccount}
       wrapperClassName={wrapperClassName}
       fallbackClassName={fallbackClassName}
       labels={{ fallbackLink, ...(openInNewTab ? { openInNewTab } : {}) }}

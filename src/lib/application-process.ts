@@ -44,6 +44,8 @@ export type JourneyForm = {
   title: LocalizedText;
   /** Text of the button that opens the form. */
   buttonLabel: LocalizedText;
+  /** true for a form behind a Google sign-in (Google refuses to sign in inside a frame): the button opens it in a new tab instead of the pop-up. */
+  requiresGoogleAccount?: boolean;
 };
 
 export type JourneyConfirmation = {

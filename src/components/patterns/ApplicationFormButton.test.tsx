@@ -43,4 +43,10 @@ describe("ApplicationFormButton", () => {
     });
     expect(screen.queryByTitle("Example Application")).not.toBeInTheDocument();
   });
+
+  it("opens a form that needs a Google account in a new tab instead of the pop-up", () => {
+    render(<ApplicationFormButton form={{ ...form, requiresGoogleAccount: true }} />);
+    fireEvent.click(screen.getByRole("link", { name: "Apply now" }));
+    expect(screen.queryByTitle("Example Application")).not.toBeInTheDocument();
+  });
 });
