@@ -37,6 +37,9 @@ async function runListings(cfg) {
   if (flag("dry-run")) return;
   const final = flag("mirror") ? await mirrorImages(pets, cfg.images) : pets;
   const items = await writeJson(final, cfg.output);
+  if (flag("mirror") && cfg.images?.dir) {
+    await pruneImages(cfg.images.dir, cfg.images.publicPrefix, items.flatMap((i) => [i.imageSrc, ...(i.images ?? [])]));
+  }
   console.log(`wrote ${items.length} pets -> ${cfg.output.out}`);
 }
 
