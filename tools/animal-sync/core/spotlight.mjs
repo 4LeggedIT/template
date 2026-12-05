@@ -37,9 +37,14 @@ export function selectSpotlight(pets, { pick = "oldest", count = 4, pin = [], ex
 
 const drop = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== ""));
 
-/** NormalizedPet -> DogSpotlightItem (LocalAdoptableManifestItem). link: "profile" (provider page) | "apply". */
-export function toSpotlightItem(p, { rescueId, rescueName, link = "profile" } = {}) {
-  const detailsUrl = link === "apply" ? p.applyUrl ?? p.profileUrl : p.profileUrl ?? p.applyUrl;
+/**
+ * NormalizedPet -> DogSpotlightItem (LocalAdoptableManifestItem).
+ * link: "profile" (the provider's page for the animal) | "apply" (its application form) |
+ *       "site" (one page on the rescue's own site, `sitePath`, for every animal; visitors never leave the site).
+ */
+export function toSpotlightItem(p, { rescueId, rescueName, link = "profile", sitePath } = {}) {
+  if (link === "site" && !/^\/(?!\/)/.test(sitePath ?? "")) throw new Error('spotlight: link "site" needs sitePath, a path on this site such as "/adoptable-pets"');
+  const detailsUrl = link === "site" ? sitePath : link === "apply" ? p.applyUrl ?? p.profileUrl : p.profileUrl ?? p.applyUrl;
   return drop({
     id: p.id,
     name: p.name,

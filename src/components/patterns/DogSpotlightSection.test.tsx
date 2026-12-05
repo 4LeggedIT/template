@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import DogSpotlightSection, { type DogSpotlightItem } from "@/components/patterns/DogSpotlightSection";
 
@@ -51,6 +52,17 @@ describe("DogSpotlightSection", () => {
     expect(mollyLink).toHaveAttribute("target", "_blank");
 
     expect(screen.queryByRole("link", { name: "Meet Dexter" })).not.toBeInTheDocument();
+  });
+
+  it("keeps a same-site detailsUrl in the same tab (router link); other URLs open in a new tab", () => {
+    render(
+      <MemoryRouter>
+        <DogSpotlightSection dogs={[{ ...dogs[0], detailsUrl: "/adoptable-pets" }]} />
+      </MemoryRouter>,
+    );
+    const link = screen.getByRole("link", { name: "Meet Molly" });
+    expect(link).toHaveAttribute("href", "/adoptable-pets");
+    expect(link).not.toHaveAttribute("target");
   });
 
   it("omits age from the meta line when it is not provided, without a stray separator", () => {

@@ -49,7 +49,7 @@ A pet that leaves the feed simply stops being listed, so its old profile URL is 
 | `pick` | `oldest` (longest listed first; undated entries sort last), `newest`, or `manual` (keep the order the sources give, so a hand-kept list stays as written) |
 | `count` | How many to show. The section is a 4-across grid, so 4 is the usual maximum |
 | `pin` / `exclude` | Ids (`pawplacer:<id>`) or names. Pinned animals come first, in the order given, if they are eligible; excluded ones never appear |
-| `link` | `profile` (the provider's page for that animal) or `apply` (its application form) for the "Meet" button |
+| `link` | The "Meet" button target: `profile` (the provider's page for that animal), `apply` (its application form), or `site` (one page on the rescue's own site, given as `sitePath`, for example `/adoptable-pets`; the visitor never leaves the site and it opens in the same tab) |
 | `sources` | Per-source overrides merged over the top-level `sources` for the spotlight only, for example a wider `publicStatuses`. `useSources` limits which sources feed it |
 | `images` | With `--mirror`, only the chosen photos are copied (first photo only), and photos no longer referenced are deleted. Keep this directory for spotlight photos only |
 

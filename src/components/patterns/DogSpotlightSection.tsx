@@ -71,7 +71,7 @@ const DogSpotlightSection = ({
                 <div className="flex-1" />
                 {dog.detailsUrl ? (
                   <Button asChild className="mt-4 w-full">
-                    <ContentLink href={dog.detailsUrl} external>
+                    <ContentLink href={dog.detailsUrl}>
                       {ctaPrefix} {dog.name}
                     </ContentLink>
                   </Button>

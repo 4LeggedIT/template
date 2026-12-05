@@ -170,3 +170,12 @@ test("pruneImages removes only files nothing references", async () => {
 test("pawplacer: names are trimmed (a stray trailing space from the provider never reaches the page)", () => {
   assert.equal(pawplacer.normalize({ pets: [{ ...fx.pets[0], name: "Jiyan " }] }, cfg)[0].name, "Jiyan");
 });
+
+test('spotlight link "site" points every card at one page on the rescue\'s own site and demands a sitePath', async () => {
+  const { toSpotlightItem } = await import("../core/spotlight.mjs");
+  const [pet] = pawplacer.normalize(fx, { ...cfg, organizationId: "ORG" });
+  assert.equal(toSpotlightItem(pet, { link: "site", sitePath: "/adoptable-pets" }).detailsUrl, "/adoptable-pets");
+  assert.throws(() => toSpotlightItem(pet, { link: "site" }), /needs sitePath/);
+  assert.throws(() => toSpotlightItem(pet, { link: "site", sitePath: "//evil.test" }), /needs sitePath/);
+  assert.throws(() => toSpotlightItem(pet, { link: "site", sitePath: "https://x.test" }), /needs sitePath/);
+});
