@@ -14,9 +14,17 @@ const AdoptablePetsLocalStandardPage = () => {
   const { t, i18n } = useTranslation(["adoptablePetsLocal", "common"]);
   const localPets = resolveLocalPets(toContentLocale(i18n.resolvedLanguage));
 
+  const externalRegistries = {
+    petfinderProfileUrl: "https://www.petfinder.com/",
+    adoptAPetProfileUrl: "https://www.adoptapet.com/",
+    pawPlacerProfileUrl: "https://www.pawplacer.com/",
+    label: t("adoptablePetsLocal:registries.label"),
+    listConjunction: t("adoptablePetsLocal:registries.listConjunction"),
+  };
+
   const snippetExample = buildExampleSnippet({
     component: "AdoptablePetsSection",
-    props: { mode: "local", title: t("adoptablePetsLocal:localPets.title"), localPets },
+    props: { mode: "local", title: t("adoptablePetsLocal:localPets.title"), localPets, externalRegistries },
   });
 
   return (
@@ -46,6 +54,7 @@ const AdoptablePetsLocalStandardPage = () => {
             mode="local"
             title={t("adoptablePetsLocal:localPets.title")}
             localPets={localPets}
+            externalRegistries={externalRegistries}
             footerCta={{ label: t("adoptablePetsLocal:footerCta.label"), href: "https://example.org/forms/adopt", external: true }}
           />
         </div>

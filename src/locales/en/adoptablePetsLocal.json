@@ -41,5 +41,9 @@
       "The age calculated from a birthday is always in English. On a Spanish page, pass the age text yourself.",
       "Pass the section's own text (empty message, button labels) in the visitor's language."
     ]
+  },
+  "registries": {
+    "label": "Or view all pets on",
+    "listConjunction": " or "
   }
 }
