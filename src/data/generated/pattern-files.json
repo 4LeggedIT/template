@@ -288,6 +288,7 @@
       "tools/animal-sync/core/slug.mjs",
       "tools/animal-sync/core/spotlight.mjs",
       "tools/animal-sync/core/vocab.mjs",
+      "tools/animal-sync/schedule.mjs",
       "tools/animal-sync/sinks/images-local.mjs",
       "tools/animal-sync/sinks/json-file.mjs"
     ],
@@ -700,6 +701,7 @@
       "tools/animal-sync/core/slug.mjs",
       "tools/animal-sync/core/spotlight.mjs",
       "tools/animal-sync/core/vocab.mjs",
+      "tools/animal-sync/schedule.mjs",
       "tools/animal-sync/sinks/images-local.mjs",
       "tools/animal-sync/sinks/json-file.mjs"
     ],
