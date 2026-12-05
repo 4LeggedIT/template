@@ -10,5 +10,18 @@
   },
   "sort": "newest",
   "images": { "dir": "out/images/animals", "publicPrefix": "/images/animals" },
-  "output": { "out": "out/animals.json" }
+  "output": { "out": "out/animals.json" },
+  "spotlight": {
+    "pick": "oldest",
+    "count": 4,
+    "pin": [],
+    "exclude": [],
+    "link": "profile",
+    "profilePath": "/adoptable-pets",
+    "rescueId": "your-rescue",
+    "rescueName": "Your Rescue",
+    "sources": { "pawplacer": { "publicStatuses": ["Available"], "species": ["dog"] } },
+    "images": { "dir": "out/images/spotlight", "publicPrefix": "/images/spotlight" },
+    "out": "out/dog-spotlight.json"
+  }
 }
