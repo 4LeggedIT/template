@@ -8,10 +8,9 @@
  * csp-registry.mjs and which patterns this specific site actually uses,
  * then writes it into dist/_headers (Cloudflare Pages header config).
  *
- * Usage (called from tools/build.mjs, AFTER prerendering has written every
- * route's dist/<route>/index.html — this needs the final HTML output to
- * hash inline JSON-LD scripts, see collectJsonLdHashes below, so it must
- * run last, not right after the Vite client build):
+ * Usage (called from tools/build.mjs; the header no longer depends on the
+ * prerendered HTML, so it can run anywhere after the Vite client build, but
+ * existing sites call it last and that stays fine):
  *
  *   import { writeCspHeaders } from "./gen-csp-headers.mjs";
  *   await writeCspHeaders(rootDir);
@@ -27,7 +26,6 @@
  */
 import fs from "node:fs/promises";
 import path from "node:path";
-import crypto from "node:crypto";
 import { cspBaseline, patternCspRequirements } from "./csp-registry.mjs";
 
 // Fixed, non-pattern-driven directives. Every site gets these regardless of
@@ -179,48 +177,6 @@ async function findUsedPatterns(srcDir, patternNames) {
   return new Set([...expanded].filter((name) => patternNames.includes(name)));
 }
 
-// Chrome enforces script-src against <script type="application/ld+json">
-// even though it's not executable code (confirmed live). The content is static per prerendered page
-// (title/description vary per route), so 'unsafe-inline' or a single fixed
-// hash can't cover it — but since every route's exact output already exists
-// on disk after prerendering, we can hash each one for real instead of
-// guessing. Matches this fleet's "generate, don't hand-maintain" convention.
-const JSON_LD_SCRIPT_RE = /<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
-
-async function collectHtmlFiles(dir) {
-  let results = [];
-  let entries;
-  try {
-    entries = await fs.readdir(dir, { withFileTypes: true });
-  } catch {
-    return results;
-  }
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      results = results.concat(await collectHtmlFiles(full));
-    } else if (entry.name.endsWith(".html")) {
-      results.push(full);
-    }
-  }
-  return results;
-}
-
-// CSP hash-source is computed over the exact bytes between the script tags,
-// no trimming — must match byte-for-byte what the browser hashes.
-async function collectJsonLdHashes(distDir) {
-  const hashes = new Set();
-  const htmlFiles = await collectHtmlFiles(distDir);
-  for (const file of htmlFiles) {
-    const content = await fs.readFile(file, "utf-8");
-    for (const match of content.matchAll(JSON_LD_SCRIPT_RE)) {
-      const digest = crypto.createHash("sha256").update(match[1], "utf8").digest("base64");
-      hashes.add(`'sha256-${digest}'`);
-    }
-  }
-  return hashes;
-}
-
 function mergeRequirement(target, requirement) {
   for (const [key, values] of Object.entries(requirement)) {
     const directive = DIRECTIVE_KEY_MAP[key];
@@ -269,35 +225,19 @@ export async function generateCspHeaderLine(rootDir, options = {}) {
   };
 
   // Cloudflare Pages hard-caps an individual _headers rule at 2,000
-  // characters — exceeding it doesn't truncate the header, it silently
-  // drops the ENTIRE rule (confirmed live: a
-  // site with 112 distinct prerendered pages produced a 6,638-character
-  // line and the whole CSP header vanished from production, worse than
-  // having no JSON-LD fix at all). Stay well under that with a fixed
-  // budget so this can never recur silently, on this site or a future one.
-  const HEADER_CHAR_BUDGET = 1900;
-  let danglingHashCount = 0;
-  const distDir = path.join(rootDir, "dist");
-  const jsonLdHashes = [...(await collectJsonLdHashes(distDir))].sort();
-  if (jsonLdHashes.length) {
-    merged["script-src"] = merged["script-src"] ?? new Set();
-    for (const hash of jsonLdHashes) {
-      merged["script-src"].add(hash);
-      if (buildHeaderLine().length > HEADER_CHAR_BUDGET) {
-        merged["script-src"].delete(hash);
-        danglingHashCount++;
-      }
-    }
-  }
-  if (danglingHashCount > 0) {
-    console.warn(
-      `[gen-csp-headers] WARNING: ${danglingHashCount} JSON-LD hash(es) dropped to stay under Cloudflare's 2,000-char _headers rule limit (budget: ${HEADER_CHAR_BUDGET}). The routes those hashes belonged to will still show a Report-Only JSON-LD script-src violation in the browser console — harmless under Report-Only, but means JSON-LD hash coverage on this site is incomplete. Consider it before switching this site to enforcing CSP.`
+  // characters, and an oversized rule is not truncated, it is silently
+  // dropped, taking the whole CSP with it. Fail the build instead of
+  // shipping a site with no header.
+  const HEADER_CHAR_LIMIT = 2000;
+  const headerLength = buildHeaderLine().length;
+  if (headerLength > HEADER_CHAR_LIMIT) {
+    throw new Error(
+      `[gen-csp-headers] CSP header line is ${headerLength} characters; Cloudflare Pages silently drops any _headers rule over ${HEADER_CHAR_LIMIT}. Trim EXTRA_CSP_REQUIREMENTS or the patterns this site uses.`
     );
   }
 
   return {
     headerLine: buildHeaderLine(),
-    danglingHashCount,
     usedPatterns: [...used],
   };
 }
