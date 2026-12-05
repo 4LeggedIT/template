@@ -60,20 +60,35 @@ describe("PetProfileSection", () => {
     expect(thumb).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("addresses the email button to the organization when emailTo is given", () => {
-    const { rerender } = render(
+  const mailtoOf = (name: string, extra: { emailTo?: string } = {}) => {
+    render(
       <MemoryRouter>
-        <PetProfileSection pet={pet} backHref="/adopt" emailTo="info@example.org" />
+        <PetProfileSection pet={pet} backHref="/adopt" {...extra} />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("link", { name: "Email" }).getAttribute("href")).toMatch(/^mailto:info@example\.org\?subject=Meet%20Nora/);
+    const url = new URL(screen.getByRole("link", { name }).getAttribute("href") ?? "");
+    return { url, subject: url.searchParams.get("subject") ?? "", body: (url.searchParams.get("body") ?? "").replace(/\r\n/g, "\n") };
+  };
 
-    rerender(
-      <MemoryRouter>
-        <PetProfileSection pet={pet} backHref="/adopt" />
-      </MemoryRouter>,
-    );
-    expect(screen.getByRole("link", { name: "Email" }).getAttribute("href")).toMatch(/^mailto:\?subject=/);
+  it("with emailTo the button is an inquiry to the organization, built from the pet's data and with no link", () => {
+    const { url, subject, body } = mailtoOf("Ask about Nora", { emailTo: "info@example.org" });
+    expect(url.pathname).toBe("info@example.org");
+    expect(subject).toBe("Question about Nora (Great Dane, Female)");
+    expect(body).toContain("I'm interested in adopting Nora");
+    expect(body).toContain("Name: Nora\nBreed: Great Dane\nAge: 3 years\nSex: Female");
+    expect(body).toContain("My name:\nMy phone number:");
+    expect(body).not.toMatch(/https?:/);
+  });
+
+  it("without emailTo the button shares the page by email with the link in the body", async () => {
+    const { url, subject } = mailtoOf("Email");
+    expect(url.pathname).toBe("");
+    expect(subject).toBe("Meet Nora");
+    // The page address is only known after hydration, so the body fills in on the next render.
+    expect(await screen.findByRole("link", { name: "Email" })).toBeTruthy();
+    const href = screen.getByRole("link", { name: "Email" }).getAttribute("href") ?? "";
+    expect(decodeURIComponent(href)).toMatch(/I found Nora and thought of you!/);
+    expect(decodeURIComponent(href)).toMatch(/http/);
   });
 
   it("finds a pet by slug and splits paragraphs", () => {

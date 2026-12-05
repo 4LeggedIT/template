@@ -37,7 +37,18 @@ export type PetProfileLabels = {
   copyLink?: string;
   linkCopied?: string;
   email?: string;
+  /** Share email subject (no `emailTo`). Use {name}. */
   emailSubject?: string;
+  /** Button text when the email goes to the organization (`emailTo`). Use {name}. */
+  emailInquiry?: string;
+  /** Inquiry subject. Use {name}; the breed and sex are appended in parentheses when known. */
+  emailInquirySubject?: string;
+  /** Inquiry body. Use {name} and {details} (the Name/Breed/Age/Sex lines). */
+  emailInquiryBody?: string;
+  /** Share body. Use {name}, {details} and {url}. */
+  emailShareBody?: string;
+  nameLabel?: string;
+  breedLabel?: string;
   photoOf?: string;
 };
 
@@ -75,6 +86,12 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {} }: P
     linkCopied = "Link copied",
     email = "Email",
     emailSubject = "Meet {name}",
+    emailInquiry = "Ask about {name}",
+    emailInquirySubject = "Question about {name}",
+    emailInquiryBody = "Hello,\n\nI'm interested in adopting {name} and would like to know more about the adoption process.\n\n{details}\n\nMy name:\nMy phone number:\n\nThank you!",
+    emailShareBody = "I found {name} and thought of you!\n\n{details}\n\n{url}",
+    nameLabel: nameLabelText = "Name",
+    breedLabel: breedLabelText = "Breed",
     photoOf = "Photo {n} of {total}",
   } = labels;
 
@@ -128,8 +145,26 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {} }: P
     }
   };
 
-  const mailto = `mailto:${emailTo ? encodeURIComponent(emailTo).replace(/%40/g, "@") : ""}?subject=${encodeURIComponent(emailSubject.replace("{name}", name))}${
-    pageUrl ? `&body=${encodeURIComponent(pageUrl)}` : ""
+  // Email text comes from the pet's own data. With `emailTo` it is an inquiry to the organization (no link: they
+  // know their own page); without it, a share email whose body carries the link for the friend.
+  const fill = (template: string, extra: Record<string, string> = {}) =>
+    Object.entries({ name, details: detailLines, ...extra }).reduce((text, [key, value]) => text.split(`{${key}}`).join(value), template);
+  const detailLines = [
+    [nameLabelText, name],
+    [breedLabelText, breed],
+    [ageLabelText, resolvePetAgeLabel(pet)],
+    [sexLabelText, pet.gender],
+  ]
+    .filter((entry): entry is [string, string] => Boolean(entry[1]))
+    .map(([label, value]) => `${label}: ${value}`)
+    .join("\n");
+  const subjectDetail = [breed, pet.gender].filter(Boolean).join(", ");
+  const subject = emailTo
+    ? `${fill(emailInquirySubject)}${subjectDetail ? ` (${subjectDetail})` : ""}`
+    : fill(emailSubject);
+  const emailBody = emailTo ? fill(emailInquiryBody) : pageUrl ? fill(emailShareBody, { url: pageUrl }) : "";
+  const mailto = `mailto:${emailTo ? encodeURIComponent(emailTo).replace(/%40/g, "@") : ""}?subject=${encodeURIComponent(subject)}${
+    emailBody ? `&body=${encodeURIComponent(emailBody.replace(/\n/g, "\r\n"))}` : ""
   }`;
 
   return (
@@ -199,7 +234,7 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {} }: P
                 className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                {email}
+                {emailTo ? emailInquiry.replace("{name}", name) : email}
               </ContentLink>
             </div>
           </div>
