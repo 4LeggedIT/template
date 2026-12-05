@@ -15,16 +15,12 @@
       "title": "Example",
       "description": "A row of up to four dogs, each with a photo, name, breed, age and a button to read more. The component only shows the list it is given. Where the list comes from is covered in Usage rules."
     },
-    "withHeader": {
-      "title": "Same dogs, a different presentation",
-      "description": "The same four dogs with a different heading and button wording.",
+    "variant": {
+      "title": "Optional heading, button wording, and a dog without a details page",
+      "description": "A heading and intro above the row, different button wording, and one dog with no details page: its card stays, only the button is left out.",
       "sectionTitle": "Ready for their forever home",
-      "sectionDescription": "These four have been waiting the longest — give one of them a second look.",
+      "sectionDescription": "These two have been waiting the longest — give one of them a second look.",
       "ctaPrefix": "Adopt"
-    },
-    "withoutLink": {
-      "title": "Without a details page",
-      "description": "A dog with no details page still shows its card, just without a button."
     }
   },
   "standard": {

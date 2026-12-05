@@ -15,16 +15,12 @@
       "title": "Ejemplo",
       "description": "Una fila de hasta cuatro perros, cada uno con foto, nombre, raza, edad y un botón para saber más. El componente solo muestra la lista que recibe. De dónde viene esa lista se explica en Reglas de uso."
     },
-    "withHeader": {
-      "title": "Los mismos perros, una presentación distinta",
-      "description": "Los mismos cuatro perros con otro encabezado y otro texto en el botón.",
+    "variant": {
+      "title": "Encabezado opcional, texto del botón y un perro sin página de detalles",
+      "description": "Un encabezado e introducción sobre la fila, otro texto en el botón y un perro sin página de detalles: su tarjeta se mantiene y solo falta el botón.",
       "sectionTitle": "Listos para su hogar definitivo",
-      "sectionDescription": "Estos cuatro llevan más tiempo esperando — dale a uno de ellos una segunda mirada.",
+      "sectionDescription": "Estos dos llevan más tiempo esperando — dale a uno de ellos una segunda mirada.",
       "ctaPrefix": "Adopta a"
-    },
-    "withoutLink": {
-      "title": "Sin página de detalles",
-      "description": "Un perro sin página de detalles igual muestra su tarjeta, solo que sin botón."
     }
   },
   "standard": {

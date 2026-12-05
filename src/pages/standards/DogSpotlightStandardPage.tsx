@@ -26,13 +26,8 @@ const DogSpotlightStandardPage = () => {
 
   const snippetExample = buildExampleSnippet({ component: "DogSpotlightSection", props: { dogs } });
 
-  const dogWithoutLink: DogSpotlightItem[] = [
-    {
-      ...dogs[0],
-      id: "juniper-no-link",
-      detailsUrl: undefined,
-    },
-  ];
+  // Second dog loses its details page: its card stays, the button goes.
+  const variantDogs: DogSpotlightItem[] = [dogs[1], { ...dogs[0], id: "juniper-no-link", detailsUrl: undefined }];
 
   return (
     <>
@@ -60,20 +55,14 @@ const DogSpotlightStandardPage = () => {
         </div>
 
         <div className="space-y-3">
-          <h2 className="text-lg font-semibold">{t("dogSpotlight:sections.withHeader.title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("dogSpotlight:sections.withHeader.description")}</p>
+          <h2 className="text-lg font-semibold">{t("dogSpotlight:sections.variant.title")}</h2>
+          <p className="text-sm text-muted-foreground">{t("dogSpotlight:sections.variant.description")}</p>
           <DogSpotlightSection
-            dogs={dogs}
-            title={t("dogSpotlight:sections.withHeader.sectionTitle")}
-            description={t("dogSpotlight:sections.withHeader.sectionDescription")}
-            labels={{ ctaPrefix: t("dogSpotlight:sections.withHeader.ctaPrefix") }}
+            dogs={variantDogs}
+            title={t("dogSpotlight:sections.variant.sectionTitle")}
+            description={t("dogSpotlight:sections.variant.sectionDescription")}
+            labels={{ ctaPrefix: t("dogSpotlight:sections.variant.ctaPrefix") }}
           />
-        </div>
-
-        <div className="space-y-3">
-          <h2 className="text-lg font-semibold">{t("dogSpotlight:sections.withoutLink.title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("dogSpotlight:sections.withoutLink.description")}</p>
-          <DogSpotlightSection dogs={dogWithoutLink} />
         </div>
 
         <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("dogSpotlight:sections.example.title") })} />
