@@ -136,10 +136,21 @@ type AdoptablePetsSectionProps = {
       listConjunction?: string;
     };
   };
+  /**
+   * "Or view all pets on X, Y or Z." line for sources with no native cross-platform line (`mode="local"`): list
+   * every other place the rescue's animals are listed. Only the URLs you pass appear, sorted by name.
+   */
   externalRegistries?: {
     petfinderProfileUrl?: string;
     adoptAPetProfileUrl?: string;
+    getBuddyProfileUrl?: string;
+    pawPlacerProfileUrl?: string;
+    rescueMeProfileUrl?: string;
+    rockyKanakaProfileUrl?: string;
+    /** Text before the list. Default "Or view all pets on". */
     label?: string;
+    /** Joins the last two names. Default " or ". */
+    listConjunction?: string;
   };
   ctas?: Array<{
     label: string;
@@ -191,6 +202,17 @@ const AdoptablePetsSection = ({
     pawPlacerFeed = "PawPlacer feed",
     ...petCardLabels
   } = labels;
+
+  const registryLinks = [
+    { name: "Petfinder", url: externalRegistries?.petfinderProfileUrl },
+    { name: "Adopt-a-Pet", url: externalRegistries?.adoptAPetProfileUrl },
+    { name: "GetBuddy", url: externalRegistries?.getBuddyProfileUrl },
+    { name: "PawPlacer", url: externalRegistries?.pawPlacerProfileUrl },
+    { name: "Rescue Me", url: externalRegistries?.rescueMeProfileUrl },
+    { name: "Rocky Kanaka", url: externalRegistries?.rockyKanakaProfileUrl },
+  ]
+    .filter((platform): platform is { name: string; url: string } => Boolean(platform.url))
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   const showLocal = mode === "local" || mode === "hybrid";
   const showPetfinder = !headless && (mode === "petfinder-embed" || mode === "hybrid");
@@ -480,30 +502,22 @@ const AdoptablePetsSection = ({
           </div>
         ) : null}
 
-        {externalRegistries && (externalRegistries.petfinderProfileUrl || externalRegistries.adoptAPetProfileUrl) ? (
+        {registryLinks.length ? (
           <p className="text-sm text-muted-foreground">
-            {externalRegistries.label ?? "Find our animals for adoption on:"}{" "}
-            {[
-              externalRegistries.petfinderProfileUrl
-                ? { name: "Petfinder", url: externalRegistries.petfinderProfileUrl }
-                : null,
-              externalRegistries.adoptAPetProfileUrl
-                ? { name: "Adopt-a-Pet", url: externalRegistries.adoptAPetProfileUrl }
-                : null,
-            ]
-              .filter((platform): platform is { name: string; url: string } => Boolean(platform))
-              .map((platform, idx, arr) => (
-                <span key={platform.name}>
-                  <ContentLink
-                    href={platform.url}
-                    external
-                    className="underline underline-offset-4 hover:text-foreground"
-                  >
-                    {platform.name}
-                  </ContentLink>
-                  {idx < arr.length - 1 ? " or " : ""}
-                </span>
-              ))}
+            {externalRegistries?.label ?? "Or view all pets on"}{" "}
+            {registryLinks.map((platform, idx) => (
+              <span key={platform.name}>
+                <ContentLink href={platform.url} external className="underline underline-offset-4 hover:text-foreground">
+                  {platform.name}
+                </ContentLink>
+                {idx < registryLinks.length - 2
+                  ? ", "
+                  : idx < registryLinks.length - 1
+                    ? (externalRegistries?.listConjunction ?? " or ")
+                    : ""}
+              </span>
+            ))}
+            .
           </p>
         ) : null}
       </div>

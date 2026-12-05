@@ -137,4 +137,34 @@ describe("AdoptablePetsSection local filters without JavaScript", () => {
     expect(html).not.toContain("Search pets");
     expect(html).not.toContain("Filters");
   });
+
+  it("lists the other registries as one sorted 'Or view all pets on' line, only for the URLs given", () => {
+    const { container } = render(
+      <AdoptablePetsSection
+        mode="local"
+        localPets={localPets}
+        externalRegistries={{
+          petfinderProfileUrl: "https://www.petfinder.com/x",
+          adoptAPetProfileUrl: "https://www.adoptapet.com/x",
+          pawPlacerProfileUrl: "https://www.pawplacer.com/x",
+        }}
+      />,
+    );
+    expect(container.textContent).toContain("Or view all pets on Adopt-a-Pet, PawPlacer or Petfinder.");
+    expect(screen.getByRole("link", { name: "Petfinder" })).toHaveAttribute("href", "https://www.petfinder.com/x");
+    expect(screen.queryByRole("link", { name: "Rescue Me" })).toBeNull();
+  });
+
+  it("shows no registry line without registry URLs, and takes localized text", () => {
+    const { container, rerender } = render(<AdoptablePetsSection mode="local" localPets={localPets} />);
+    expect(container.textContent).not.toContain("view all pets");
+    rerender(
+      <AdoptablePetsSection
+        mode="local"
+        localPets={localPets}
+        externalRegistries={{ petfinderProfileUrl: "https://a.example", rescueMeProfileUrl: "https://b.example", label: "O vea todas las mascotas en", listConjunction: " o " }}
+      />,
+    );
+    expect(container.textContent).toContain("O vea todas las mascotas en Petfinder o Rescue Me.");
+  });
 });
