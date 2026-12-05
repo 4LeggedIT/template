@@ -170,7 +170,7 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {} }: P
                       index === active ? "border-primary" : "border-transparent opacity-80 hover:opacity-100",
                     )}
                   >
-                    <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                    <img src={src} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-contain" />
                   </button>
                 </li>
               ))}

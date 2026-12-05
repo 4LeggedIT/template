@@ -53,6 +53,13 @@ describe("PetProfileSection", () => {
     expect(screen.getByAltText("Meet Nora")).toHaveAttribute("src", "https://example.org/nora2.jpg");
   });
 
+  it("marks the thumbnail images decorative (the button carries the label)", () => {
+    renderProfile();
+    const thumb = screen.getByRole("button", { name: "Photo 2 of 2" }).querySelector("img");
+    expect(thumb).toHaveAttribute("alt", "");
+    expect(thumb).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("addresses the email button to the organization when emailTo is given", () => {
     const { rerender } = render(
       <MemoryRouter>
