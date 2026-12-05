@@ -144,7 +144,7 @@ test("spotlight: manual entries and PawPlacer mix; undated manual entries never 
 
 test("spotlight item mapping: PawPlacer pet and manual entry both produce a DogSpotlightItem", async () => {
   const { toSpotlightItem } = await import("../core/spotlight.mjs");
-  const ctx = { rescueId: "r", rescueName: "R" };
+  const ctx = { rescueId: "r", rescueName: "R", link: "provider" };
   const juniper = pawplacer.normalize(fx, { ...cfg, organizationId: "ORG" }).find((p) => p.name === "Juniper");
   const a = toSpotlightItem(juniper, ctx);
   assert.deepEqual([a.id, a.rescueId, a.breed, a.gender, a.birthDate, a.age], [juniper.id, "r", juniper.breed.join(" / "), "Female", "2024-01-15", undefined]);
@@ -171,11 +171,17 @@ test("pawplacer: names are trimmed (a stray trailing space from the provider nev
   assert.equal(pawplacer.normalize({ pets: [{ ...fx.pets[0], name: "Jiyan " }] }, cfg)[0].name, "Jiyan");
 });
 
-test('spotlight link "site" points every card at one page on the rescue\'s own site and demands a sitePath', async () => {
+test("spotlight link: profile (default) is the site's own profile page with the listings slug; page is one site page; both demand a path", async () => {
   const { toSpotlightItem } = await import("../core/spotlight.mjs");
+  const { petSlug } = await import("../core/slug.mjs");
   const [pet] = pawplacer.normalize(fx, { ...cfg, organizationId: "ORG" });
-  assert.equal(toSpotlightItem(pet, { link: "site", sitePath: "/adoptable-pets" }).detailsUrl, "/adoptable-pets");
-  assert.throws(() => toSpotlightItem(pet, { link: "site" }), /needs sitePath/);
-  assert.throws(() => toSpotlightItem(pet, { link: "site", sitePath: "//evil.test" }), /needs sitePath/);
-  assert.throws(() => toSpotlightItem(pet, { link: "site", sitePath: "https://x.test" }), /needs sitePath/);
+  const profile = toSpotlightItem(pet, { profilePath: "/adoptable-pets/" }).detailsUrl;
+  assert.equal(profile, `/adoptable-pets/${petSlug(pet.name, pet.sourceId)}`);
+  assert.equal(profile, `/adoptable-pets/${toPetCardItem(pet).slug}`); // same slug the listings give it
+  assert.equal(toSpotlightItem(pet, { link: "page", sitePath: "/adoptable-pets" }).detailsUrl, "/adoptable-pets");
+  assert.throws(() => toSpotlightItem(pet, {}), /needs profilePath/);
+  assert.throws(() => toSpotlightItem(pet, { link: "page" }), /needs sitePath/);
+  assert.throws(() => toSpotlightItem(pet, { link: "page", sitePath: "//evil.test" }), /needs sitePath/);
+  assert.throws(() => toSpotlightItem(pet, { link: "page", sitePath: "https://x.test" }), /needs sitePath/);
+  assert.throws(() => toSpotlightItem(pet, { link: "nope" }), /unknown link/);
 });

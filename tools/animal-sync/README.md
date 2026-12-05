@@ -36,6 +36,7 @@ A pet that leaves the feed simply stops being listed, so its old profile URL is 
   "pin": ["Echo"],
   "exclude": [],
   "link": "profile",
+  "profilePath": "/adoptable-pets",
   "rescueId": "my-rescue",
   "rescueName": "My Rescue",
   "sources": { "pawplacer": { "publicStatuses": ["Available"], "species": ["dog"] } },
@@ -49,7 +50,7 @@ A pet that leaves the feed simply stops being listed, so its old profile URL is 
 | `pick` | `oldest` (longest listed first; undated entries sort last), `newest`, or `manual` (keep the order the sources give, so a hand-kept list stays as written) |
 | `count` | How many to show. The section is a 4-across grid, so 4 is the usual maximum |
 | `pin` / `exclude` | Ids (`pawplacer:<id>`) or names. Pinned animals come first, in the order given, if they are eligible; excluded ones never appear |
-| `link` | The "Meet" button target: `profile` (the provider's page for that animal), `apply` (its application form), or `site` (one page on the rescue's own site, given as `sitePath`, for example `/adoptable-pets`; the visitor never leaves the site and it opens in the same tab) |
+| `link` | The "Meet" button target. `profile` (default): the animal's own page on the rescue's site, `<profilePath>/<slug>` (same slug as the listings output; needs `profilePath` and the animal in the listings so the profile page exists). `page`: one site page for every animal (`sitePath`, for example `/adoptable-pets`). `provider`: the provider's page (the visitor leaves the site). `apply`: the provider's application form. Site links open in the same tab |
 | `sources` | Per-source overrides merged over the top-level `sources` for the spotlight only, for example a wider `publicStatuses`. `useSources` limits which sources feed it |
 | `images` | With `--mirror`, only the chosen photos are copied (first photo only), and photos no longer referenced are deleted. Keep this directory for spotlight photos only |
 

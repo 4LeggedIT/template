@@ -6,6 +6,7 @@
 // Source-agnostic: it only sees NormalizedPet[], so PawPlacer, a hand-kept manifest, or any future adapter
 // feed it the same way.
 import { ageLabel, sexLabel, sizeLabel } from "./vocab.mjs";
+import { petSlug } from "./slug.mjs";
 
 const time = (p) => p.createdAt ?? "";
 const PICKS = {
@@ -38,13 +39,25 @@ export function selectSpotlight(pets, { pick = "oldest", count = 4, pin = [], ex
 const drop = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== ""));
 
 /**
- * NormalizedPet -> DogSpotlightItem (LocalAdoptableManifestItem).
- * link: "profile" (the provider's page for the animal) | "apply" (its application form) |
- *       "site" (one page on the rescue's own site, `sitePath`, for every animal; visitors never leave the site).
+ * NormalizedPet -> DogSpotlightItem (LocalAdoptableManifestItem). `link` is where the "Meet" button goes:
+ *   "profile"  (default) the animal's own page on the rescue's site: `${profilePath}/${slug}`, the same slug the listings
+ *              output gives it, rendered by PetProfileSection. The animal must also be in the listings output.
+ *   "page"     one page on the rescue's site (`sitePath`, e.g. "/adoptable-pets") for every animal
+ *   "provider" the animal's page at the provider (PawPlacer etc.); the visitor leaves the site
+ *   "apply"    the animal's application form at the provider
  */
-export function toSpotlightItem(p, { rescueId, rescueName, link = "profile", sitePath } = {}) {
-  if (link === "site" && !/^\/(?!\/)/.test(sitePath ?? "")) throw new Error('spotlight: link "site" needs sitePath, a path on this site such as "/adoptable-pets"');
-  const detailsUrl = link === "site" ? sitePath : link === "apply" ? p.applyUrl ?? p.profileUrl : p.profileUrl ?? p.applyUrl;
+const sitePathOk = (v) => /^\/(?!\/)/.test(v ?? "");
+export function toSpotlightItem(p, { rescueId, rescueName, link = "profile", profilePath, sitePath } = {}) {
+  let detailsUrl;
+  if (link === "profile") {
+    if (!sitePathOk(profilePath)) throw new Error('spotlight: link "profile" needs profilePath, the site route that renders profiles, such as "/adoptable-pets"');
+    detailsUrl = `${profilePath.replace(/\/$/, "")}/${petSlug(p.name, p.sourceId)}`;
+  } else if (link === "page") {
+    if (!sitePathOk(sitePath)) throw new Error('spotlight: link "page" needs sitePath, a path on this site such as "/adoptable-pets"');
+    detailsUrl = sitePath;
+  } else if (link === "apply") detailsUrl = p.applyUrl ?? p.profileUrl;
+  else if (link === "provider") detailsUrl = p.profileUrl ?? p.applyUrl;
+  else throw new Error(`spotlight: unknown link "${link}" (use profile, page, provider, apply)`);
   return drop({
     id: p.id,
     name: p.name,
