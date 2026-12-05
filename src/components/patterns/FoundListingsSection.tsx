@@ -243,7 +243,7 @@ const FoundListingsSection = ({
                   )}
                   <div className="px-5 pt-5">
                     <h4 className="text-lg font-bold text-foreground">
-                      {listing.pet?.name ? `${listing.pet.name} (${noticeTitle})` : noticeTitle}
+                      {listing.pet?.name ?? noticeTitle}
                     </h4>
                   </div>
                   <div className="px-5">

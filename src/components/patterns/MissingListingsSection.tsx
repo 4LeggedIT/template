@@ -77,7 +77,7 @@ export interface MissingListing {
 
 export type MissingListingsSectionLabels = {
   imageFallbackAltPrefix?: string;
-  /** Generic card heading: "<name> (<noticeTitle>)", or just this when the dog has no name. */
+  /** Generic card heading, shown only when the dog has no name (otherwise the heading is just the name). */
   noticeTitle?: string;
   fieldReported?: string;
   fieldArea?: string;
@@ -215,7 +215,7 @@ const MissingListingsSection = ({
                   )}
                   <div className="px-5 pt-5">
                     <h4 className="text-lg font-bold text-foreground">
-                      {listing.name ? `${listing.name} (${noticeTitle})` : noticeTitle}
+                      {listing.name ?? noticeTitle}
                     </h4>
                     {listing.safetyNote ? (
                       <p className="mt-2 rounded-md bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">

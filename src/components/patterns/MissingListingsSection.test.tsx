@@ -144,7 +144,7 @@ describe("MissingListingsSection", () => {
       />,
     );
 
-    expect(screen.getByRole("heading", { level: 4, name: "Doris (Perro Perdido)" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Doris" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 4, name: "Perro Perdido" })).toBeInTheDocument();
   });
 
