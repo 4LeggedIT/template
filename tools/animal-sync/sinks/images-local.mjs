@@ -22,3 +22,10 @@ export async function mirrorImages(pets, { dir, publicPrefix, fetchImpl = global
   };
   return Promise.all(pets.map(async (p) => ({ ...p, images: await Promise.all(p.images.map(mirror)) })));
 }
+
+/** Deletes files in `dir` that no item references any more, so a dog that left the spotlight takes its photo with it. */
+export async function pruneImages(dir, publicPrefix, referencedPaths) {
+  const { readdir, rm } = await import("node:fs/promises");
+  const keep = new Set(referencedPaths.filter((p) => typeof p === "string" && p.startsWith(`${publicPrefix}/`)).map((p) => p.slice(publicPrefix.length + 1)));
+  for (const f of await readdir(dir).catch(() => [])) if (!keep.has(f)) await rm(join(dir, f), { force: true });
+}

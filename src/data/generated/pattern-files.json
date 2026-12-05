@@ -286,6 +286,7 @@
       "tools/animal-sync/core/pipeline.mjs",
       "tools/animal-sync/core/schema.mjs",
       "tools/animal-sync/core/slug.mjs",
+      "tools/animal-sync/core/spotlight.mjs",
       "tools/animal-sync/core/vocab.mjs",
       "tools/animal-sync/sinks/images-local.mjs",
       "tools/animal-sync/sinks/json-file.mjs"
@@ -687,7 +688,21 @@
       "types": [],
       "other": []
     },
-    "tools": [],
+    "tools": [
+      "tools/animal-sync/README.md",
+      "tools/animal-sync/adapters/manifest.mjs",
+      "tools/animal-sync/adapters/pawplacer.mjs",
+      "tools/animal-sync/animal-sync.config.json",
+      "tools/animal-sync/cli.mjs",
+      "tools/animal-sync/core/petcard.mjs",
+      "tools/animal-sync/core/pipeline.mjs",
+      "tools/animal-sync/core/schema.mjs",
+      "tools/animal-sync/core/slug.mjs",
+      "tools/animal-sync/core/spotlight.mjs",
+      "tools/animal-sync/core/vocab.mjs",
+      "tools/animal-sync/sinks/images-local.mjs",
+      "tools/animal-sync/sinks/json-file.mjs"
+    ],
     "packages": [
       "@radix-ui/react-popover",
       "@radix-ui/react-slot",
@@ -720,10 +735,19 @@
         "https://psl.petfinder.com"
       ]
     },
-    "env": [],
-    "config": [],
-    "scripts": [],
-    "data": []
+    "env": [
+      "PAWPLACER_API_KEY (read-only key, build environment only; not needed for a hand-kept list)"
+    ],
+    "config": [
+      "tools/animal-sync/animal-sync.config.json > spotlight: pick, count, pin, exclude, link, rescueId, rescueName, sources, images, out",
+      "sources.pawplacer.organizationId: the rescue's PawPlacer organization ID (or a manifest source for a hand-kept list)"
+    ],
+    "scripts": [
+      "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --only spotlight --mirror --soft (before the site build)"
+    ],
+    "data": [
+      "src/data/generated/dog-spotlight.json and public/images/spotlight/ written by the tool; src/data/dog-spotlight.ts imports the JSON and passes it as dogs"
+    ]
   },
   "events-news": {
     "entries": [

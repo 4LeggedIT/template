@@ -112,3 +112,57 @@ test("petcard mapping: slug is name plus the id tail, unique per pet, and specie
   assert.equal(new Set(cards.map((c) => c.slug)).size, cards.length);
   assert.ok(cards.every((c) => /^[a-z0-9-]+$/.test(c.slug) && c.species));
 });
+
+// ---- spotlight ("forgotten favorites") ----
+const spotlightPets = async (extra = {}) => (await runPipeline({ sources: { pawplacer: cfg, ...extra }, adapters, sort: "none" })).pets;
+
+test("spotlight: pick oldest returns the longest-listed first, newest the reverse, manual keeps source order", async () => {
+  const { selectSpotlight } = await import("../core/spotlight.mjs");
+  const pets = await spotlightPets();
+  assert.deepEqual(selectSpotlight(pets, { pick: "oldest", count: 2 }).map((p) => p.name), ["Atlas", "Juniper"]);
+  assert.deepEqual(selectSpotlight(pets, { pick: "newest", count: 2 }).map((p) => p.name), ["Willow", "Buster"]);
+  assert.deepEqual(selectSpotlight(pets, { pick: "manual", count: 4 }).map((p) => p.name), pets.map((p) => p.name));
+  assert.throws(() => selectSpotlight(pets, { pick: "nope" }), /unknown pick/);
+});
+
+test("spotlight: pin goes first (by id or name), exclude never appears, count caps the row", async () => {
+  const { selectSpotlight } = await import("../core/spotlight.mjs");
+  const pets = await spotlightPets();
+  const out = selectSpotlight(pets, { pick: "oldest", count: 3, pin: ["willow"], exclude: ["Atlas"] });
+  assert.deepEqual(out.map((p) => p.name), ["Willow", "Juniper", "Buster"]);
+  assert.equal(selectSpotlight(pets, { pin: ["not-a-dog"], count: 1 }).length, 1);
+  assert.equal(selectSpotlight(pets, { count: 0 }).length, 0);
+});
+
+test("spotlight: manual entries and PawPlacer mix; undated manual entries never beat dated ones for 'oldest'", async () => {
+  const { selectSpotlight } = await import("../core/spotlight.mjs");
+  const rows = [{ id: "m1", name: "Hand Pick", image: "/img/m1.webp", detailsUrl: "https://example.org/m1", gender: "Male", birthDate: "2020-01-01" }];
+  const pets = await spotlightPets({ manifest: { fixture: rows } });
+  assert.equal(selectSpotlight(pets, { pick: "oldest", count: 1 })[0].name, "Atlas");
+  assert.equal(selectSpotlight(pets, { pick: "oldest", count: 1, pin: ["Hand Pick"] })[0].id, "manifest:m1");
+});
+
+test("spotlight item mapping: PawPlacer pet and manual entry both produce a DogSpotlightItem", async () => {
+  const { toSpotlightItem } = await import("../core/spotlight.mjs");
+  const ctx = { rescueId: "r", rescueName: "R" };
+  const juniper = pawplacer.normalize(fx, { ...cfg, organizationId: "ORG" }).find((p) => p.name === "Juniper");
+  const a = toSpotlightItem(juniper, ctx);
+  assert.deepEqual([a.id, a.rescueId, a.breed, a.gender, a.birthDate, a.age], [juniper.id, "r", juniper.breed.join(" / "), "Female", "2024-01-15", undefined]);
+  assert.equal(a.detailsUrl, `https://www.pawplacer.com/search/${juniper.sourceId}`);
+  assert.match(toSpotlightItem(juniper, { ...ctx, link: "apply" }).detailsUrl, /\/adopter\/ORG\?petId=/);
+  const m = toSpotlightItem(manifest.normalize([{ id: "m1", name: "Hand", image: "/i.webp", breed: "Lab", gender: "Male", detailsUrl: "https://x.test/m1" }])[0], ctx);
+  assert.deepEqual([m.image, m.breed, m.gender, m.detailsUrl], ["/i.webp", "Lab", "Male", "https://x.test/m1"]);
+  const noAge = toSpotlightItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], age_birthday: null, age_years: null, age_months: null, age_category: "" }] }, cfg)[0], ctx);
+  assert.equal("age" in noAge || "birthDate" in noAge, false); // nothing known, nothing shown
+});
+
+test("pruneImages removes only files nothing references", async () => {
+  const { mkdtemp, writeFile, readdir } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { pruneImages } = await import("../sinks/images-local.mjs");
+  const dir = await mkdtemp(join(tmpdir(), "spot-"));
+  await Promise.all(["a.webp", "b.webp"].map((f) => writeFile(join(dir, f), "x")));
+  await pruneImages(dir, "/images/spotlight", ["/images/spotlight/a.webp", "/elsewhere/c.webp"]);
+  assert.deepEqual(await readdir(dir), ["a.webp"]);
+});

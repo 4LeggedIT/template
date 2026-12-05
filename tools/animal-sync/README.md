@@ -1,9 +1,9 @@
 # animal-sync
 
-Build-time tool: pulls animals from one or more sources, normalizes them, filters to what may be shown publicly, and writes `PetCardItem[]` JSON for `AdoptablePetsSection mode="local"`. No provider SDK, no client-side API key.
+Build-time tool: pulls animals from one or more sources, normalizes them, filters to what may be shown publicly, and writes JSON for the site's components: `PetCardItem[]` for `AdoptablePetsSection mode="local"` (listings) and `DogSpotlightItem[]` for `DogSpotlightSection` (spotlight). No provider SDK, no client-side API key.
 
 ```
-node tools/animal-sync/cli.mjs --config animal-sync.config.json [--source pawplacer] [--offline] [--mirror] [--dry-run]
+node tools/animal-sync/cli.mjs --config animal-sync.config.json [--source pawplacer] [--only listings|spotlight] [--offline] [--mirror] [--dry-run] [--soft]
 node --test tools/animal-sync/test/
 ```
 
@@ -24,3 +24,35 @@ export const PRERENDER_EXTRA_ROUTES = pets.map((pet) => `/adopt/${pet.slug}`);
 ```
 
 A pet that leaves the feed simply stops being listed, so its old profile URL is not rebuilt.
+
+## Spotlight ("The forgotten favorites")
+
+`DogSpotlightSection` is a short curated row, not the full list. Add a `spotlight` block to the config and the same run writes it. Because it only sees normalized pets, **any source works** (PawPlacer, the hand-kept `manifest`, or a future adapter), and sources can be mixed.
+
+```json
+"spotlight": {
+  "pick": "oldest",
+  "count": 4,
+  "pin": ["Echo"],
+  "exclude": [],
+  "link": "profile",
+  "rescueId": "my-rescue",
+  "rescueName": "My Rescue",
+  "sources": { "pawplacer": { "publicStatuses": ["Available"], "species": ["dog"] } },
+  "images": { "dir": "public/images/spotlight", "publicPrefix": "/images/spotlight" },
+  "out": "src/data/generated/dog-spotlight.json"
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `pick` | `oldest` (longest listed first; undated entries sort last), `newest`, or `manual` (keep the order the sources give, so a hand-kept list stays as written) |
+| `count` | How many to show. The section is a 4-across grid, so 4 is the usual maximum |
+| `pin` / `exclude` | Ids (`pawplacer:<id>`) or names. Pinned animals come first, in the order given, if they are eligible; excluded ones never appear |
+| `link` | `profile` (the provider's page for that animal) or `apply` (its application form) for the "Meet" button |
+| `sources` | Per-source overrides merged over the top-level `sources` for the spotlight only, for example a wider `publicStatuses`. `useSources` limits which sources feed it |
+| `images` | With `--mirror`, only the chosen photos are copied (first photo only), and photos no longer referenced are deleted. Keep this directory for spotlight photos only |
+
+- **Manual entries**: put a `manifest` source in `sources` (or `spotlight.sources`) pointing at a JSON file of `{ id, name, image, breed, gender, birthDate, detailsUrl, postedAt }`, and use `pick: "manual"` for exactly-as-written order, or `pin` to force names to the front of an automatic pick. A manual-only spotlight needs no API key.
+- **Safe builds**: run with `--soft` in the site's `build` script. With no key, or if the provider is down, the committed JSON stays and the build continues. An empty result never blanks the section.
+- **A new provider** is still one adapter plus a config block; the spotlight picks it up with no extra code.

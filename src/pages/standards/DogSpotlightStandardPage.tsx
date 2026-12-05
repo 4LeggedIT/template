@@ -7,6 +7,8 @@ import { exampleCast, EXAMPLE_RESCUE } from "@/data/examples/cast";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import ExampleBlock from "@/components/standards/ExampleBlock";
+import { spotlightManualExample, spotlightOldestExample, spotlightPinnedExample } from "@/data/examples/spotlight-feed";
 
 const DogSpotlightStandardPage = () => {
   const { t } = useTranslation(["dogSpotlight", "common"]);
@@ -39,7 +41,7 @@ const DogSpotlightStandardPage = () => {
       <SEOHead
         title="Dog Spotlight Pattern"
         canonicalPath="/standards/dog-spotlight"
-        description="Homepage grid highlighting a hand-curated set of dogs, four across on desktop. Staff choose which dogs appear and in what order."
+        description="Homepage grid highlighting up to four dogs, four across on desktop, picked by hand or filled automatically from PawPlacer or any other animal source."
       />
       <PageHero
         eyebrow={t("common:nav.standards")}
@@ -58,6 +60,20 @@ const DogSpotlightStandardPage = () => {
           <p className="text-sm text-muted-foreground">{t("dogSpotlight:sections.example.description")}</p>
           <DogSpotlightSection dogs={dogs} />
         </div>
+
+        {(["oldest", "manual", "pinned"] as const).map((key) => (
+          <ExampleBlock
+            key={key}
+            title={t(`dogSpotlight:sources.${key}.title`)}
+            description={
+              <>
+                {t(`dogSpotlight:sources.${key}.description`)} <code>{t(`dogSpotlight:sources.${key}.config`)}</code>
+              </>
+            }
+          >
+            <DogSpotlightSection dogs={{ oldest: spotlightOldestExample, manual: spotlightManualExample, pinned: spotlightPinnedExample }[key]} />
+          </ExampleBlock>
+        ))}
 
         <div className="space-y-3">
           <h2 className="text-lg font-semibold">{t("dogSpotlight:sections.withHeader.title")}</h2>
@@ -89,6 +105,13 @@ const DogSpotlightStandardPage = () => {
               {t("dogSpotlight:standard.manifestType.mid2")}
             </p>
             <p>- {t("dogSpotlight:standard.selection")}</p>
+            <p>- {t("dogSpotlight:standard.dataSources")}</p>
+            <p>- {t("dogSpotlight:standard.pick")}</p>
+            <p>- {t("dogSpotlight:standard.pinExclude")}</p>
+            <p>- {t("dogSpotlight:standard.manualSource")}</p>
+            <p>- {t("dogSpotlight:standard.softBuild")}</p>
+            <p>- {t("dogSpotlight:standard.images")}</p>
+            <p>- {t("dogSpotlight:standard.layoutCap")}</p>
             <p>- {t("dogSpotlight:standard.grid")}</p>
             <p>- {t("dogSpotlight:standard.ageGender")}</p>
             <p>

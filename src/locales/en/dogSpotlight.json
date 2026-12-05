@@ -13,7 +13,7 @@
   "sections": {
     "example": {
       "title": "Example",
-      "description": "A row of up to four dogs the site picks by hand, each with a photo, name, breed, age and a button to read more. The list can later come from an automated source without changing the page."
+      "description": "A row of up to four dogs, each with a photo, name, breed, age and a button to read more. The component only shows the list it is given; the three rows below show where that list can come from."
     },
     "withHeader": {
       "title": "Same dogs, a different presentation",
@@ -27,6 +27,23 @@
       "description": "A dog with no details page still shows its card, just without a button."
     }
   },
+  "sources": {
+    "oldest": {
+      "title": "Filled automatically: the longest-waiting dogs",
+      "description": "The tool reads the rescue's animals from PawPlacer, drops anything that is not publicly available (the dog on hold here is skipped), and keeps the four listed the longest.",
+      "config": "pick: \"oldest\", count: 4"
+    },
+    "manual": {
+      "title": "Written by hand: no provider, no key",
+      "description": "A hand-kept list of dogs, shown exactly as written. Use this when the rescue has no animal-management system, or wants full control.",
+      "config": "pick: \"manual\", count: 3"
+    },
+    "pinned": {
+      "title": "Automatic with a pinned dog",
+      "description": "One dog the staff always want shown comes first, then the automatic pick fills the rest.",
+      "config": "pick: \"oldest\", pin: [\"Poppy\"], count: 4"
+    }
+  },
   "standard": {
     "title": "Usage rules",
     "manifestType": {
@@ -34,7 +51,14 @@
       "mid1": "(from",
       "mid2": ") — the same manifest shape the other adoptable-pet patterns use, so this data can start as a hand-curated array and later be swapped for an automated GetBuddy/Petfinder/local-manifest pull without changing the component."
     },
-    "selection": "Selection of which dogs to feature is entirely a call-site concern — pass in exactly the curated list, in the order you want it shown. There is no built-in sort/filter.",
+    "selection": "The component has no built-in sort, filter or limit: it shows exactly the list it is given, in that order. Choosing the list is the data layer's job, and it can be a hand-written array or the build-time tool described next.",
+    "dataSources": "Where the list comes from is a build-time setting, not component code. `tools/animal-sync` reads a `spotlight` block in `animal-sync.config.json` and writes `src/data/generated/dog-spotlight.json`; the site's thin `src/data/dog-spotlight.ts` imports it. Any source works (PawPlacer, a hand-kept `manifest` file, or a future adapter), and sources can be mixed.",
+    "pick": "`pick` is `oldest` (longest listed first; entries with no date sort last), `newest`, or `manual` (keep the source's own order). `count` is how many to show; four fills the grid. `link` chooses the button target: `profile` (the provider's page for that animal) or `apply` (its application form).",
+    "pinExclude": "`pin` lists names or ids that always come first, in the order given, if they are eligible. `exclude` lists ones that never appear. Per-source overrides under `spotlight.sources` (for example a wider `publicStatuses`) apply to the spotlight only, so the full listing is unaffected.",
+    "manualSource": "A hand-kept spotlight needs no API key: point a `manifest` source at a JSON file of `{ id, name, image, breed, gender, birthDate, detailsUrl }` entries and use `pick: \"manual\"`.",
+    "softBuild": "Run `node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --only spotlight --mirror --soft` before the site build. `--soft` keeps the committed JSON when the key is missing or the provider is down, so local and preview builds still work. An empty result never blanks the section, and the key never reaches the browser.",
+    "images": "With `--mirror` only the chosen dogs' first photos are copied into the spotlight image folder (never hotlinked), and photos no longer referenced are deleted. Keep that folder for spotlight photos only.",
+    "layoutCap": "The grid is `lg:grid-cols-4`, so a row of fewer than four sits at the left on desktop. Cap the wrapper width at the call site for the row you show (for example `max-w-xs sm:max-w-xl lg:max-w-4xl` for four) instead of editing the pattern.",
     "grid": "Grid is fixed at up to 4 across (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`) — there is deliberately no `columns` prop.",
     "ageGender": "Age • gender line is computed via `resolvePetAgeLabel()` from `lib/pet-age.ts` (never hand-rolled) using each item's `age`/`birthDate`.",
     "ctaButton": {

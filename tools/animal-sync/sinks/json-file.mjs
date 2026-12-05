@@ -13,3 +13,10 @@ export async function writeJson(pets, { out }) {
   await writeFile(out, JSON.stringify(items, null, 2) + "\n");
   return items;
 }
+
+/** Writes DogSpotlightItem[] for DogSpotlightSection. */
+export async function writeSpotlightJson(items, { out }) {
+  await mkdir(dirname(out), { recursive: true });
+  await writeFile(out, JSON.stringify(items, null, 2) + "\n");
+  return items;
+}

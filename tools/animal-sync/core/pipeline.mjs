@@ -30,4 +30,5 @@ export async function runPipeline({ sources, adapters, sort = "newest" }) {
 export const SORTS = {
   newest: (a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""),
   name: (a, b) => a.name.localeCompare(b.name),
+  none: () => 0, // keep source order
 };
