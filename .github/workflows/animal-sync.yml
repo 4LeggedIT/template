@@ -1,0 +1,64 @@
+# SHARED PATTERN: do not edit in a site repo.
+# Source: template/.github/workflows/animal-sync.yml, carried by internal-tools
+#   scripts/repo-maintenance/sync-build-workflow.mjs. Change it there, then sync it.
+#
+# Daily refresh of the animals a site shows (animal-sync). Every site carries this file but it does
+# nothing unless the site opts in with `"schedule": { "enabled": true }` in
+# tools/animal-sync/animal-sync.config.json (see tools/animal-sync/README.md). Needs the repository
+# secret PAWPLACER_API_KEY (a Read only key). When the data changed it commits to main, and the
+# push is what makes Cloudflare Pages rebuild; when nothing changed there is no commit and no build.
+name: Animal sync
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: animal-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Is the scheduled sync enabled for this site?
+        id: gate
+        run: node tools/animal-sync/schedule.mjs
+
+      - name: Sync animals
+        if: steps.gate.outputs.active == 'true'
+        env:
+          PAWPLACER_API_KEY: ${{ secrets.PAWPLACER_API_KEY }}
+        run: |
+          if [ -z "$PAWPLACER_API_KEY" ]; then
+            echo "::error::Repository secret PAWPLACER_API_KEY is not set"
+            exit 1
+          fi
+          node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror
+
+      - name: Commit changes
+        if: steps.gate.outputs.active == 'true'
+        env:
+          SYNC_PATHS: ${{ steps.gate.outputs.paths }}
+        run: |
+          git add -A -- $SYNC_PATHS
+          if git diff --cached --quiet; then
+            echo "No changes; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync animals from PawPlacer"
+          git push

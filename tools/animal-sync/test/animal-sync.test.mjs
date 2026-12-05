@@ -185,3 +185,12 @@ test("spotlight link: profile (default) is the site's own profile page with the 
   assert.throws(() => toSpotlightItem(pet, { link: "page", sitePath: "https://x.test" }), /needs sitePath/);
   assert.throws(() => toSpotlightItem(pet, { link: "nope" }), /unknown link/);
 });
+
+import { scheduleStatus } from "../schedule.mjs";
+test("scheduled sync is inactive unless the site opts in", () => {
+  assert.equal(scheduleStatus({ output: { out: "a.json" } }).active, false);
+  assert.equal(scheduleStatus({ schedule: { enabled: true } }).active, false);
+  const on = scheduleStatus({ schedule: { enabled: true }, output: { out: "a.json" }, images: { dir: "img" }, spotlight: { out: "s.json" } });
+  assert.equal(on.active, true);
+  assert.deepEqual(on.paths, ["a.json", "img", "s.json"]);
+});

@@ -26,7 +26,7 @@
       "Ejecute la herramienta con `--mirror` para que el sitio sirva sus propias copias de las fotos en lugar de enlazar al servidor de imágenes de PawPlacer.",
       "La edad de una tarjeta se calcula desde la fecha de nacimiento cuando PawPlacer la tiene, luego desde los años y meses, y por último desde el grupo de edad de PawPlacer.",
       "El texto de PawPlacer (raza, color, descripción) llega en un solo idioma.",
-      "Vuelva a compilar el sitio de forma programada para actualizar la lista; las tarjetas están tan actualizadas como la última compilación.",
+      "Para actualizar la lista con un calendario, active `\"schedule\": { \"enabled\": true }` en la configuración de animal-sync y agregue el secreto del repositorio `PAWPLACER_API_KEY`: el flujo de trabajo `animal-sync` de GitHub, que ya viene incluido, vuelve a sincronizar una vez al día y solo hace commit cuando el feed cambió (ese commit reconstruye el sitio). Sin esa opción, el flujo de trabajo no hace nada.",
       "Otras fuentes de listados usan el mismo proceso mediante su propio adaptador, de modo que una lista puede combinar varias fuentes.",
       "Use `localFilters` para agregar un buscador, un menú de filtros y un menú de orden sobre la lista. Las opciones de filtro se arman con las mascotas que pase, así que nunca aparece una opción sin resultados; la lista está completa sin JavaScript y se filtra solo después de cargar la página.",
       "Pase `profileHref` en una mascota para mostrar Ver perfil y Leer biografía completa en su tarjeta; sin él, la tarjeta conserva su sección Acerca de desplegable. Use `secondaryAction` para un enlace discreto bajo los botones.",

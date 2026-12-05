@@ -26,7 +26,7 @@
       "Run the tool with `--mirror` so the site serves its own copies of the photos instead of linking to PawPlacer's image host.",
       "A card's age comes from the birthday when PawPlacer has one, then from the years and months, then from PawPlacer's age group.",
       "PawPlacer text (breed, color, description) arrives in one language.",
-      "Rebuild the site on a schedule to refresh the list; the cards are as current as the last build.",
+      "Refresh the list on a schedule: set `\"schedule\": { \"enabled\": true }` in the animal-sync config and add the repository secret `PAWPLACER_API_KEY`, and the carried `animal-sync` GitHub workflow re-syncs once a day and commits only when the feed changed (that commit rebuilds the site). Without that setting the workflow does nothing.",
       "Other listing sources use the same pipeline through their own adapter, so one list can combine several sources.",
       "Set `localFilters` to add a search box, a Filters menu and a sort menu above the list. Filter choices are built from the pets you pass, so a choice nobody matches is never shown; the list is complete without JavaScript and is filtered only after the page loads.",
       "Pass `profileHref` on a pet to show View profile and Read full bio on its card; without it the card keeps its expandable About section. Pass `secondaryAction` for a quiet link under the buttons.",

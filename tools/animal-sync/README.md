@@ -57,3 +57,13 @@ A pet that leaves the feed simply stops being listed, so its old profile URL is 
 - **Manual entries**: put a `manifest` source in `sources` (or `spotlight.sources`) pointing at a JSON file of `{ id, name, image, breed, gender, birthDate, detailsUrl, postedAt }`, and use `pick: "manual"` for exactly-as-written order, or `pin` to force names to the front of an automatic pick. A manual-only spotlight needs no API key.
 - **Safe builds**: run with `--soft` in the site's `build` script. With no key, or if the provider is down, the committed JSON stays and the build continues. An empty result never blanks the section.
 - **A new provider** is still one adapter plus a config block; the spotlight picks it up with no extra code.
+
+## Scheduled daily sync (GitHub Actions)
+
+Every site carries `.github/workflows/animal-sync.yml` (source: `template/.github/workflows/animal-sync.yml`, carried with `sync-build-workflow.mjs --file=animal-sync.yml`), but it does nothing unless the site opts in. Opt in by adding to `animal-sync.config.json`:
+
+```json
+"schedule": { "enabled": true }
+```
+
+and setting the repository secret `PAWPLACER_API_KEY` (a Read only key). `schedule.mjs` is the gate: with no `schedule.enabled`, or nothing to write (`output` / `spotlight`), the run ends after a few seconds with "inactive". When enabled, it runs once a day (09:17 UTC) and on manual dispatch: `cli.mjs --mirror` (no `--soft`, so a bad key or provider failure fails the run), then commits only the files the config writes (`output.out`, `images.dir`, `spotlight.out`, `spotlight.images.dir`) to the default branch as "Sync animals from PawPlacer". That push is what rebuilds the site on Cloudflare Pages, so an unchanged feed means no commit and no build. GitHub pauses scheduled workflows after 60 days without repository activity; a changed feed commits, which keeps it alive, and a manual run re-enables it.
