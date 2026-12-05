@@ -75,11 +75,11 @@
         "tools/animal-sync"
       ],
       "env": [
-        "PAWPLACER_API_KEY (read-only key, build environment only; not needed for a hand-kept list)"
+        "The animal source's read-only API key (build environment only; not needed for a hand-kept list)"
       ],
       "config": [
         "tools/animal-sync/animal-sync.config.json > spotlight: pick, count, pin, exclude, link, rescueId, rescueName, sources, images, out",
-        "sources.pawplacer.organizationId: the rescue's PawPlacer organization ID (or a manifest source for a hand-kept list)"
+        "sources: the animal source's organization ID and public statuses (or a manifest source for a hand-kept list)"
       ],
       "scripts": [
         "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --only spotlight --mirror --soft (before the site build)"

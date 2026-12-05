@@ -13,7 +13,7 @@
   "sections": {
     "example": {
       "title": "Ejemplo",
-      "description": "Una fila de hasta cuatro perros, cada uno con foto, nombre, raza, edad y un botón para saber más. El componente solo muestra la lista que recibe; las tres filas siguientes muestran de dónde puede venir esa lista."
+      "description": "Una fila de hasta cuatro perros, cada uno con foto, nombre, raza, edad y un botón para saber más. El componente solo muestra la lista que recibe. De dónde viene esa lista se explica en Reglas de uso."
     },
     "withHeader": {
       "title": "Los mismos perros, una presentación distinta",
@@ -27,23 +27,6 @@
       "description": "Un perro sin página de detalles igual muestra su tarjeta, solo que sin botón."
     }
   },
-  "sources": {
-    "oldest": {
-      "title": "Automático: los perros que llevan más tiempo esperando",
-      "description": "La herramienta lee los animales de la organización en PawPlacer, descarta lo que no está disponible al público (aquí se omite el perro en espera) y conserva los cuatro con más tiempo publicados.",
-      "config": "pick: \"oldest\", count: 4"
-    },
-    "manual": {
-      "title": "Escrito a mano: sin proveedor ni clave",
-      "description": "Una lista de perros mantenida a mano, mostrada exactamente como se escribió. Úsela cuando la organización no tiene un sistema de gestión de animales o quiere control total.",
-      "config": "pick: \"manual\", count: 3"
-    },
-    "pinned": {
-      "title": "Automático con un perro fijado",
-      "description": "Un perro que el personal siempre quiere mostrar va primero, y la selección automática completa el resto.",
-      "config": "pick: \"oldest\", pin: [\"Poppy\"], count: 4"
-    }
-  },
   "standard": {
     "title": "Reglas de uso",
     "manifestType": {
@@ -52,10 +35,11 @@
       "mid2": ") — la misma forma de manifiesto que usan los otros patrones de mascotas adoptables, para que estos datos puedan comenzar como un arreglo seleccionado a mano y luego cambiarse por una importación automatizada de GetBuddy/Petfinder/manifiesto local sin modificar el componente."
     },
     "selection": "El componente no tiene ordenamiento, filtrado ni límite incorporados: muestra exactamente la lista que recibe, en ese orden. Elegir la lista es tarea de la capa de datos, y puede ser un arreglo escrito a mano o la herramienta de compilación que se describe a continuación.",
-    "dataSources": "El origen de la lista es una configuración de compilación, no código del componente. `tools/animal-sync` lee un bloque `spotlight` en `animal-sync.config.json` y escribe `src/data/generated/dog-spotlight.json`; el archivo delgado `src/data/dog-spotlight.ts` del sitio lo importa. Sirve cualquier fuente (PawPlacer, un archivo `manifest` mantenido a mano o un adaptador futuro), y se pueden combinar.",
+    "dataSources": "El origen de la lista es una configuración de compilación, no código del componente. `tools/animal-sync` lee un bloque `spotlight` en `animal-sync.config.json` y escribe `src/data/generated/dog-spotlight.json`; el archivo delgado `src/data/dog-spotlight.ts` del sitio lo importa. Sirve cualquier fuente (la API de un sistema de gestión de animales, un archivo `manifest` mantenido a mano o un adaptador futuro), y se pueden combinar.",
+    "automatic": "Automático: los perros que llevan más tiempo esperando. La herramienta lee los animales de la organización desde su sistema de gestión de animales, descarta lo que no está disponible al público (un perro en espera se omite) y conserva los cuatro con más tiempo publicados (`pick: \"oldest\"`, `count: 4`).",
     "pick": "`pick` es `oldest` (primero el publicado hace más tiempo; las entradas sin fecha van al final), `newest` o `manual` (conserva el orden de la fuente). `count` es cuántos mostrar; cuatro llenan la cuadrícula. `link` elige el destino del botón: `profile` (la página del proveedor para ese animal) o `apply` (su formulario de solicitud).",
     "pinExclude": "`pin` enumera nombres o ids que siempre van primero, en el orden indicado, si son elegibles. `exclude` enumera los que nunca aparecen. Los ajustes por fuente en `spotlight.sources` (por ejemplo un `publicStatuses` más amplio) se aplican solo al destacado, así que el listado completo no cambia.",
-    "manualSource": "Un destacado mantenido a mano no necesita clave de API: apunte una fuente `manifest` a un archivo JSON con entradas `{ id, name, image, breed, gender, birthDate, detailsUrl }` y use `pick: \"manual\"`.",
+    "manualSource": "Escrito a mano: sin proveedor ni clave. Una lista mantenida a mano se muestra exactamente como se escribió: apunte una fuente `manifest` a un archivo JSON con entradas `{ id, name, image, breed, gender, birthDate, detailsUrl }` y use `pick: \"manual\"`.",
     "softBuild": "Ejecute `node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --only spotlight --mirror --soft` antes de compilar el sitio. `--soft` conserva el JSON confirmado cuando falta la clave o el proveedor no responde, así que las compilaciones locales y de vista previa siguen funcionando. Un resultado vacío nunca deja la sección en blanco, y la clave nunca llega al navegador.",
     "images": "Con `--mirror` solo se copian las primeras fotos de los perros elegidos a la carpeta de imágenes del destacado (nunca se enlazan desde el proveedor), y se eliminan las fotos que ya no se usan. Reserve esa carpeta solo para fotos del destacado.",
     "layoutCap": "La cuadrícula es `lg:grid-cols-4`, así que una fila con menos de cuatro queda a la izquierda en escritorio. Limite el ancho del contenedor en el sitio para la fila que muestre (por ejemplo `max-w-xs sm:max-w-xl lg:max-w-4xl` para cuatro) en lugar de editar el patrón.",

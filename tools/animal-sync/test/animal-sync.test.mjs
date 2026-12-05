@@ -166,3 +166,7 @@ test("pruneImages removes only files nothing references", async () => {
   await pruneImages(dir, "/images/spotlight", ["/images/spotlight/a.webp", "/elsewhere/c.webp"]);
   assert.deepEqual(await readdir(dir), ["a.webp"]);
 });
+
+test("pawplacer: names are trimmed (a stray trailing space from the provider never reaches the page)", () => {
+  assert.equal(pawplacer.normalize({ pets: [{ ...fx.pets[0], name: "Jiyan " }] }, cfg)[0].name, "Jiyan");
+});
