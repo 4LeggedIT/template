@@ -110,6 +110,23 @@ describe("AdoptablePetsSection local filters", () => {
     expect(screen.queryByRole("heading", { level: 5, name: "Nora" })).not.toBeInTheDocument();
   });
 
+  it("sorts by name by default even when the pets carry posted dates, and defaultSort still overrides", () => {
+    window.history.replaceState(null, "", "/"); // earlier tests leave their ?q= in the URL
+    const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
+    const dated = [
+      { id: "1", name: "Zeus", imageSrc: "https://example.org/zeus.jpg", postedAt: daysAgo(20) },
+      { id: "2", name: "alejandro", imageSrc: "https://example.org/alejandro.jpg", postedAt: daysAgo(5) },
+    ];
+    const order = () => screen.getAllByRole("heading", { level: 5 }).map((node) => node.textContent);
+
+    const { unmount } = render(<AdoptablePetsSection mode="local" localPets={dated} localFilters />);
+    expect(order()).toEqual(["alejandro", "Zeus"]);
+    unmount();
+
+    render(<AdoptablePetsSection mode="local" localPets={dated} localFilters={{ defaultSort: "longest" }} />);
+    expect(order()).toEqual(["Zeus", "alejandro"]);
+  });
+
   it("shows an empty state with a way to clear", () => {
     render(<AdoptablePetsSection mode="local" localPets={pets} localFilters />);
     fireEvent.change(screen.getByRole("searchbox", { name: "Search pets" }), { target: { value: "zzz" } });

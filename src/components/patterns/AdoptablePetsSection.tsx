@@ -16,7 +16,6 @@ import { parseYmdUtc, toExpiryMs } from "@/lib/pet-expiry";
 import {
   emptyPetFilters,
   matchesPetFilters,
-  petFilterOptions,
   sortPets,
   type PetFilterState,
   type PetSort,
@@ -254,12 +253,7 @@ const AdoptablePetsSection = ({
   const nowMs = now ?? Number.NEGATIVE_INFINITY;
 
   const filtersOn = showLocal && petVariant === "adoptable" && Boolean(localFilters);
-  const defaultSort: PetSort =
-    typeof localFilters === "object" && localFilters.defaultSort
-      ? localFilters.defaultSort
-      : petFilterOptions(localPets).hasPostedAt
-        ? "longest"
-        : "name";
+  const defaultSort: PetSort = typeof localFilters === "object" && localFilters.defaultSort ? localFilters.defaultSort : "name";
   const [filters, setFilters] = useState<PetFilterState>(() => emptyPetFilters(defaultSort));
   const [filtersReady, setFiltersReady] = useState(false);
 
