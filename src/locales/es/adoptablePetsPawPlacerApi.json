@@ -12,7 +12,8 @@
     "description": "Cuatro perros mostrados como tarjetas propias del sitio, cada una con foto, edad calculada desde la fecha de nacimiento, raza, tamaño, color, peso y un botón que abre la solicitud de adopción de ese perro. El sitio aporta solo la lista generada de perros; la página que la rodea, como el encabezado y un botón de contacto general, sigue siendo del propio sitio."
   },
   "listings": {
-    "title": "Perros Adoptables"
+    "title": "Perros Adoptables",
+    "applyTitle": "Solicitud de adopción"
   },
   "standard": {
     "title": "Reglas de uso",

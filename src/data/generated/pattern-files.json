@@ -246,15 +246,18 @@
   },
   "adoptable-pets-pawplacer-api": {
     "entries": [
-      "src/components/patterns/AdoptablePetsSection.tsx"
+      "src/components/patterns/AdoptablePetsSection.tsx",
+      "src/components/patterns/PetApplyModal.tsx"
     ],
     "files": {
       "patterns": [
         "src/components/patterns/AdoptAPetEmbed.tsx",
         "src/components/patterns/AdoptablePetsSection.tsx",
         "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/FormEmbedModal.tsx",
         "src/components/patterns/GetBuddyEmbed.tsx",
         "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetApplyModal.tsx",
         "src/components/patterns/PetCard.tsx",
         "src/components/patterns/PetFilterBar.tsx",
         "src/components/patterns/PetfinderScrollerEmbed.tsx",
@@ -263,9 +266,11 @@
       "ui": [
         "src/components/ui/button.tsx",
         "src/components/ui/card.tsx",
+        "src/components/ui/dialog.tsx",
         "src/components/ui/popover.tsx"
       ],
       "lib": [
+        "src/lib/application-messages.ts",
         "src/lib/pet-age.ts",
         "src/lib/pet-expiry.ts",
         "src/lib/pet-filters.ts",
@@ -293,6 +298,7 @@
       "tools/animal-sync/sinks/json-file.mjs"
     ],
     "packages": [
+      "@radix-ui/react-dialog",
       "@radix-ui/react-popover",
       "@radix-ui/react-slot",
       "class-variance-authority",

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import AdoptablePetsSection from "@/components/patterns/AdoptablePetsSection";
+import { usePetApplyModal } from "@/components/patterns/PetApplyModal";
 import StandardSnippet from "@/components/StandardSnippet";
 import StandardFiles from "@/components/standards/StandardFiles";
 import StandardLocalization from "@/components/standards/StandardLocalization";
@@ -8,15 +9,19 @@ import SEOHead from "@/components/patterns/SEOHead";
 import ExampleBlock from "@/components/standards/ExampleBlock";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import { pawPlacerFeedExample } from "@/data/examples/pawplacer-feed";
-import { buildExampleSnippet } from "@/lib/example-snippet";
+import { buildExampleSnippet, rawCode } from "@/lib/example-snippet";
 
 const AdoptablePetsPawPlacerApiStandardPage = () => {
   const { t } = useTranslation(["adoptablePetsPawPlacerApi", "common"]);
   const title = t("adoptablePetsPawPlacerApi:listings.title");
+  // The example links point at example.org, so every click follows the link; a PawPlacer application URL opens the modal.
+  const { onApply, modal } = usePetApplyModal({ title: t("adoptablePetsPawPlacerApi:listings.applyTitle") });
 
   const snippetExample = buildExampleSnippet({
     component: "AdoptablePetsSection",
-    props: { mode: "local", title, localFilters: true, profilePath: "/examples/adoptable-pets", localPets: pawPlacerFeedExample },
+    props: { mode: "local", title, localFilters: true, profilePath: "/examples/adoptable-pets", localPets: pawPlacerFeedExample, onApply: rawCode("onApply") },
+    imports: ['import { usePetApplyModal } from "@/components/patterns/PetApplyModal";'],
+    beforeTag: ['const { onApply, modal } = usePetApplyModal({ title: "Adoption application" });', "{modal}"],
   });
 
   return (
@@ -40,7 +45,8 @@ const AdoptablePetsPawPlacerApiStandardPage = () => {
 
       <section className="container space-y-10 px-4 py-10">
         <ExampleBlock title={t("adoptablePetsPawPlacerApi:example.title")} description={t("adoptablePetsPawPlacerApi:example.description")}>
-          <AdoptablePetsSection mode="local" title={title} localFilters profilePath="/examples/adoptable-pets" localPets={pawPlacerFeedExample} />
+          <AdoptablePetsSection mode="local" title={title} localFilters profilePath="/examples/adoptable-pets" localPets={pawPlacerFeedExample} onApply={onApply} />
+          {modal}
         </ExampleBlock>
 
         <StandardSnippet code={snippetExample} />

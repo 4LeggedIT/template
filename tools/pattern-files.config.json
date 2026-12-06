@@ -45,7 +45,10 @@
       ]
     },
     "adoptable-pets-pawplacer-api": {
-      "entry": "src/components/patterns/AdoptablePetsSection.tsx",
+      "entry": [
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/PetApplyModal.tsx"
+      ],
       "toolDirs": [
         "tools/animal-sync"
       ],

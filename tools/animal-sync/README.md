@@ -9,6 +9,7 @@ node --test tools/animal-sync/test/
 
 - **Adapters** (`adapters/`): `pawplacer` (REST API v2, `x-api-key` from `PAWPLACER_API_KEY`), `manifest` (hand-kept JSON). A new source (e.g. ShelterLuv) = one adapter exposing `fetch(cfg)` and `normalize(raw, cfg)` that returns `NormalizedPet[]` (`core/schema.mjs`), plus a config block.
 - **Eligibility is per source**: PawPlacer needs `publicStatuses` (the API does not say which statuses are public; `show_public` is true even for Hold). Sample, non-public and imageless pets are dropped and reported.
+- **Weight** comes back from PawPlacer as `"45lbs"` for pets added in the app, but as a JSON string (`{"weightPounds":45,"weightKilograms":20.41,"preferredUnit":"pounds"}`) for pets loaded through the CSV Data Uploader. The adapter turns either into `"45 lbs"` (or kg when `preferredUnit` is kilograms).
 - **Ids** are `<source>:<sourceId>`; sources never collide. Each card also gets a `slug` (name plus the tail of the id, for example `willow-000001`) for its profile page, and a `species`.
 - **Images**: `--mirror` copies them locally and deletes mirrored files nothing references any more (keep each images directory for synced photos only); never hotlink the provider bucket. It downloads from the real image URLs, so use it with a live source, not the offline fixture.
 - **Tests** use recorded payloads in `fixtures/`; add one per adapter. `fixtures/make-fixture.mjs` documents how the PawPlacer one was built.

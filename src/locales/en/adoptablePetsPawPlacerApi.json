@@ -12,7 +12,8 @@
     "description": "Four dogs shown as the site's own cards, each with a photo, an age counted from the birthday, breed, size, color, weight and a button that opens that dog's adoption application. The site supplies only the generated list of dogs; the page around it, such as the heading and a general contact button, stays the site's own."
   },
   "listings": {
-    "title": "Adoptable Dogs"
+    "title": "Adoptable Dogs",
+    "applyTitle": "Adoption application"
   },
   "standard": {
     "title": "Usage rules",
