@@ -36,17 +36,12 @@ export const cspBaseline = {
   connectSrc: ["https://cloudflareinsights.com", "https://static.cloudflareinsights.com"],
 };
 
-// FIXED (not here — no static registry entry can cover this):
-// the site's own <StructuredData> component renders an inline
-// <script type="application/ld+json"> block, and Chrome enforces script-src
-// against it despite it not being executable code (a known CSP/JSON-LD
-// quirk). gen-csp-headers.mjs's collectJsonLdHashes() now hashes every
-// route's actual prerendered JSON-LD content after the build's prerender
-// step and adds each as a 'sha256-...' script-src source — computed fresh
-// per build, not hand-maintained, same "generate, don't hand-maintain"
-// convention as everything else in this registry. Requires
-// tools/build.mjs to call writeCspHeaders(rootDir) LAST, after prerendering
-// writes every route's HTML — not right after the Vite client build.
+// NOT needed: the site's own <StructuredData> component renders an inline
+// <script type="application/ld+json"> block. That is a data block, not
+// executable script, so script-src does not apply to it and it needs no hash
+// or 'unsafe-inline'. Verified in Chrome 2026-12-05 against a built site's
+// enforcing header (unhashed JSON-LD parsed with zero violations; a control
+// inline JS script was blocked). The earlier per-route hashing was removed.
 
 // media-src is NOT registered here: the fleet video host
 // (https://media.4leggedit.com) is a fixed directive owned by
