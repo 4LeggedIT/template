@@ -103,6 +103,19 @@ test("weight gets a space between number and unit; other shapes pass through", (
   assert.deepEqual([w("85lbs"), w("85 lbs"), w("12.5kg"), w(null), w("about 60")], ["85 lbs", "85 lbs", "12.5 kg", undefined, "about 60"]);
 });
 
+test("weight from a CSV Data Uploader import (JSON string) is shown as plain text", () => {
+  const w = (weight) => pawplacer.normalize({ pets: [{ ...fx.pets[0], weight }] }, cfg)[0].weight;
+  const json = (o) => JSON.stringify(o);
+  assert.deepEqual(
+    [
+      w(json({ weightPounds: 45, weightKilograms: 20.41, weightGrams: 20412, preferredUnit: "pounds" })),
+      w(json({ weightPounds: 44.1, weightKilograms: 20, preferredUnit: "kilograms" })),
+      w("{not json"),
+    ],
+    ["45 lbs", "20 kg", undefined],
+  );
+});
+
 test("petcard mapping: slug is name plus the id tail, unique per pet, and species is kept", async () => {
   const { petSlug } = await import("../core/slug.mjs");
   assert.equal(petSlug("Zoë & Co.", "abcdef-123456"), "zoe-co-123456");

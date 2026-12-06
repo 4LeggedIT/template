@@ -99,6 +99,11 @@ type PetCardProps = {
   isExpired?: boolean;
   defaultExpiryMonths?: number;
   labels?: PetCardLabels;
+  /**
+   * Called on a plain left-click of "Apply to adopt". Return true (or nothing) to handle it
+   * yourself (for example open a modal); return false to follow the link as usual.
+   */
+  onApply?: (pet: PetCardItem) => boolean | void;
 };
 
 const toBooleanLabel = (label: string, value: boolean | undefined, yesLabel: string, noLabel: string) =>
@@ -125,6 +130,7 @@ const PetCard = ({
   isExpired = false,
   defaultExpiryMonths = 3,
   labels = {},
+  onApply,
 }: PetCardProps) => {
   const {
     featured: featuredLabel = "Featured",
@@ -383,7 +389,15 @@ const PetCard = ({
                       ) : null}
                       {pet.applyUrl ? (
                         <Button asChild size="sm" className="flex-1">
-                          <ContentLink href={pet.applyUrl} external>
+                          <ContentLink
+                            href={pet.applyUrl}
+                            external
+                            onClick={(event) => {
+                              if (!onApply || event.defaultPrevented || event.button !== 0) return;
+                              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                              if (onApply(pet) !== false) event.preventDefault();
+                            }}
+                          >
                             {applyLabel}
                           </ContentLink>
                         </Button>

@@ -57,6 +57,8 @@ type AdoptablePetsSectionProps = {
   showExpiredListings?: boolean;
   defaultExpiryMonths?: number;
   labels?: AdoptablePetsSectionLabels;
+  /** Passed to each local pet card's "Apply to adopt" link (see `usePetApplyModal`). Return false to follow the link. */
+  onApply?: (pet: AdoptablePetLocalItem) => boolean | void;
   petfinder?: {
     organizationIds: string[];
     title?: string;
@@ -186,6 +188,7 @@ const AdoptablePetsSection = ({
   showExpiredListings = false,
   defaultExpiryMonths = 3,
   labels = {},
+  onApply,
   petfinder,
   adoptAPet,
   getBuddy,
@@ -356,6 +359,7 @@ const AdoptablePetsSection = ({
               isExpired={isExpired}
               defaultExpiryMonths={defaultExpiryMonths}
               labels={petCardLabels}
+              onApply={onApply}
             />
           ))}
         </div>

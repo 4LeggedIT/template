@@ -59,9 +59,11 @@ type PetProfileSectionProps = {
   /** Address the Email button writes to (the organization's contact email). Without it the button opens a blank "to". */
   emailTo?: string;
   labels?: PetProfileLabels;
+  /** Called on a plain left-click of the apply button. Return false to follow the link as usual; otherwise the click is handled (for example a modal opens). */
+  onApply?: (pet: PetCardItem) => boolean | void;
 };
 
-const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {} }: PetProfileSectionProps) => {
+const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onApply }: PetProfileSectionProps) => {
   const {
     back = "Back to all pets",
     age: ageLabelText = "Age",
@@ -253,7 +255,15 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {} }: P
 
           {pet.applyUrl ? (
             <Button asChild size="lg" className="w-full sm:w-auto">
-              <ContentLink href={pet.applyUrl} external>
+              <ContentLink
+                href={pet.applyUrl}
+                external
+                onClick={(event) => {
+                  if (!onApply || event.defaultPrevented || event.button !== 0) return;
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  if (onApply(pet) !== false) event.preventDefault();
+                }}
+              >
                 {apply}
               </ContentLink>
             </Button>

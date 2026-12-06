@@ -4,8 +4,24 @@
 // Change it there, then sync it to every site.
 // PawPlacer REST API v2 adapter. Config: { apiKeyEnv, baseUrl, imageBase, publicStatuses, fixture }
 const BASE = "https://www.pawplacer.com";
-// PawPlacer stores weights as "85lbs"; show "85 lbs".
-const weightLabel = (w) => (w ? String(w).trim().replace(/^(\d+(?:\.\d+)?)\s*([A-Za-z]+)$/, "$1 $2") : undefined);
+// PawPlacer stores weights as "85lbs" (shown "85 lbs"). Pets loaded through the CSV Data Uploader come back as a
+// JSON string instead: {"weightPounds":45,"weightKilograms":20.41,"preferredUnit":"pounds"}.
+const weightLabel = (w) => {
+  if (!w) return undefined;
+  const text = String(w).trim();
+  if (text.startsWith("{")) {
+    try {
+      const { weightPounds, weightKilograms, preferredUnit } = JSON.parse(text);
+      const kg = preferredUnit === "kilograms" && weightKilograms != null;
+      const value = kg ? weightKilograms : weightPounds;
+      if (value == null) return undefined;
+      return `${Math.round(Number(value) * 10) / 10} ${kg ? "kg" : "lbs"}`;
+    } catch {
+      return undefined;
+    }
+  }
+  return text.replace(/^(\d+(?:\.\d+)?)\s*([A-Za-z]+)$/, "$1 $2");
+};
 const day = (iso) => (iso ? String(iso).slice(0, 10) : undefined);
 const IMAGE_BASE = "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/"; // undocumented; mirror at sync time
 

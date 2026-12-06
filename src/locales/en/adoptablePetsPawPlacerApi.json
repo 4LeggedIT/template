@@ -35,7 +35,9 @@
       "List one prerender route per pet in `PRERENDER_EXTRA_ROUTES` so each profile is a static page; a pet that leaves the feed stops being listed on the next build.",
       "`tools/animal-sync` gives every pet a `slug` (its name plus the end of its id) and a `species`; keep the slug as it is so profile links stay stable.",
       "Component: `template/src/components/patterns/AdoptablePetsSection.tsx`",
+      "Pass `onApply` to `AdoptablePetsSection` (or `PetCard` / `PetProfileSection`) to open the apply form in a modal instead of leaving the page: `const { onApply, modal } = usePetApplyModal({ title: \"Adoption application\" })`, pass `onApply`, and render `{modal}` once. A plain click opens PawPlacer's embeddable form with that dog preselected and closes when the confirmation page asks it to; modified clicks (new tab) and any apply URL that is not a PawPlacer application keep the normal link. `onApply` may return `false` to let the link open.",
       "Component: `template/src/components/patterns/PetProfileSection.tsx`",
+      "Component: `template/src/components/patterns/PetApplyModal.tsx`",
       "Tool: `template/tools/animal-sync/`",
       "Data: `template/src/data/examples/pawplacer-feed.ts`"
     ]
