@@ -13,6 +13,8 @@ import { resolvePetAgeLabel } from "@/lib/pet-age";
 import { cn } from "@/lib/utils";
 import ContentLink from "./ContentLink";
 
+export type SuccessStoryCtaLink = { label: string; href: string; external?: boolean };
+
 export type SuccessStoryItem = PetProfile & {
   id: string;
   name: string;
@@ -40,7 +42,7 @@ export type SuccessStoryItem = PetProfile & {
   /** Optional extra CTA button(s) rendered before the "read story" link — e.g. a badge-driven
    * "Apply to Adopt"/"Apply to Foster" so an index card can offer the actual next step, not just
    * a link through to the detail page. Piloted on a live rescue-journeys index page. */
-  ctaLinks?: { label: string; href: string; external?: boolean }[];
+  ctaLinks?: SuccessStoryCtaLink[];
 };
 
 type SuccessStoriesSectionProps = {
@@ -61,6 +63,11 @@ type SuccessStoriesSectionProps = {
   fit?: "cover" | "contain";
   className?: string;
   emptyMessage?: string;
+  /**
+   * Called on a plain left-click of a story's `ctaLinks` button (for example to open an application form in a modal).
+   * Return false to follow the link as usual; any other result means the click was handled. Modified clicks always follow the link.
+   */
+  onCtaClick?: (cta: SuccessStoryCtaLink, story: SuccessStoryItem) => boolean | void;
   labels?: {
     adoptedLabel?: string;
     readStoryLabel?: string;
@@ -82,6 +89,7 @@ const SuccessStoriesSection = ({
   fit = "cover",
   className,
   emptyMessage = "Success stories coming soon.",
+  onCtaClick,
   labels = {},
 }: SuccessStoriesSectionProps) => {
   const {
@@ -189,7 +197,15 @@ const SuccessStoriesSection = ({
                       <div className="mt-auto flex flex-wrap gap-2 pt-3">
                         {story.ctaLinks?.map((cta) =>
                           <Button key={cta.href} asChild size="sm">
-                            <ContentLink href={cta.href} external={Boolean(cta.external)}>
+                            <ContentLink
+                              href={cta.href}
+                              external={Boolean(cta.external)}
+                              onClick={(event) => {
+                                if (!onCtaClick || event.defaultPrevented || event.button !== 0) return;
+                                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                                if (onCtaClick(cta, story) !== false) event.preventDefault();
+                              }}
+                            >
                               {cta.label}
                             </ContentLink>
                           </Button>,
