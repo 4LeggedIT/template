@@ -62,7 +62,8 @@ export const usePetApplyModal = ({ title, embedUrlFor, labels }: UsePetApplyModa
   useEffect(() => {
     if (!active) return;
     const onMessage = (event: MessageEvent) => {
-      if (event.origin === window.location.origin && event.data === APPLICATION_CLOSE_MESSAGE) setActive(null);
+      if (event.origin !== window.location.origin) return;
+      if ((event.data as { type?: string } | null)?.type === APPLICATION_CLOSE_MESSAGE) setActive(null);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
