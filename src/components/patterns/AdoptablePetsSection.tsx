@@ -45,8 +45,11 @@ type AdoptablePetsSectionProps = {
   localPets?: AdoptablePetLocalItem[];
   localSort?: "name_asc" | "urgency" | "none";
   localImageFit?: "cover" | "contain";
-  /** Adds a search box, filters and a sort menu above the local list. Off by default. */
-  localFilters?: boolean | { defaultSort?: PetSort };
+  /**
+   * Adds a search box, filters and a sort menu above the local list. Off by default.
+   * The bar stays hidden while the list has fewer than `minPets` pets (default 8): a short list needs no search.
+   */
+  localFilters?: boolean | { defaultSort?: PetSort; minPets?: number };
   /** Site path of the profile pages (for example "/adopt"); each pet with a `slug` then links to `<profilePath>/<slug>`. */
   profilePath?: string;
   headless?: boolean;
@@ -252,7 +255,8 @@ const AdoptablePetsSection = ({
   // right after hydration.
   const nowMs = now ?? Number.NEGATIVE_INFINITY;
 
-  const filtersOn = showLocal && petVariant === "adoptable" && Boolean(localFilters);
+  const minPetsForFilters = typeof localFilters === "object" && typeof localFilters.minPets === "number" ? localFilters.minPets : 8;
+  const filtersOn = showLocal && petVariant === "adoptable" && Boolean(localFilters) && localPets.length >= minPetsForFilters;
   const defaultSort: PetSort = typeof localFilters === "object" && localFilters.defaultSort ? localFilters.defaultSort : "name";
   const [filters, setFilters] = useState<PetFilterState>(() => emptyPetFilters(defaultSort));
   const [filtersReady, setFiltersReady] = useState(false);

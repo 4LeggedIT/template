@@ -100,8 +100,20 @@ describe("AdoptablePetsSection local filters", () => {
     expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
   });
 
+  it("hides the filter bar below 8 pets by default and shows it from 8, and minPets overrides", () => {
+    const many = (n: number) => Array.from({ length: n }, (_, i) => ({ id: String(i), name: `Pet${i}`, imageSrc: `https://example.org/${i}.jpg` }));
+    const { unmount } = render(<AdoptablePetsSection mode="local" localPets={many(7)} localFilters />);
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    unmount();
+    const second = render(<AdoptablePetsSection mode="local" localPets={many(8)} localFilters />);
+    expect(screen.getByRole("searchbox")).toBeInTheDocument();
+    second.unmount();
+    render(<AdoptablePetsSection mode="local" localPets={many(3)} localFilters={{ minPets: 3 }} />);
+    expect(screen.getByRole("searchbox")).toBeInTheDocument();
+  });
+
   it("filters by search text and reports the count", () => {
-    render(<AdoptablePetsSection mode="local" localPets={pets} localFilters />);
+    render(<AdoptablePetsSection mode="local" localPets={pets} localFilters={{ minPets: 0 }} />);
     expect(screen.getByText("Showing 2 of 2")).toBeInTheDocument();
 
     fireEvent.change(screen.getByRole("searchbox", { name: "Search pets" }), { target: { value: "mastiff" } });
@@ -119,16 +131,16 @@ describe("AdoptablePetsSection local filters", () => {
     ];
     const order = () => screen.getAllByRole("heading", { level: 5 }).map((node) => node.textContent);
 
-    const { unmount } = render(<AdoptablePetsSection mode="local" localPets={dated} localFilters />);
+    const { unmount } = render(<AdoptablePetsSection mode="local" localPets={dated} localFilters={{ minPets: 0 }} />);
     expect(order()).toEqual(["alejandro", "Zeus"]);
     unmount();
 
-    render(<AdoptablePetsSection mode="local" localPets={dated} localFilters={{ defaultSort: "longest" }} />);
+    render(<AdoptablePetsSection mode="local" localPets={dated} localFilters={{ defaultSort: "longest", minPets: 0 }} />);
     expect(order()).toEqual(["Zeus", "alejandro"]);
   });
 
   it("shows an empty state with a way to clear", () => {
-    render(<AdoptablePetsSection mode="local" localPets={pets} localFilters />);
+    render(<AdoptablePetsSection mode="local" localPets={pets} localFilters={{ minPets: 0 }} />);
     fireEvent.change(screen.getByRole("searchbox", { name: "Search pets" }), { target: { value: "zzz" } });
     expect(screen.getByText("No pets match your search.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
