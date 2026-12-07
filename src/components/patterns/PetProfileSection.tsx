@@ -282,9 +282,18 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
             </section>
           ) : null}
 
+          {healthItems.length ? (
+            <div className="space-y-1">
+              <h2 className="text-sm font-medium">{health}</h2>
+              <p className="text-sm text-muted-foreground">
+                {healthItems.map(([label, value]) => `${label}: ${value ? yes : no}`).join(" • ")}
+              </p>
+            </div>
+          ) : null}
+
           {goodWithItems.length || pet.temperament ? (
             <div className="space-y-2">
-              {pet.temperament ? <p className="text-sm italic text-muted-foreground">{pet.temperament}</p> : null}
+              {pet.temperament ? <p className="text-sm text-muted-foreground">{pet.temperament}</p> : null}
               {goodWithItems.length ? (
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-medium">{goodWith}</span>
@@ -295,15 +304,6 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
                   ))}
                 </div>
               ) : null}
-            </div>
-          ) : null}
-
-          {healthItems.length ? (
-            <div className="space-y-1">
-              <h2 className="text-sm font-medium">{health}</h2>
-              <p className="text-sm text-muted-foreground">
-                {healthItems.map(([label, value]) => `${label}: ${value ? yes : no}`).join(" • ")}
-              </p>
             </div>
           ) : null}
         </div>
