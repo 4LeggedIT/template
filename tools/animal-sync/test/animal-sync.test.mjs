@@ -67,13 +67,14 @@ test("pawplacer.fetch paginates until hasMore is false and sends x-api-key", asy
   process.env.TEST_KEY = "k";
   const calls = [];
   const fetchImpl = async (url, init) => {
-    calls.push([url, init.headers["x-api-key"]]);
+    calls.push([url, init.headers["x-api-key"], init.headers["X-Api-Version"]]);
     const first = calls.length === 1;
     return { ok: true, json: async () => ({ pets: [fx.pets[first ? 0 : 1]], hasMore: first }) };
   };
   const out = await pawplacer.fetch({ apiKeyEnv: "TEST_KEY" }, fetchImpl);
   assert.equal(out.pets.length, 2);
   assert.match(calls[1][0], /offset=100/);
+  assert.equal(calls[0][2], "2.1.0");
   assert.equal(calls[0][1], "k");
 });
 

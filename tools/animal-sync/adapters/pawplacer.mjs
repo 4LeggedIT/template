@@ -4,8 +4,10 @@
 // Change it there, then sync it to every site.
 // PawPlacer REST API v2 adapter. Config: { apiKeyEnv, baseUrl, imageBase, publicStatuses, fixture }
 const BASE = "https://www.pawplacer.com";
-// PawPlacer stores weights as "85lbs" (shown "85 lbs"). Pets loaded through the CSV Data Uploader come back as a
-// JSON string instead: {"weightPounds":45,"weightKilograms":20.41,"preferredUnit":"pounds"}.
+// 2.1.0 returns weights as "45lbs" for imported and hand-entered pets alike (PawPlacer support, 2026-12-07).
+const API_VERSION = "2.1.0";
+// PawPlacer stores weights as "85lbs" (shown "85 lbs"). Without the X-Api-Version header, pets loaded through the CSV
+// Data Uploader come back as a JSON string instead (kept handled as a fallback): {"weightPounds":45,"weightKilograms":20.41,"preferredUnit":"pounds"}.
 const weightLabel = (w) => {
   if (!w) return undefined;
   const text = String(w).trim();
@@ -35,7 +37,7 @@ export const pawplacer = {
     if (!key) throw new Error(`pawplacer: env ${cfg.apiKeyEnv ?? "PAWPLACER_API_KEY"} is not set`);
     const out = [];
     for (let offset = 0; ; offset += 100) {
-      const res = await fetchImpl(`${cfg.baseUrl ?? BASE}/api/pets?limit=100&offset=${offset}`, { headers: { "x-api-key": key } });
+      const res = await fetchImpl(`${cfg.baseUrl ?? BASE}/api/pets?limit=100&offset=${offset}`, { headers: { "x-api-key": key, "X-Api-Version": API_VERSION } });
       if (!res.ok) throw new Error(`pawplacer: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`);
       const page = await res.json();
       out.push(...page.pets);
