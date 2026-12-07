@@ -208,3 +208,21 @@ test("scheduled sync is inactive unless the site opts in", () => {
   assert.equal(on.active, true);
   assert.deepEqual(on.paths, ["a.json", "img", "s.json"]);
 });
+
+test("adoption fee: the pet's own fee becomes a $ label; blank, zero and junk show nothing", () => {
+  const fee = (adoption_fee) => pawplacer.normalize({ pets: [{ ...fx.pets[0], adoption_fee }] }, cfg)[0].adoptionFee;
+  assert.equal(fee("475"), 475);
+  assert.equal(fee("$375.00"), 375);
+  assert.equal(fee("475.5"), 475.5);
+  for (const none of ["", "0", "n/a", null, undefined]) assert.equal(fee(none), undefined);
+  const card = (adoption_fee, opts) => toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], adoption_fee }] }, cfg)[0], opts);
+  assert.equal(card("475").adoptionFeeLabel, "$475");
+  assert.equal(card("475.5").adoptionFeeLabel, "$475.50");
+  assert.equal("adoptionFeeLabel" in card(""), false);
+});
+
+test("adoption fee: output.adoptionFee false leaves it out of the list", () => {
+  assert.equal(toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], adoption_fee: "475" }] }, cfg)[0], { adoptionFee: false }).adoptionFeeLabel, undefined);
+  const willow = pawplacer.normalize(fx, cfg).find((p) => p.name === "Willow");
+  assert.equal(toPetCardItem(willow).adoptionFeeLabel, "$350");
+});

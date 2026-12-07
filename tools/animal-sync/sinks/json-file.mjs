@@ -7,9 +7,9 @@ import { dirname } from "node:path";
 import { toPetCardItem } from "../core/petcard.mjs";
 
 /** Writes PetCardItem[] for AdoptablePetsSection mode="local" (+ a small meta file). */
-export async function writeJson(pets, { out }) {
+export async function writeJson(pets, { out, adoptionFee }) {
   await mkdir(dirname(out), { recursive: true });
-  const items = pets.map(toPetCardItem);
+  const items = pets.map((p) => toPetCardItem(p, { adoptionFee }));
   await writeFile(out, JSON.stringify(items, null, 2) + "\n");
   return items;
 }

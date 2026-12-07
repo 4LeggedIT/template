@@ -24,6 +24,13 @@ const weightLabel = (w) => {
   }
   return text.replace(/^(\d+(?:\.\d+)?)\s*([A-Za-z]+)$/, "$1 $2");
 };
+// The pet's own "Adoption Fee" (Pet profile > Adoption Information), a string such as "475" or "". Blank, zero or
+// unreadable means no fee is shown. The org-wide defaults in Settings > Adoption Fees are not used.
+const feeAmount = (v) => {
+  if (v == null || v === "") return undefined;
+  const n = Number(String(v).replace(/[^0-9.]/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+};
 const day = (iso) => (iso ? String(iso).slice(0, 10) : undefined);
 const IMAGE_BASE = "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/"; // undocumented; mirror at sync time
 
@@ -66,7 +73,7 @@ export const pawplacer = {
         eligible: !reason, ...(reason && { ineligibleReason: reason }),
         images, breed: r.breed ?? [], color: r.color ?? [],
         ageCategory: r.age_category || undefined, sex: r.sex || undefined, size: r.size || undefined,
-        weight: weightLabel(r.weight), description: r.description || undefined,
+        weight: weightLabel(r.weight), adoptionFee: feeAmount(r.adoption_fee), description: r.description || undefined,
         temperament: r.temperaments ?? [], goodWith: { dogs: tri("dogs"), kids: tri("kids"), cats: tri("cats") },
         spayed: r.spayed,
         birthDate: day(r.age_birthday),

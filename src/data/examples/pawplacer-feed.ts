@@ -16,6 +16,7 @@ type FeedDog = {
   size: string;
   color: string;
   weightLabel: string;
+  adoptionFeeLabel?: string;
   description?: string;
   postedDaysAgo: number;
   temperament?: string;
@@ -23,9 +24,9 @@ type FeedDog = {
 };
 
 const feedDogs: FeedDog[] = [
-  { cast: "willow", breed: "Border Collie", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(0, 8), gender: "Female", size: "Medium", color: "Black, White", weightLabel: "45 lbs", description: "Quick learner who loves a puzzle toy.", postedDaysAgo: 9, temperament: "affectionate, curious, playful, smart, social", goodWith: { dogs: true, kids: true } },
-  { cast: "buster", breed: "Boxer", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(4), gender: "Male", size: "Large", color: "Brown / Chocolate, White", weightLabel: "62 lbs", description: "Goofy, loyal, and always up for a walk.", postedDaysAgo: 30, goodWith: { kids: true } },
-  { cast: "juniper", breed: "Labrador Retriever", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(2), gender: "Female", size: "Medium", color: "Yellow / Tan / Blond / Fawn", weightLabel: "55 lbs", postedDaysAgo: 60, goodWith: { dogs: true, cats: true } },
+  { cast: "willow", breed: "Border Collie", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(0, 8), gender: "Female", size: "Medium", color: "Black, White", weightLabel: "45 lbs", adoptionFeeLabel: "$475", description: "Quick learner who loves a puzzle toy.", postedDaysAgo: 9, temperament: "affectionate, curious, playful, smart, social", goodWith: { dogs: true, kids: true } },
+  { cast: "buster", breed: "Boxer", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(4), gender: "Male", size: "Large", color: "Brown / Chocolate, White", weightLabel: "62 lbs", adoptionFeeLabel: "$375", description: "Goofy, loyal, and always up for a walk.", postedDaysAgo: 30, goodWith: { kids: true } },
+  { cast: "juniper", breed: "Labrador Retriever", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(2), gender: "Female", size: "Medium", color: "Yellow / Tan / Blond / Fawn", weightLabel: "55 lbs", adoptionFeeLabel: "$375", postedDaysAgo: 60, goodWith: { dogs: true, cats: true } },
   { cast: "atlas", breed: "Great Pyrenees", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(3), gender: "Male", size: "Large", color: "White", weightLabel: "95 lbs", description: "A gentle giant who loves quiet evenings.", postedDaysAgo: 90, temperament: "gentle, calm, protective, loyal", goodWith: { dogs: true, kids: true, cats: true } },
 ];
 
@@ -45,6 +46,7 @@ export const pawPlacerFeedExample: AdoptablePetLocalItem[] = feedDogs.map((dog) 
     size: dog.size,
     color: dog.color,
     weightLabel: dog.weightLabel,
+    adoptionFeeLabel: dog.adoptionFeeLabel,
     description: dog.description,
     statusLabel: "Available",
     temperament: dog.temperament,

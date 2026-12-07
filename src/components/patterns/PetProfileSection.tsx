@@ -5,7 +5,7 @@
  * Change it there, then sync it to every site.
  */
 import { useEffect, useState } from "react";
-import { ArrowLeft, Calendar, Check, Link2, Mail, Palette, PawPrint, Ruler, Scale } from "lucide-react";
+import { ArrowLeft, Calendar, Check, CircleDollarSign, Link2, Mail, Palette, PawPrint, Ruler, Scale } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ContentLink from "@/components/patterns/ContentLink";
 import type { PetCardItem } from "@/components/patterns/PetCard";
@@ -20,6 +20,7 @@ export type PetProfileLabels = {
   sex?: string;
   size?: string;
   weight?: string;
+  adoptionFee?: string;
   color?: string;
   about?: string;
   goodWith?: string;
@@ -59,17 +60,20 @@ type PetProfileSectionProps = {
   /** Address the Email button writes to (the organization's contact email). Without it the button opens a blank "to". */
   emailTo?: string;
   labels?: PetProfileLabels;
+  /** Shows the pet's adoption fee (`adoptionFeeLabel`) in the details grid. Default true; pass false to leave it off this site. */
+  showAdoptionFee?: boolean;
   /** Called on a plain left-click of the apply button. Return false to follow the link as usual; otherwise the click is handled (for example a modal opens). */
   onApply?: (pet: PetCardItem) => boolean | void;
 };
 
-const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onApply }: PetProfileSectionProps) => {
+const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onApply, showAdoptionFee = true }: PetProfileSectionProps) => {
   const {
     back = "Back to all pets",
     age: ageLabelText = "Age",
     sex: sexLabelText = "Sex",
     size: sizeLabelText = "Size",
     weight: weightLabelText = "Weight",
+    adoptionFee: adoptionFeeLabelText = "Adoption fee",
     color: colorLabelText = "Color",
     about = "About",
     goodWith = "Good with",
@@ -123,6 +127,7 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
     { icon: PawPrint, label: sexLabelText, value: pet.gender },
     { icon: Ruler, label: sizeLabelText, value: pet.size },
     { icon: Scale, label: weightLabelText, value: pet.weightLabel },
+    { icon: CircleDollarSign, label: adoptionFeeLabelText, value: showAdoptionFee ? pet.adoptionFeeLabel : undefined },
     { icon: Palette, label: colorLabelText, value: pet.color },
   ].filter((stat): stat is typeof stat & { value: string } => Boolean(stat.value));
   const goodWithItems = [

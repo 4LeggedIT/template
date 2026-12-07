@@ -28,7 +28,7 @@
       "hold_until": null,
       "coat_length": null,
       "show_public": true,
-      "adoption_fee": "",
+      "adoption_fee": "350",
       "age_birthday": "2026-03-04",
       "age_category": "young",
       "outcome_date": null,

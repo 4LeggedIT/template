@@ -15,6 +15,15 @@ node --test tools/animal-sync/test/
 - **Tests** use recorded payloads in `fixtures/`; add one per adapter. `fixtures/make-fixture.mjs` documents how the PawPlacer one was built.
 - Not done yet: R2 image sink, Worker/KV sink (Phase 2), ShelterLuv adapter. See `docs/planning/pawplacer-api-listings-plan.md`.
 
+## Adoption fee
+
+The PawPlacer adapter reads each pet's own **Adoption Fee** (Pet profile > Adoption Information; the API's `adoption_fee`) and writes it to the listings as `adoptionFeeLabel` (`"$475"`, `"$475.50"` when there are cents). `PetProfileSection` shows it as an "Adoption fee" row in the details grid; cards do not. A blank or zero fee shows nothing. The org-wide defaults in PawPlacer's Settings > Adoption Fees are not read (they are only starting values, not stored on the pet).
+
+Visible by default. To leave it off a site, set either or both of:
+
+- `"output": { "out": "...", "adoptionFee": false }` in `animal-sync.config.json`: the fee never reaches the generated list.
+- `<PetProfileSection showAdoptionFee={false} />`: the list keeps it, this page does not show it.
+
 ## Profile pages
 
 Pass `profilePath="/adopt"` (any site path) to `AdoptablePetsSection` and each card links to `/adopt/<slug>`. Render that route with `PetProfileSection` (`findPetBySlug` in `src/lib/pet-profile.ts` looks the pet up), and list one prerender route per pet in the site's build config, the same way blog posts are listed:

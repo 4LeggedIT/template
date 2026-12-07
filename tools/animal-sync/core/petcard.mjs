@@ -7,7 +7,11 @@ import { petSlug } from "./slug.mjs";
 import { ageLabel, sexLabel, sizeLabel } from "./vocab.mjs";
 const drop = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== "" && !(Array.isArray(v) && !v.length)));
 
-export function toPetCardItem(p) {
+/** "$475", or "$475.50" when the fee has cents. */
+const feeLabel = (n) => (n > 0 ? `$${Number.isInteger(n) ? n : n.toFixed(2)}` : undefined);
+
+/** `opts.adoptionFee: false` (config `output.adoptionFee`) leaves the fee out of the written list. Default: included. */
+export function toPetCardItem(p, opts = {}) {
   const [imageSrc, ...rest] = p.images;
   return drop({
     id: p.id,
@@ -28,6 +32,7 @@ export function toPetCardItem(p) {
     size: sizeLabel(p.size),
     color: p.color.join(", "),
     weightLabel: p.weight,
+    adoptionFeeLabel: opts.adoptionFee === false ? undefined : feeLabel(p.adoptionFee),
     description: p.description,
     temperament: p.temperament.join(", "),
     goodWithDogs: p.goodWith.dogs,

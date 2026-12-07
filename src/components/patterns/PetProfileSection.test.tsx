@@ -47,6 +47,25 @@ describe("PetProfileSection", () => {
     expect(screen.queryByRole("link", { name: "Apply to adopt" })).not.toBeInTheDocument();
   });
 
+  it("shows the adoption fee by default and leaves it off when showAdoptionFee is false", () => {
+    const { unmount } = renderProfile({ adoptionFeeLabel: "$475" });
+    expect(screen.getByText("Adoption fee")).toBeInTheDocument();
+    expect(screen.getByText("$475")).toBeInTheDocument();
+    unmount();
+    render(
+      <MemoryRouter>
+        <PetProfileSection pet={{ ...pet, adoptionFeeLabel: "$475" }} backHref="/adopt" showAdoptionFee={false} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText("Adoption fee")).not.toBeInTheDocument();
+    expect(screen.queryByText("$475")).not.toBeInTheDocument();
+  });
+
+  it("shows no adoption fee row when the pet has none", () => {
+    renderProfile();
+    expect(screen.queryByText("Adoption fee")).not.toBeInTheDocument();
+  });
+
   it("switches the main photo from the thumbnail strip", () => {
     renderProfile();
     fireEvent.click(screen.getByRole("button", { name: "Photo 2 of 2" }));

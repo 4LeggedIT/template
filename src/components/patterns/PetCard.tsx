@@ -36,6 +36,8 @@ export type PetCardItem = {
   size?: string;
   color?: string;
   weightLabel?: string;
+  /** Adoption fee as text, for example "$475". Shown on the profile page (PetProfileSection `showAdoptionFee`), not on the card. */
+  adoptionFeeLabel?: string;
   summary?: string;
   description?: string;
   statusLabel?: string;
