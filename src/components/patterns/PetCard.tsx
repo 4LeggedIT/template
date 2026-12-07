@@ -72,6 +72,8 @@ export type PetCardLabels = {
   descriptionExpand?: string;
   descriptionCollapse?: string;
   goodWith?: string;
+  badWith?: string;
+  temperament?: string;
   goodWithDogs?: string;
   goodWithKids?: string;
   goodWithCats?: string;
@@ -142,6 +144,8 @@ const PetCard = ({
     descriptionExpand = "(expand)",
     descriptionCollapse = "(collapse)",
     goodWith: goodWithLabel = "Good with:",
+    badWith: badWithLabel = "Bad with:",
+    temperament: temperamentLabel = "Temperament:",
     goodWithDogs: goodWithDogsLabel = "Dogs",
     goodWithKids: goodWithKidsLabel = "Kids",
     goodWithCats: goodWithCatsLabel = "Cats",
@@ -187,6 +191,22 @@ const PetCard = ({
     pet.goodWithKids ? goodWithKidsLabel : null,
     pet.goodWithCats ? goodWithCatsLabel : null,
   ].filter(Boolean) as string[];
+  // `false` is "bad with" (PawPlacer's bad_with); undefined is unknown and shows in neither row.
+  const badWithItems = [
+    pet.goodWithDogs === false ? goodWithDogsLabel : null,
+    pet.goodWithKids === false ? goodWithKidsLabel : null,
+    pet.goodWithCats === false ? goodWithCatsLabel : null,
+  ].filter(Boolean) as string[];
+  const temperamentItems = (pet.temperament ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .map((item) => item.charAt(0).toUpperCase() + item.slice(1));
+  const pillRows: Array<[string, string[]]> = [
+    [temperamentLabel, temperamentItems],
+    [goodWithLabel, goodWithItems],
+    [badWithLabel, badWithItems],
+  ];
 
   const healthLine = hasHealthData(pet) ? (
     <p className="text-xs text-muted-foreground">
@@ -356,24 +376,20 @@ const PetCard = ({
                 </ContentLink>
               ) : null}
               {healthLine}
-              {(pet.temperament || goodWithItems.length > 0) ? (
+              {pillRows.some(([, items]) => items.length) ? (
                 <div className="space-y-1.5">
-                  {pet.temperament ? (
-                    <p className="text-xs italic text-muted-foreground">{pet.temperament}</p>
-                  ) : null}
-                  {goodWithItems.length > 0 ? (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-xs text-muted-foreground">{goodWithLabel}</span>
-                      {goodWithItems.map((label) => (
-                        <span
-                          key={label}
-                          className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
-                        >
-                          {label}
-                        </span>
-                      ))}
-                    </div>
-                  ) : null}
+                  {pillRows.map(([label, items]) =>
+                    items.length ? (
+                      <div key={label} className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs text-muted-foreground">{label}</span>
+                        {items.map((item) => (
+                          <span key={item} className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null,
+                  )}
                 </div>
               ) : null}
               {pet.profileHref ? null : descriptionBlock}

@@ -23,6 +23,19 @@ describe("PetCard adoptable variant", () => {
     expect(screen.getByRole("heading", { level: 5, name: "Nora" })).toBeInTheDocument();
   });
 
+  it("shows Temperament, Good with and Bad with as labelled pill rows, and skips empty rows", () => {
+    const { rerender } = render(
+      <PetCard pet={{ ...pet, temperament: "social, playful", goodWithDogs: true, goodWithCats: false }} variant="adoptable" />,
+    );
+    expect(screen.getByText("Temperament:")).toBeInTheDocument();
+    expect(screen.getByText("Social")).toBeInTheDocument();
+    expect(screen.getByText("Good with:")).toBeInTheDocument();
+    expect(screen.getByText("Bad with:")).toBeInTheDocument();
+    rerender(<PetCard pet={pet} variant="adoptable" />);
+    expect(screen.queryByText("Temperament:")).not.toBeInTheDocument();
+    expect(screen.queryByText("Bad with:")).not.toBeInTheDocument();
+  });
+
   it("offers View profile and Read full bio only when a profile link is given", () => {
     const { rerender } = render(
       <MemoryRouter>

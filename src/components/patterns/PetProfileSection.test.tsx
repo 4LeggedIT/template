@@ -61,6 +61,22 @@ describe("PetProfileSection", () => {
     expect(screen.queryByText("$475")).not.toBeInTheDocument();
   });
 
+  it("shows temperament, good with and bad with as labelled pill rows", () => {
+    renderProfile({ temperament: "social, playful", goodWithDogs: true, goodWithKids: true, goodWithCats: false });
+    expect(screen.getByText("Temperament")).toBeInTheDocument();
+    expect(screen.getByText("Social")).toBeInTheDocument();
+    expect(screen.getByText("Playful")).toBeInTheDocument();
+    expect(screen.getByText("Good with")).toBeInTheDocument();
+    expect(screen.getByText("Bad with")).toBeInTheDocument();
+    expect(screen.getAllByText("Cats")).toHaveLength(1);
+  });
+
+  it("leaves out the Temperament and Bad with rows when there is nothing to show", () => {
+    renderProfile({ goodWithDogs: true });
+    expect(screen.queryByText("Temperament")).not.toBeInTheDocument();
+    expect(screen.queryByText("Bad with")).not.toBeInTheDocument();
+  });
+
   it("shows no adoption fee row when the pet has none", () => {
     renderProfile();
     expect(screen.queryByText("Adoption fee")).not.toBeInTheDocument();

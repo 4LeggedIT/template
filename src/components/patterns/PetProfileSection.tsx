@@ -24,6 +24,8 @@ export type PetProfileLabels = {
   color?: string;
   about?: string;
   goodWith?: string;
+  badWith?: string;
+  temperament?: string;
   kids?: string;
   dogs?: string;
   cats?: string;
@@ -77,6 +79,8 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
     color: colorLabelText = "Color",
     about = "About",
     goodWith = "Good with",
+    badWith = "Bad with",
+    temperament: temperamentLabel = "Temperament",
     kids = "Kids",
     dogs = "Dogs",
     cats = "Cats",
@@ -135,6 +139,22 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
     pet.goodWithDogs ? dogs : null,
     pet.goodWithCats ? cats : null,
   ].filter(Boolean) as string[];
+  // `false` is PawPlacer's "bad with" (the sync leaves an unknown as undefined).
+  const badWithItems = [
+    pet.goodWithKids === false ? kids : null,
+    pet.goodWithDogs === false ? dogs : null,
+    pet.goodWithCats === false ? cats : null,
+  ].filter(Boolean) as string[];
+  const temperamentItems = (pet.temperament ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .map((item) => item.charAt(0).toUpperCase() + item.slice(1));
+  const pillRows: Array<[string, string[]]> = [
+    [temperamentLabel, temperamentItems],
+    [goodWith, goodWithItems],
+    [badWith, badWithItems],
+  ];
   const healthItems = [
     [spayNeuter, pet.isSpayedNeutered],
     [vaccinated, pet.isVaccinated],
@@ -296,19 +316,20 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
             </div>
           ) : null}
 
-          {goodWithItems.length || pet.temperament ? (
-            <div className="space-y-2">
-              {pet.temperament ? <p className="text-sm text-muted-foreground">{pet.temperament}</p> : null}
-              {goodWithItems.length ? (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-medium">{goodWith}</span>
-                  {goodWithItems.map((item) => (
-                    <span key={item} className="rounded-full bg-muted px-3 py-0.5 text-xs font-medium text-muted-foreground">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
+          {pillRows.some(([, items]) => items.length) ? (
+            <div className="space-y-3">
+              {pillRows.map(([label, items]) =>
+                items.length ? (
+                  <div key={label} className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-medium">{label}</span>
+                    {items.map((item) => (
+                      <span key={item} className="rounded-full bg-muted px-3 py-0.5 text-xs font-medium text-muted-foreground">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                ) : null,
+              )}
             </div>
           ) : null}
         </div>
