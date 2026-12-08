@@ -41,9 +41,15 @@ const JourneyTimelineStandardPage = () => {
     },
   ];
 
+  const sortLabels = {
+    group: t("journeyTimeline:sort.group"),
+    oldest: t("journeyTimeline:sort.oldest"),
+    newest: t("journeyTimeline:sort.newest"),
+  };
+
   const snippetExample = buildExampleSnippet({
     component: "JourneyTimeline",
-    props: { stages },
+    props: { stages, sortLabels },
   });
 
   return (
@@ -78,7 +84,7 @@ const JourneyTimelineStandardPage = () => {
               </div>
 
               <h4 className="text-base font-semibold">{t("journeyTimeline:example.journeySoFar")}</h4>
-              <JourneyTimeline stages={stages} />
+              <JourneyTimeline stages={stages} sortLabels={sortLabels} />
 
               <Card className="border-border/80 bg-card/60">
                 <CardHeader>
@@ -123,6 +129,7 @@ const JourneyTimelineStandardPage = () => {
               {t("journeyTimeline:standard.relatedLinks.mid")} <code>partnerLinks</code>{" "}
               {t("journeyTimeline:standard.relatedLinks.after")}
             </p>
+            <p>- {t("journeyTimeline:standard.sortToggle")}</p>
             <p>
               - {t("journeyTimeline:standard.emptyState.before")} <code>stages</code>{" "}
               {t("journeyTimeline:standard.emptyState.after")}

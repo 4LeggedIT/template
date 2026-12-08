@@ -23,6 +23,11 @@
       "imageAlt": "The dog relaxing at home today"
     }
   },
+  "sort": {
+    "group": "Sort the journey",
+    "oldest": "Oldest first",
+    "newest": "Newest first"
+  },
   "sections": {
     "example": {
       "title": "A dog's own page",
@@ -41,7 +46,7 @@
   "standard": {
     "title": "Usage rules",
     "stagesType": {
-      "after": "— plain, site-owned array. No built-in sort/filter and no fixed stage vocabulary; labels are free text (e.g. \"Rescued\", \"In Foster Care\", \"Today\")."
+      "after": "— plain, site-owned array written oldest first. There is no filter and no fixed stage vocabulary; labels are free text (e.g. \"Rescued\", \"In Foster Care\", \"Today\")."
     },
     "optionalFields": {
       "before": "Every field except",
@@ -61,6 +66,7 @@
       "mid": "renders as a client-side link; anything else opens in a new tab. Never use",
       "after": "for an internal route — it always opens a new tab, so the site would open itself in a second one."
     },
+    "sortToggle": "`sortLabels` (localized \"Oldest first\" and \"Newest first\" text) shows a toggle above the list, only when there are two or more stages. `defaultOrder` sets where it starts (default oldest), and flipping it moves the existing stages without reloading any embed. To share one order across several timelines on a page, pass `order` and `onOrderChange`.",
     "emptyState": {
       "before": "Renders nothing if",
       "after": "is empty — no empty-state placeholder."

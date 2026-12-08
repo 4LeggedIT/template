@@ -38,10 +38,15 @@
     "applyFoster": "Solicitar Acogida",
     "applyAdopt": "Solicitar Adopción"
   },
+  "sort": {
+    "group": "Ordenar el recorrido",
+    "oldest": "Más antiguo primero",
+    "newest": "Más reciente primero"
+  },
   "standard": {
     "title": "Reglas de uso",
     "stagesType": {
-      "after": "— un arreglo simple, propio del sitio. No hay ordenamiento ni filtrado incorporado ni un vocabulario fijo de etapas; las etiquetas son texto libre (por ejemplo, \"Rescatado\", \"En Acogida\", \"Hoy\")."
+      "after": "— un arreglo simple, propio del sitio. Se escribe de la más antigua a la más reciente. No hay filtrado ni un vocabulario fijo de etapas; las etiquetas son texto libre (por ejemplo, \"Rescatado\", \"En Acogida\", \"Hoy\")."
     },
     "optionalFields": {
       "before": "Todos los campos excepto",
@@ -61,6 +66,7 @@
       "mid": "se renderiza como enlace del lado del cliente; cualquier otro abre en una pestaña nueva. Nunca use",
       "after": "para una ruta interna — siempre abre una pestaña nueva, así que el sitio se abriría a sí mismo en una segunda."
     },
+    "sortToggle": "`sortLabels` (el texto traducido de \"Más antiguo primero\" y \"Más reciente primero\") muestra un selector sobre la lista, solo cuando hay dos o más etapas. `defaultOrder` define con cuál empieza (por defecto, la más antigua), y al cambiarlo las etapas existentes se reordenan sin recargar ningún contenido incrustado. Para compartir un mismo orden entre varias líneas de tiempo de una página, pase `order` y `onOrderChange`.",
     "emptyState": {
       "before": "No muestra nada si",
       "after": "está vacío — no hay estado vacío de reemplazo."

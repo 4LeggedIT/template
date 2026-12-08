@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import JourneyTimeline, { type JourneyTimelineStage } from "@/components/patterns/JourneyTimeline";
@@ -146,5 +146,51 @@ describe("JourneyTimeline embedUrl", () => {
     render(<JourneyTimeline stages={embedStages} knownUnavailableEmbeds={new Set(["https://www.facebook.com/reel/1"])} />);
     expect(screen.queryByText("Rescued")).not.toBeInTheDocument();
     expect(screen.getByText("Today")).toBeInTheDocument();
+  });
+
+  describe("sort toggle", () => {
+    const sortLabels = { group: "Sort the journey", oldest: "Oldest first", newest: "Newest first" };
+    const headings = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+
+    it("shows no toggle unless sortLabels is passed", () => {
+      render(<JourneyTimeline stages={stages} />);
+      expect(screen.queryByRole("group")).not.toBeInTheDocument();
+    });
+
+    it("shows no toggle for a single stage", () => {
+      render(<JourneyTimeline stages={[stages[0]]} sortLabels={sortLabels} />);
+      expect(screen.queryByRole("group")).not.toBeInTheDocument();
+    });
+
+    it("starts oldest first and reverses on Newest first", () => {
+      render(<JourneyTimeline stages={stages} sortLabels={sortLabels} />);
+      expect(headings()).toEqual(["Rescued", "Today"]);
+      expect(screen.getByRole("button", { name: "Oldest first" })).toHaveAttribute("aria-pressed", "true");
+
+      fireEvent.click(screen.getByRole("button", { name: "Newest first" }));
+      expect(headings()).toEqual(["Today", "Rescued"]);
+      expect(screen.getByRole("button", { name: "Newest first" })).toHaveAttribute("aria-pressed", "true");
+
+      fireEvent.click(screen.getByRole("button", { name: "Oldest first" }));
+      expect(headings()).toEqual(["Rescued", "Today"]);
+    });
+
+    it("honours defaultOrder and a controlled order, and reports changes", () => {
+      const seen: string[] = [];
+      const { rerender } = render(<JourneyTimeline stages={stages} sortLabels={sortLabels} defaultOrder="newest" />);
+      expect(headings()).toEqual(["Today", "Rescued"]);
+
+      rerender(<JourneyTimeline stages={stages} sortLabels={sortLabels} order="oldest" onOrderChange={(o) => seen.push(o)} />);
+      expect(headings()).toEqual(["Rescued", "Today"]);
+      fireEvent.click(screen.getByRole("button", { name: "Newest first" }));
+      expect(seen).toEqual(["newest"]);
+      // controlled: the parent has not changed `order`, so the list does not move
+      expect(headings()).toEqual(["Rescued", "Today"]);
+    });
+
+    it("reverses a timeline that has no toggle when given order", () => {
+      render(<JourneyTimeline stages={stages} order="newest" />);
+      expect(headings()).toEqual(["Today", "Rescued"]);
+    });
   });
 });

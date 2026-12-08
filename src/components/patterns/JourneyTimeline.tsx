@@ -33,6 +33,16 @@ export type JourneyTimelineStage = {
 };
 
 
+export type JourneyTimelineOrder = "oldest" | "newest";
+
+/** Localized text of the sort toggle. Passing it is what turns the toggle on. */
+export type JourneyTimelineSortLabels = {
+  /** Accessible name of the two-button group, e.g. "Sort the journey". */
+  group: string;
+  oldest: string;
+  newest: string;
+};
+
 type JourneyTimelineProps = {
   stages: JourneyTimelineStage[];
   className?: string;
@@ -41,19 +51,70 @@ type JourneyTimelineProps = {
   knownUnavailableEmbeds?: ReadonlySet<string>;
   /** Localized text of the link under an embedded post; defaults to the English "View original post". */
   embedLinkLabel?: string;
+  /** Stage order. `stages` is written oldest first; `"newest"` shows it reversed. Omit it and the timeline keeps its
+   * own state (starting at `defaultOrder`); pass it, with `onOrderChange`, to share one order across several timelines. */
+  order?: JourneyTimelineOrder;
+  defaultOrder?: JourneyTimelineOrder;
+  onOrderChange?: (order: JourneyTimelineOrder) => void;
+  /** When set, a "Oldest first / Newest first" toggle shows above the list (only with two or more stages). */
+  sortLabels?: JourneyTimelineSortLabels;
 };
 
-const JourneyTimeline = ({ stages, className, knownUnavailableEmbeds, embedLinkLabel }: JourneyTimelineProps) => {
+const JourneyTimeline = ({
+  stages,
+  className,
+  knownUnavailableEmbeds,
+  embedLinkLabel,
+  order,
+  defaultOrder = "oldest",
+  onOrderChange,
+  sortLabels,
+}: JourneyTimelineProps) => {
+  const [ownOrder, setOwnOrder] = useState<JourneyTimelineOrder>(defaultOrder);
   if (!stages.length) return null;
 
+  const current = order ?? ownOrder;
+  const change = (next: JourneyTimelineOrder) => {
+    setOwnOrder(next);
+    onOrderChange?.(next);
+  };
+  // Keyed by the stage's position in the written (oldest-first) array, so flipping the order moves the
+  // existing embeds instead of remounting and reloading each one.
+  const entries = stages.map((stage, index) => ({ stage, index }));
+  if (current === "newest") entries.reverse();
+
   return (
-    <ol className={cn("relative space-y-8 border-l border-border pl-8", className)}>
-      {stages.map((stage, index) => (
-        <Stage key={`${stage.label}-${index}`} stage={stage} knownUnavailableEmbeds={knownUnavailableEmbeds} embedLinkLabel={embedLinkLabel} />
-      ))}
-    </ol>
+    <>
+      {sortLabels && stages.length > 1 ? <JourneyOrderToggle order={current} onOrderChange={change} labels={sortLabels} /> : null}
+      <ol className={cn("relative space-y-8 border-l border-border pl-8", className)}>
+        {entries.map(({ stage, index }) => (
+          <Stage key={`${stage.label}-${index}`} stage={stage} knownUnavailableEmbeds={knownUnavailableEmbeds} embedLinkLabel={embedLinkLabel} />
+        ))}
+      </ol>
+    </>
   );
 };
+
+/** The "Oldest first / Newest first" switch on its own, for a page that shares one `order` across several timelines
+ * and wants a single toggle in a fixed place (see `order` on JourneyTimeline). */
+export const JourneyOrderToggle = ({ order, onOrderChange, labels, className }: { order: JourneyTimelineOrder; onOrderChange: (order: JourneyTimelineOrder) => void; labels: JourneyTimelineSortLabels; className?: string }) => (
+  <div role="group" aria-label={labels.group} className={cn("mb-6 inline-flex rounded-full border border-border bg-card p-0.5 text-sm", className)}>
+    {(["oldest", "newest"] as const).map((value) => (
+      <button
+        key={value}
+        type="button"
+        aria-pressed={order === value}
+        onClick={() => onOrderChange(value)}
+        className={cn(
+          "rounded-full px-3 py-1 font-medium transition-colors",
+          order === value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+        )}
+      >
+        {labels[value]}
+      </button>
+    ))}
+  </div>
+);
 
 const Stage = ({ stage, knownUnavailableEmbeds, embedLinkLabel }: { stage: JourneyTimelineStage; knownUnavailableEmbeds?: ReadonlySet<string>; embedLinkLabel?: string }) => {
   const [dropped, setDropped] = useState(false);
