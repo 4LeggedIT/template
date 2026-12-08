@@ -39,6 +39,8 @@ type UsePetApplyModalOptions = {
   /** Override the default PawPlacer embed derivation. Return null to let the link open normally. */
   embedUrlFor?: (pet: PetCardItem) => string | null;
   labels?: { openInNewTab?: string; fallbackLink?: string; formDescription?: string };
+  /** true to skip the pop-up: the pet's apply link opens the PawPlacer page in a new tab. */
+  newTabOnly?: boolean;
 };
 
 /**
@@ -46,17 +48,18 @@ type UsePetApplyModalOptions = {
  * Pass `onApply` to `AdoptablePetsSection` / `PetCard` / `PetProfileSection` and render `modal` once.
  * Plain left-clicks open the modal; modified clicks and non-embeddable URLs keep the normal link.
  */
-export const usePetApplyModal = ({ title, embedUrlFor, labels }: UsePetApplyModalOptions) => {
+export const usePetApplyModal = ({ title, embedUrlFor, labels, newTabOnly = false }: UsePetApplyModalOptions) => {
   const [active, setActive] = useState<{ embedUrl: string; pageUrl: string } | null>(null);
 
   const onApply = useCallback(
     (pet: PetCardItem): boolean => {
+      if (newTabOnly) return false;
       const embedUrl = embedUrlFor ? embedUrlFor(pet) : pawPlacerEmbedUrl(pet.applyUrl);
       if (!embedUrl || !pet.applyUrl) return false;
       setActive({ embedUrl, pageUrl: pet.applyUrl });
       return true;
     },
-    [embedUrlFor],
+    [embedUrlFor, newTabOnly],
   );
 
   useEffect(() => {

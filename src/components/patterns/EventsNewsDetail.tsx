@@ -177,7 +177,7 @@ const EventsNewsDetail = ({
   // Signing up for an event that already happened makes no sense, so the button goes away with the rest.
   const registration =
     registrationUrl && !isPastEvent
-      ? { url: registrationUrl, label: entry.kind === "event" ? entry.registrationLabel : undefined, formTitle: `${entry.title} Registration` }
+      ? { url: registrationUrl, label: entry.kind === "event" ? entry.registrationLabel : undefined, formTitle: `${entry.title} Registration`, newTabOnly: entry.kind === "event" ? entry.registrationNewTabOnly : undefined }
       : undefined;
   const moreInfoUrl = isEvent ? entry.moreInfoUrl?.trim() : null;
   const contentBlocks = entry.contentBlocks?.length
@@ -216,6 +216,7 @@ const EventsNewsDetail = ({
           <FormEmbedModal
             formUrl={registration.url}
             title={registration.formTitle ?? entry.title}
+            newTabOnly={registration.newTabOnly}
             labels={{ openInNewTab: resolvedLabels.openInNewTab }}
           >
             <>

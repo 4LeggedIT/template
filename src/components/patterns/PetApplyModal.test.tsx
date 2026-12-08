@@ -8,8 +8,8 @@ import { APPLICATION_CLOSE_MESSAGE } from "@/lib/application-messages";
 const applyUrl = "https://www.pawplacer.com/adopter/ORG?petId=PET1";
 const pet: PetCardItem = { id: "p1", name: "Willow", imageSrc: "/w.jpg", applyUrl };
 
-const Harness = ({ url = applyUrl }: { url?: string }) => {
-  const { onApply, modal } = usePetApplyModal({ title: "Adoption application" });
+const Harness = ({ url = applyUrl, newTabOnly = false }: { url?: string; newTabOnly?: boolean }) => {
+  const { onApply, modal } = usePetApplyModal({ title: "Adoption application", newTabOnly });
   return (
     <MemoryRouter>
       <PetCard pet={{ ...pet, applyUrl: url }} variant="adoptable" onApply={onApply} />
@@ -54,6 +54,12 @@ describe("usePetApplyModal", () => {
     expect(screen.queryByTitle("Adoption application")).toBeNull();
     unmount();
     render(<Harness url="https://example.org/adopt/1" />);
+    expect(fireEvent.click(screen.getByRole("link", { name: "Apply to adopt" }))).toBe(true);
+    expect(screen.queryByTitle("Adoption application")).toBeNull();
+  });
+
+  it("follows the normal link, with no pop-up, when newTabOnly is set", () => {
+    render(<Harness newTabOnly />);
     expect(fireEvent.click(screen.getByRole("link", { name: "Apply to adopt" }))).toBe(true);
     expect(screen.queryByTitle("Adoption application")).toBeNull();
   });

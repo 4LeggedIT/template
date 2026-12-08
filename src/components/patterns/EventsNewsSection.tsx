@@ -177,6 +177,8 @@ export type EventsNewsEventEntry = EventsNewsBaseEntry & {
   registrationUrl?: string;
   /** Per-event text for the registration button, e.g. "Get tickets" for a paid event. Falls back to `labels.register`. */
   registrationLabel?: string;
+  /** true to open the registration form in a new tab instead of the pop-up (for a form that does not work when framed). */
+  registrationNewTabOnly?: boolean;
   moreInfoUrl?: string;
   /** Per-event text for the More info button, e.g. "Shop the fundraiser". Falls back to `labels.moreInfo`. */
   moreInfoLabel?: string;
@@ -472,6 +474,7 @@ const renderEntryCard = (
             <FormEmbedModal
               formUrl={registrationUrl}
               title={`${entry.title} Registration`}
+              newTabOnly={entry.registrationNewTabOnly}
               asButton={false}
               triggerClassName="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
             >
@@ -509,6 +512,7 @@ const renderEntryCard = (
                       url: registrationUrl,
                       label: entry.registrationLabel,
                       formTitle: `${entry.title} Registration`,
+                      newTabOnly: entry.registrationNewTabOnly,
                     }
                   : undefined
               }

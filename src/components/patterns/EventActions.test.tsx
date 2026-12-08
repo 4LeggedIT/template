@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import EventActions from "@/components/patterns/EventActions";
 
@@ -48,6 +48,20 @@ describe("EventActions", () => {
 
     rerender(<EventActions {...base} channels={[...base.channels]} labels={{ shareSection: "" }} />);
     expect(screen.queryByText("Share this event")).not.toBeInTheDocument();
+  });
+
+  it("opens registration in a new tab instead of the pop-up when registration.newTabOnly is set", () => {
+    render(
+      <EventActions
+        {...base}
+        channels={[...base.channels]}
+        registration={{ url: "https://form.example.org/register", label: "Register", newTabOnly: true }}
+      />,
+    );
+    const link = screen.getByRole("link", { name: "Register" });
+    expect(link).toHaveAttribute("target", "_blank");
+    fireEvent.click(link);
+    expect(screen.queryByTitle("Paint Night")).not.toBeInTheDocument();
   });
 
   it("renders no registration button without a registration prop", () => {

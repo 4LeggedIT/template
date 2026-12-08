@@ -31,6 +31,7 @@
       "`triggerVariant`/`triggerSize` (ambos predeterminados a `\"default\"`) controlan el estilo del botón cuando se usa `asButton`.",
       "Texto auxiliar estándar: `¿Tiene problemas? Abra la solicitud en una pestaña nueva`",
       "`newTabUrl` (opcional) es la dirección que abren el disparador, el enlace de respaldo y \"Abrir en pestaña nueva\", para proveedores cuya página completa no se puede mostrar en un marco; la ventana emergente sigue cargando `formUrl`.",
+      "Pase `newTabOnly` para omitir la ventana emergente: el disparador es entonces un enlace simple que abre el formulario en una pestaña nueva. Úselo para un formulario que no funciona dentro de un marco. Todo lo que abre un formulario en una ventana emergente (`ApplicationFormButton`, el registro de eventos, `usePetApplyModal`) tiene la misma opción.",
       "Componente: `template/src/components/patterns/FormEmbedModal.tsx`"
     ]
   }

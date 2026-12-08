@@ -31,6 +31,7 @@
       "`triggerVariant`/`triggerSize` (both default `\"default\"`) control button styling when `asButton` is used.",
       "Standard helper text: `Having trouble? Open the application in a new tab`",
       "`newTabUrl` (optional) is the address the trigger, the fallback link and \"Open in new tab\" open, for providers whose full page cannot be framed; the pop-up itself keeps loading `formUrl`.",
+      "Pass `newTabOnly` to skip the pop-up: the trigger is then a plain link that opens the form in a new tab. Use it for a form that does not work when framed. Everything that opens a form in a pop-up (`ApplicationFormButton`, event registration, `usePetApplyModal`) has the same opt-in.",
       "Component: `template/src/components/patterns/FormEmbedModal.tsx`"
     ]
   }

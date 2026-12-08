@@ -31,6 +31,8 @@ export type EventActionsRegistration = {
   label?: string;
   /** Modal heading. Falls back to the event title. */
   formTitle?: string;
+  /** true to skip the pop-up: the button opens `url` in a new tab. */
+  newTabOnly?: boolean;
 };
 
 /**
@@ -206,6 +208,7 @@ const EventActions = ({
             <FormEmbedModal
               formUrl={registrationUrl}
               title={registration?.formTitle ?? title}
+              newTabOnly={registration?.newTabOnly}
               labels={{ openInNewTab: openInNewTabLabel }}
             >
               <>
