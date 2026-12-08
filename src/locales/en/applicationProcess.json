@@ -42,6 +42,7 @@
       "The standard does not set the look. A site that already has its own step design passes `renderStep` and draws each step with its own markup; the pattern still supplies the text in the visitor's language and the step's links.",
       "A journey with no form, or with a placeholder address, gets no confirmation page, no route and no redirect address. Its steps still show on the process page.",
       "A form that needs a Google account to submit is marked as such in its journey. Its button then opens the form in a new tab instead of the pop-up, because Google does not allow signing in inside a frame. Google Forms cannot redirect after submit, so link to the confirmation page from the form's own confirmation message.",
+      "A form can be marked to always open in a new tab. Its button is then a plain link to the form's full page and the pop-up is never used. Use it for a form that does not work when framed.",
       "Confirmation pages live at /received/<journey>. Keep them out of the menu and the sitemap, mark them noindex, and include them when the site is built.",
       "Set each form's \"Redirect after submit\" at the form provider to the full confirmation address: the site address followed by /received/<journey>.",
       "The site's layout hides the header and footer when a confirmation page is shown inside the pop-up. The page then shows a short version with a Close button.",

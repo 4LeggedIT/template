@@ -49,4 +49,13 @@ describe("ApplicationFormButton", () => {
     fireEvent.click(screen.getByRole("link", { name: "Apply now" }));
     expect(screen.queryByTitle("Example Application")).not.toBeInTheDocument();
   });
+
+  it("opens a form marked newTabOnly in a new tab instead of the pop-up", () => {
+    render(<ApplicationFormButton form={{ ...form, newTabOnly: true }} />);
+    const link = screen.getByRole("link", { name: "Apply now" });
+    expect(link).toHaveAttribute("href", "https://example.org/apply");
+    expect(link).toHaveAttribute("target", "_blank");
+    fireEvent.click(link);
+    expect(screen.queryByTitle("Example Application")).not.toBeInTheDocument();
+  });
 });

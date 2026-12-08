@@ -41,6 +41,8 @@ type FormEmbedModalProps = {
   isOpen?: boolean;
   onClose?: () => void;
   requiresGoogleAccount?: boolean;
+  /** true to skip the modal: the trigger is a plain new-tab link to the provider's full page. */
+  newTabOnly?: boolean;
   labels?: {
     openInNewTab?: string;
     fallbackLink?: string;
@@ -66,6 +68,7 @@ const FormEmbedModal = ({
   isOpen,
   onClose,
   requiresGoogleAccount = false,
+  newTabOnly = false,
   labels = {},
 }: FormEmbedModalProps) => {
   const {
@@ -101,7 +104,7 @@ const FormEmbedModal = ({
     // Google refuses to complete sign-in inside a third-party iframe (an anti-phishing
     // restriction on accounts.google.com, not something CSP/cookie settings can fix), so a
     // form that requires a Google account must open as a normal new-tab link, never the modal.
-    if (requiresGoogleAccount) return;
+    if (requiresGoogleAccount || newTabOnly) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     setOpen(true);
