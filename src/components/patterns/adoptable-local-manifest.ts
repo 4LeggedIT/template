@@ -28,7 +28,7 @@ export type LocalAdoptableManifestItem = {
   goodWithDogs?: boolean;
   goodWithKids?: boolean;
   goodWithCats?: boolean;
-  /** Comma-separated extra Good with / Bad with labels (House trained, Families, ...). Shown on the profile only. */
+  /** Comma-separated extra Good with / Bad with labels (House trained, Families, ...). Shown on the card and the profile. */
   goodWithOther?: string;
   badWithOther?: string;
   /** Comma-separated PawPlacer Special needs and Tags labels. Shown on the profile only. */

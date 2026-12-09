@@ -31,7 +31,7 @@ The PawPlacer adapter reads each pet's **Alternative Names** (API `alternative_n
 
 The adapter also reads each pet's **Coat length** (API `coat_length`: short, medium, long, wire, hairless, curly) into `coatLength` as a label ("Short coat", or "Hairless"); a pet with none gets no field. The card shows it as a chip and the profile as a "Coat" row. Petfinder requires a coat length for every dog, so a PawPlacer account that publishes there has it set on every pet.
 
-The adapter also carries every PawPlacer **Good with** and **Bad with** value beyond dogs, kids and cats (House Trained, Families, First-Time Owners, ...) as `goodWithOther` / `badWithOther`, plus **Special needs** and **Tags**, as comma-separated labels. They show on the pet profile only. An unknown value PawPlacer adds later is split into words and shown. Internal fields (adopter, microchip, vet, intake dates, notes, custom fields) are never written.
+The adapter also carries every PawPlacer **Good with** and **Bad with** value beyond dogs, kids and cats (House Trained, Families, First-Time Owners, ...) as `goodWithOther` / `badWithOther`, plus **Special needs** and **Tags**, as comma-separated labels. Good with and Bad with values show on the card and the profile; Special needs and Tags on the profile only. An unknown value PawPlacer adds later is split into words and shown. Internal fields (adopter, microchip, vet, intake dates, notes, custom fields) are never written.
 
 ## Profile pages
 

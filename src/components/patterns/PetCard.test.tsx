@@ -49,6 +49,15 @@ describe("PetCard adoptable variant", () => {
     expect(screen.queryByText("Bad with:")).not.toBeInTheDocument();
   });
 
+  it("adds the extra Good with and Bad with values (goodWithOther, badWithOther) to those rows", () => {
+    render(<PetCard pet={{ ...pet, goodWithDogs: true, goodWithOther: "House trained, Families", badWithOther: "Other pets" }} variant="adoptable" />);
+    expect(screen.getByText("Dogs")).toBeInTheDocument();
+    expect(screen.getByText("House trained")).toBeInTheDocument();
+    expect(screen.getByText("Families")).toBeInTheDocument();
+    expect(screen.getByText("Bad with:")).toBeInTheDocument();
+    expect(screen.getByText("Other pets")).toBeInTheDocument();
+  });
+
   it("offers View profile and Read full bio only when a profile link is given", () => {
     const { rerender } = render(
       <MemoryRouter>
