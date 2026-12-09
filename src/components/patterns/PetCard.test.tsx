@@ -23,12 +23,12 @@ describe("PetCard adoptable variant", () => {
     expect(screen.getByRole("heading", { level: 5, name: "Nora" })).toBeInTheDocument();
   });
 
-  it("shows the alias in small type only when showAlias is on", () => {
+  it("shows the alias in small type by default and hides it with showAlias={false}", () => {
     const { rerender } = render(<PetCard pet={{ ...pet, alias: "Nonny" }} variant="adoptable" />);
-    expect(screen.queryByText("(Nonny)")).not.toBeInTheDocument();
-    rerender(<PetCard pet={{ ...pet, alias: "Nonny" }} variant="adoptable" showAlias />);
     expect(screen.getByText("(Nonny)")).toHaveClass("text-sm", "text-muted-foreground");
     expect(screen.getByRole("heading", { level: 5 })).toHaveTextContent("Nora(Nonny)");
+    rerender(<PetCard pet={{ ...pet, alias: "Nonny" }} variant="adoptable" showAlias={false} />);
+    expect(screen.queryByText("(Nonny)")).not.toBeInTheDocument();
   });
 
   it("shows Temperament, Good with and Bad with as labelled pill rows, and skips empty rows", () => {

@@ -64,13 +64,13 @@ type PetProfileSectionProps = {
   labels?: PetProfileLabels;
   /** Shows the pet's adoption fee (`adoptionFeeLabel`) in the details grid. Default true; pass false to leave it off this site. */
   showAdoptionFee?: boolean;
-  /** Shows the pet's alias (other name) in small type after the name. Off by default. */
+  /** Shows the pet's alias (other name) in small type after the name. On by default; pass `false` to hide it. */
   showAlias?: boolean;
   /** Called on a plain left-click of the apply button. Return false to follow the link as usual; otherwise the click is handled (for example a modal opens). */
   onApply?: (pet: PetCardItem) => boolean | void;
 };
 
-const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onApply, showAdoptionFee = true, showAlias = false }: PetProfileSectionProps) => {
+const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onApply, showAdoptionFee = true, showAlias = true }: PetProfileSectionProps) => {
   const {
     back = "Back to all pets",
     age: ageLabelText = "Age",

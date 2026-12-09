@@ -108,7 +108,7 @@ type PetCardProps = {
    * yourself (for example open a modal); return false to follow the link as usual.
    */
   onApply?: (pet: PetCardItem) => boolean | void;
-  /** Shows the pet's alias (other name) in small type after the name, for example "Echo (Econo)". Off by default. */
+  /** Shows the pet's alias (other name) in small type after the name, for example "Echo (Econo)". On by default; pass `false` to hide it. */
   showAlias?: boolean;
 };
 
@@ -137,7 +137,7 @@ const PetCard = ({
   defaultExpiryMonths = 3,
   labels = {},
   onApply,
-  showAlias = false,
+  showAlias = true,
 }: PetCardProps) => {
   const {
     featured: featuredLabel = "Featured",

@@ -59,7 +59,7 @@ type AdoptablePetsSectionProps = {
   labels?: AdoptablePetsSectionLabels;
   /** Passed to each local pet card's "Apply to adopt" link (see `usePetApplyModal`). Return false to follow the link. */
   onApply?: (pet: AdoptablePetLocalItem) => boolean | void;
-  /** Shows each pet's alias in small type after its name, for example "Echo (Econo)". Off by default. */
+  /** Shows each pet's alias in small type after its name, for example "Echo (Econo)". On by default; pass `false` to hide it. */
   showAlias?: boolean;
   petfinder?: {
     organizationIds: string[];
@@ -191,7 +191,7 @@ const AdoptablePetsSection = ({
   defaultExpiryMonths = 3,
   labels = {},
   onApply,
-  showAlias = false,
+  showAlias = true,
   petfinder,
   adoptAPet,
   getBuddy,

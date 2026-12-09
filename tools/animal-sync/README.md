@@ -26,7 +26,7 @@ Visible by default. To leave it off a site, set either or both of:
 
 ## Alias (alternative names)
 
-The PawPlacer adapter reads each pet's **Alternative Names** (API `alternative_names`) into `alias` in the generated list. It is carried in the data but not shown: pass `showAlias` to `AdoptablePetsSection` (or `PetCard` / `PetProfileSection`) and it appears in small muted type after the name, for example "Echo (Econo)". Search matches it either way. Off by default.
+The PawPlacer adapter reads each pet's **Alternative Names** (API `alternative_names`) into `alias` in the generated list. It is shown by default, in small muted type after the name, for example "Echo (Econo)". Keep one alias per dog (the nickname it goes by) in PawPlacer. To hide it, pass `showAlias={false}` to `AdoptablePetsSection` (or `PetCard` / `PetProfileSection`). Search matches it either way.
 
 ## Profile pages
 

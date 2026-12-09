@@ -19,7 +19,7 @@ const AdoptablePetsPawPlacerApiStandardPage = () => {
 
   const snippetExample = buildExampleSnippet({
     component: "AdoptablePetsSection",
-    props: { mode: "local", title, localFilters: true, showAlias: true, profilePath: "/examples/adoptable-pets", localPets: pawPlacerFeedExample, onApply: rawCode("onApply") },
+    props: { mode: "local", title, localFilters: true, profilePath: "/examples/adoptable-pets", localPets: pawPlacerFeedExample, onApply: rawCode("onApply") },
     imports: ['import { usePetApplyModal } from "@/components/patterns/PetApplyModal";'],
     beforeTag: ['const { onApply, modal } = usePetApplyModal({ title: "Adoption application" });', "{modal}"],
   });
@@ -45,7 +45,7 @@ const AdoptablePetsPawPlacerApiStandardPage = () => {
 
       <section className="container space-y-10 px-4 py-10">
         <ExampleBlock title={t("adoptablePetsPawPlacerApi:example.title")} description={t("adoptablePetsPawPlacerApi:example.description")}>
-          <AdoptablePetsSection mode="local" title={title} localFilters showAlias profilePath="/examples/adoptable-pets" localPets={pawPlacerFeedExample} onApply={onApply} />
+          <AdoptablePetsSection mode="local" title={title} localFilters profilePath="/examples/adoptable-pets" localPets={pawPlacerFeedExample} onApply={onApply} />
           {modal}
         </ExampleBlock>
 
