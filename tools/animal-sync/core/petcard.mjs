@@ -18,6 +18,7 @@ export function toPetCardItem(p, opts = {}) {
     slug: petSlug(p.name, p.sourceId),
     species: p.species,
     name: p.name,
+    alias: p.alias,
     imageSrc,
     images: p.images.length > 1 ? p.images : undefined,
     imageAlt: p.name,

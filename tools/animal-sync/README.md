@@ -24,6 +24,10 @@ Visible by default. To leave it off a site, set either or both of:
 - `"output": { "out": "...", "adoptionFee": false }` in `animal-sync.config.json`: the fee never reaches the generated list.
 - `<PetProfileSection showAdoptionFee={false} />`: the list keeps it, this page does not show it.
 
+## Alias (alternative names)
+
+The PawPlacer adapter reads each pet's **Alternative Names** (API `alternative_names`) into `alias` in the generated list. It is carried in the data but not shown: pass `showAlias` to `AdoptablePetsSection` (or `PetCard` / `PetProfileSection`) and it appears in small muted type after the name, for example "Echo (Econo)". Search matches it either way. Off by default.
+
 ## Profile pages
 
 Pass `profilePath="/adopt"` (any site path) to `AdoptablePetsSection` and each card links to `/adopt/<slug>`. Render that route with `PetProfileSection` (`findPetBySlug` in `src/lib/pet-profile.ts` looks the pet up), and list one prerender route per pet in the site's build config, the same way blog posts are listed:

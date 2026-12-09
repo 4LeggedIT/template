@@ -5,7 +5,7 @@
 // NormalizedPet: the one shape every adapter must produce. Providers never leak past this.
 export const REQUIRED = ["id", "source", "sourceId", "name", "species", "status", "images", "eligible"];
 
-/** @typedef {{id:string,source:string,sourceId:string,name:string,species:string,status:string,
+/** @typedef {{id:string,source:string,sourceId:string,name:string,alias?:string,species:string,status:string,
  *  eligible:boolean,ineligibleReason?:string,images:string[],breed:string[],color:string[],
  *  ageCategory?:string,sex?:string,size?:string,weight?:string,adoptionFee?:number,description?:string,temperament:string[],
  *  goodWith:{dogs?:boolean,kids?:boolean,cats?:boolean},spayed?:boolean,createdAt?:string,updatedAt?:string}} NormalizedPet */

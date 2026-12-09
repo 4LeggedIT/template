@@ -64,11 +64,13 @@ type PetProfileSectionProps = {
   labels?: PetProfileLabels;
   /** Shows the pet's adoption fee (`adoptionFeeLabel`) in the details grid. Default true; pass false to leave it off this site. */
   showAdoptionFee?: boolean;
+  /** Shows the pet's alias (other name) in small type after the name. Off by default. */
+  showAlias?: boolean;
   /** Called on a plain left-click of the apply button. Return false to follow the link as usual; otherwise the click is handled (for example a modal opens). */
   onApply?: (pet: PetCardItem) => boolean | void;
 };
 
-const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onApply, showAdoptionFee = true }: PetProfileSectionProps) => {
+const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onApply, showAdoptionFee = true, showAlias = false }: PetProfileSectionProps) => {
   const {
     back = "Back to all pets",
     age: ageLabelText = "Age",
@@ -122,7 +124,6 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
   }, [pet.id]);
 
   const name = pet.name ?? "";
-  const displayName = pet.alias ? `${name} (aka ${pet.alias})` : name;
   const breed = [pet.breed, pet.secondaryBreed].filter(Boolean).join(" / ");
   const currentImage = gallery[Math.min(active, gallery.length - 1)] ?? pet.imageSrc;
   const fit = pet.imageFit ?? "contain";
@@ -243,7 +244,7 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
         <div className="space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
-              <h1 className="text-3xl font-semibold tracking-tight">{displayName}</h1>
+              <h1 className="text-3xl font-semibold tracking-tight">{name}{showAlias && pet.alias ? <span className="ml-2 text-lg font-normal text-muted-foreground">({pet.alias})</span> : null}</h1>
               {breed ? <p className="text-muted-foreground">{breed}</p> : null}
             </div>
             <div className="flex items-center gap-2" aria-label={share}>

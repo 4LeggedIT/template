@@ -221,6 +221,12 @@ test("adoption fee: the pet's own fee becomes a $ label; blank, zero and junk sh
   assert.equal("adoptionFeeLabel" in card(""), false);
 });
 
+test("alias: Alternative Names reach the list as alias, blank is left out", () => {
+  assert.equal(toPetCardItem(pawplacer.normalize(fx, cfg).find((p) => p.name === "Willow")).alias, "Willie");
+  const blank = pawplacer.normalize({ pets: [{ ...fx.pets[0], alternative_names: "  " }] }, cfg)[0];
+  assert.equal("alias" in toPetCardItem(blank), false);
+});
+
 test("adoption fee: output.adoptionFee false leaves it out of the list", () => {
   assert.equal(toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], adoption_fee: "475" }] }, cfg)[0], { adoptionFee: false }).adoptionFeeLabel, undefined);
   const willow = pawplacer.normalize(fx, cfg).find((p) => p.name === "Willow");

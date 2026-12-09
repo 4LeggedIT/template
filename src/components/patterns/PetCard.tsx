@@ -108,6 +108,8 @@ type PetCardProps = {
    * yourself (for example open a modal); return false to follow the link as usual.
    */
   onApply?: (pet: PetCardItem) => boolean | void;
+  /** Shows the pet's alias (other name) in small type after the name, for example "Echo (Econo)". Off by default. */
+  showAlias?: boolean;
 };
 
 const toBooleanLabel = (label: string, value: boolean | undefined, yesLabel: string, noLabel: string) =>
@@ -135,6 +137,7 @@ const PetCard = ({
   defaultExpiryMonths = 3,
   labels = {},
   onApply,
+  showAlias = false,
 }: PetCardProps) => {
   const {
     featured: featuredLabel = "Featured",
@@ -167,7 +170,8 @@ const PetCard = ({
   } = labels;
 
   const ageLabel = resolvePetAgeLabel(pet);
-  const displayName = pet.name && pet.alias ? `${pet.name} (aka ${pet.alias})` : pet.name;
+  const aliasText = showAlias && pet.alias ? pet.alias : undefined;
+  const aliasNode = aliasText ? <span className="ml-1 text-sm font-normal text-muted-foreground">({aliasText})</span> : null;
   const imageObjectFit = (pet.imageFit ?? imageFit) === "contain" ? "object-contain bg-muted" : "object-cover";
   const gallery = pet.images?.filter(Boolean).length ? (pet.images?.filter(Boolean) as string[]) : [pet.imageSrc];
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -343,7 +347,7 @@ const PetCard = ({
             </div>
             <div className="flex flex-1 flex-col gap-3 p-5">
               <div className="space-y-1.5">
-                {displayName ? <h5 className="text-xl font-semibold leading-tight text-foreground">{displayName}</h5> : null}
+                {pet.name ? <h5 className="text-xl font-semibold leading-tight text-foreground">{pet.name}{aliasNode}</h5> : null}
                 {breedLine ? (
                   <p className="flex items-center gap-2 text-sm text-muted-foreground">
                     <PawPrint className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -469,7 +473,7 @@ const PetCard = ({
             </div>
             {hasPlacementMeta ? (
               <div className="space-y-1 p-3">
-                {displayName ? <p className="text-sm font-medium">{displayName}</p> : null}
+                {pet.name ? <p className="text-sm font-medium">{pet.name}{aliasNode}</p> : null}
                 {(pet.urgency || pet.statusLabel || isExpired) ? (
                   <p className="text-xs text-muted-foreground">
                     {[
