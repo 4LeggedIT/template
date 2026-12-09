@@ -255,3 +255,18 @@ test("good with / bad with: every PawPlacer value beyond dogs, kids and cats rea
   assert.equal("goodWithOther" in b, false);
   assert.equal("badWithOther" in b, false);
 });
+
+test("output.locale es: vocabulary labels come out in Spanish, unknown values stay in English, default is unchanged", () => {
+  const raw = { ...fx.pets[0], sex: "female", size: "medium", coat_length: "long", temperaments: ["affectionate", "brand_new"], good_with: ["houseTrained", "mysteryValue"] };
+  const pet = pawplacer.normalize({ pets: [raw] }, cfg)[0];
+  const es = toPetCardItem(pet, { locale: "es" });
+  assert.equal(es.gender, "Hembra");
+  assert.equal(es.size, "Mediano");
+  assert.equal(es.coatLength, "Pelo largo");
+  assert.equal(es.temperament, "cariñoso, brand_new");
+  assert.equal(es.goodWithOther, "Entrenado para la casa, Mystery value");
+  const en = toPetCardItem(pet);
+  assert.equal(en.gender, "Female");
+  assert.equal(en.coatLength, "Long coat");
+  assert.equal(en.goodWithOther, "House trained, Mystery value");
+});

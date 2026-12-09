@@ -21,6 +21,7 @@ The PawPlacer adapter reads each pet's own **Adoption Fee** (Pet profile > Adopt
 
 Visible by default. To leave it off a site, set either or both of:
 
+- `"output": { "out": "...", "locale": "es" }` writes the vocabulary in Spanish: age, sex, size, coat length, temperament, and every Good with / Bad with / Special needs / Tags value ("Entrenado para la casa"). A value with no Spanish entry stays in English, so nothing disappears. Names, breeds, colors and descriptions are the rescue's own text and are not translated.
 - `"output": { "out": "...", "adoptionFee": false }` in `animal-sync.config.json`: the fee never reaches the generated list.
 - `<PetProfileSection showAdoptionFee={false} />`: the list keeps it, this page does not show it.
 
