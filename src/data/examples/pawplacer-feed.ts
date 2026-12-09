@@ -23,11 +23,13 @@ type FeedDog = {
   temperament?: string;
   alias?: string;
   goodWith?: { dogs?: boolean; kids?: boolean; cats?: boolean };
+  goodWithOther?: string;
+  badWithOther?: string;
 };
 
 const feedDogs: FeedDog[] = [
-  { cast: "willow", breed: "Border Collie", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(0, 8), gender: "Female", size: "Medium", color: "Black, White", weightLabel: "45 lbs", coatLength: "Medium coat", adoptionFeeLabel: "$475", description: "Quick learner who loves a puzzle toy.", postedDaysAgo: 9, temperament: "affectionate, curious, playful, smart, social", goodWith: { dogs: true, kids: true } },
-  { cast: "buster", breed: "Boxer", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(4), gender: "Male", size: "Large", color: "Brown / Chocolate, White", weightLabel: "62 lbs", coatLength: "Short coat", adoptionFeeLabel: "$375", description: "Goofy, loyal, and always up for a walk.", postedDaysAgo: 30, alias: "Buzz", goodWith: { kids: true } },
+  { cast: "willow", breed: "Border Collie", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(0, 8), gender: "Female", size: "Medium", color: "Black, White", weightLabel: "45 lbs", coatLength: "Medium coat", adoptionFeeLabel: "$475", description: "Quick learner who loves a puzzle toy.", postedDaysAgo: 9, temperament: "affectionate, curious, playful, smart, social", goodWith: { dogs: true, kids: true }, goodWithOther: "House trained, Families" },
+  { cast: "buster", breed: "Boxer", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(4), gender: "Male", size: "Large", color: "Brown / Chocolate, White", weightLabel: "62 lbs", coatLength: "Short coat", adoptionFeeLabel: "$375", description: "Goofy, loyal, and always up for a walk.", postedDaysAgo: 30, alias: "Buzz", goodWith: { kids: true }, badWithOther: "Other pets" },
   { cast: "juniper", breed: "Labrador Retriever", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(2), gender: "Female", size: "Medium", color: "Yellow / Tan / Blond / Fawn", weightLabel: "55 lbs", coatLength: "Short coat", adoptionFeeLabel: "$375", postedDaysAgo: 60, goodWith: { dogs: true, cats: true } },
   { cast: "atlas", breed: "Great Pyrenees", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(3), gender: "Male", size: "Large", color: "White", weightLabel: "95 lbs", coatLength: "Long coat", description: "A gentle giant who loves quiet evenings.", postedDaysAgo: 90, alias: "Big A", temperament: "gentle, calm, protective, loyal", goodWith: { dogs: true, kids: true, cats: true } },
 ];
@@ -58,6 +60,8 @@ export const pawPlacerFeedExample: AdoptablePetLocalItem[] = feedDogs.map((dog) 
     goodWithDogs: dog.goodWith?.dogs,
     goodWithKids: dog.goodWith?.kids,
     goodWithCats: dog.goodWith?.cats,
+    goodWithOther: dog.goodWithOther,
+    badWithOther: dog.badWithOther,
     postedAt: daysAgoISO(dog.postedDaysAgo),
     applyUrl: `https://example.org/adopt/${member.id}`,
   };
