@@ -34,6 +34,7 @@ export type LocalAdoptableManifestItem = {
   featured?: boolean;
   color?: string;
   weightLabel?: string;
+  coatLength?: string;
   isSpayedNeutered?: boolean;
   isVaccinated?: boolean;
   isMicrochipped?: boolean;
@@ -91,6 +92,7 @@ export const mapLocalAdoptableManifest = (
         featured: item.featured,
         color: item.color,
         weightLabel: item.weightLabel,
+        coatLength: item.coatLength,
         isSpayedNeutered: item.isSpayedNeutered,
         isVaccinated: item.isVaccinated,
         isMicrochipped: item.isMicrochipped,

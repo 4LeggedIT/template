@@ -31,6 +31,11 @@ describe("PetCard adoptable variant", () => {
     expect(screen.queryByText("(Nonny)")).not.toBeInTheDocument();
   });
 
+  it("shows the coat length beside size and color", () => {
+    render(<PetCard pet={{ ...pet, size: "Medium", coatLength: "Short coat" }} variant="adoptable" />);
+    expect(screen.getByText("Short coat")).toBeInTheDocument();
+  });
+
   it("shows Temperament, Good with and Bad with as labelled pill rows, and skips empty rows", () => {
     const { rerender } = render(
       <PetCard pet={{ ...pet, temperament: "social, playful", goodWithDogs: true, goodWithCats: false }} variant="adoptable" />,

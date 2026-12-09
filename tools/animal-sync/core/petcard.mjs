@@ -4,7 +4,7 @@
 // Change it there, then sync it to every site.
 // NormalizedPet -> PetCardItem (templates-sources/patterns/PetCard.tsx), for AdoptablePetsSection mode="local".
 import { petSlug } from "./slug.mjs";
-import { ageLabel, sexLabel, sizeLabel } from "./vocab.mjs";
+import { ageLabel, coatLabel, sexLabel, sizeLabel } from "./vocab.mjs";
 const drop = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== "" && !(Array.isArray(v) && !v.length)));
 
 /** "$475", or "$475.50" when the fee has cents. */
@@ -31,6 +31,7 @@ export function toPetCardItem(p, opts = {}) {
     applyUrl: p.applyUrl,
     gender: sexLabel(p.sex),
     size: sizeLabel(p.size),
+    coatLength: coatLabel(p.coatLength),
     color: p.color.join(", "),
     weightLabel: p.weight,
     adoptionFeeLabel: opts.adoptionFee === false ? undefined : feeLabel(p.adoptionFee),

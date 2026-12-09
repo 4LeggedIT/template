@@ -47,6 +47,12 @@ describe("PetProfileSection", () => {
     expect(screen.queryByRole("link", { name: "Apply to adopt" })).not.toBeInTheDocument();
   });
 
+  it("shows the coat length as its own stat and leaves it out when blank", () => {
+    renderProfile({ coatLength: "Short coat" });
+    expect(screen.getByText("Coat")).toBeInTheDocument();
+    expect(screen.getByText("Short coat")).toBeInTheDocument();
+  });
+
   it("shows the adoption fee by default and leaves it off when showAdoptionFee is false", () => {
     const { unmount } = renderProfile({ adoptionFeeLabel: "$475" });
     expect(screen.getByText("Adoption fee")).toBeInTheDocument();

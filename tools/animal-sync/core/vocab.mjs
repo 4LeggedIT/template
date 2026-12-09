@@ -9,3 +9,5 @@ export const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 export const ageLabel = (c) => (c ? AGE_LABELS[c] ?? cap(c) : undefined);
 export const sexLabel = (s) => SEX_LABELS[s];
 export const sizeLabel = (s) => (s ? cap(s) : undefined);
+// PawPlacer/Petfinder coat lengths: short, medium, long, wire, hairless, curly. "Hairless" stands alone; the rest read as "<x> coat".
+export const coatLabel = (c) => (c ? (c === "hairless" ? "Hairless" : `${cap(c)} coat`) : undefined);

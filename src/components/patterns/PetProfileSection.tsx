@@ -5,7 +5,7 @@
  * Change it there, then sync it to every site.
  */
 import { useEffect, useState } from "react";
-import { ArrowLeft, Calendar, Check, CircleDollarSign, Link2, Mail, Palette, PawPrint, Ruler, Scale } from "lucide-react";
+import { ArrowLeft, Calendar, Check, CircleDollarSign, Link2, Mail, Palette, PawPrint, Ruler, Scale, Scissors } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ContentLink from "@/components/patterns/ContentLink";
 import type { PetCardItem } from "@/components/patterns/PetCard";
@@ -20,6 +20,7 @@ export type PetProfileLabels = {
   sex?: string;
   size?: string;
   weight?: string;
+  coat?: string;
   adoptionFee?: string;
   color?: string;
   about?: string;
@@ -82,6 +83,7 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
     sex: sexLabelText = "Sex",
     size: sizeLabelText = "Size",
     weight: weightLabelText = "Weight",
+    coat: coatLabelText = "Coat",
     adoptionFee: adoptionFeeLabelText = "Adoption fee",
     color: colorLabelText = "Color",
     about = "About",
@@ -137,6 +139,7 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
     { icon: PawPrint, label: sexLabelText, value: pet.gender },
     { icon: Ruler, label: sizeLabelText, value: pet.size },
     { icon: Scale, label: weightLabelText, value: pet.weightLabel },
+    { icon: Scissors, label: coatLabelText, value: pet.coatLength },
     { icon: CircleDollarSign, label: adoptionFeeLabelText, value: showAdoptionFee ? pet.adoptionFeeLabel : undefined },
     { icon: Palette, label: colorLabelText, value: pet.color },
   ].filter((stat): stat is typeof stat & { value: string } => Boolean(stat.value));

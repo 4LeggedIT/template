@@ -16,6 +16,7 @@ type FeedDog = {
   size: string;
   color: string;
   weightLabel: string;
+  coatLength?: string;
   adoptionFeeLabel?: string;
   description?: string;
   postedDaysAgo: number;
@@ -25,10 +26,10 @@ type FeedDog = {
 };
 
 const feedDogs: FeedDog[] = [
-  { cast: "willow", breed: "Border Collie", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(0, 8), gender: "Female", size: "Medium", color: "Black, White", weightLabel: "45 lbs", adoptionFeeLabel: "$475", description: "Quick learner who loves a puzzle toy.", postedDaysAgo: 9, temperament: "affectionate, curious, playful, smart, social", goodWith: { dogs: true, kids: true } },
-  { cast: "buster", breed: "Boxer", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(4), gender: "Male", size: "Large", color: "Brown / Chocolate, White", weightLabel: "62 lbs", adoptionFeeLabel: "$375", description: "Goofy, loyal, and always up for a walk.", postedDaysAgo: 30, alias: "Buzz", goodWith: { kids: true } },
-  { cast: "juniper", breed: "Labrador Retriever", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(2), gender: "Female", size: "Medium", color: "Yellow / Tan / Blond / Fawn", weightLabel: "55 lbs", adoptionFeeLabel: "$375", postedDaysAgo: 60, goodWith: { dogs: true, cats: true } },
-  { cast: "atlas", breed: "Great Pyrenees", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(3), gender: "Male", size: "Large", color: "White", weightLabel: "95 lbs", description: "A gentle giant who loves quiet evenings.", postedDaysAgo: 90, alias: "Big A", temperament: "gentle, calm, protective, loyal", goodWith: { dogs: true, kids: true, cats: true } },
+  { cast: "willow", breed: "Border Collie", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(0, 8), gender: "Female", size: "Medium", color: "Black, White", weightLabel: "45 lbs", coatLength: "Medium coat", adoptionFeeLabel: "$475", description: "Quick learner who loves a puzzle toy.", postedDaysAgo: 9, temperament: "affectionate, curious, playful, smart, social", goodWith: { dogs: true, kids: true } },
+  { cast: "buster", breed: "Boxer", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(4), gender: "Male", size: "Large", color: "Brown / Chocolate, White", weightLabel: "62 lbs", coatLength: "Short coat", adoptionFeeLabel: "$375", description: "Goofy, loyal, and always up for a walk.", postedDaysAgo: 30, alias: "Buzz", goodWith: { kids: true } },
+  { cast: "juniper", breed: "Labrador Retriever", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(2), gender: "Female", size: "Medium", color: "Yellow / Tan / Blond / Fawn", weightLabel: "55 lbs", coatLength: "Short coat", adoptionFeeLabel: "$375", postedDaysAgo: 60, goodWith: { dogs: true, cats: true } },
+  { cast: "atlas", breed: "Great Pyrenees", secondaryBreed: "Mixed Breed", birthDate: yearsAgoISO(3), gender: "Male", size: "Large", color: "White", weightLabel: "95 lbs", coatLength: "Long coat", description: "A gentle giant who loves quiet evenings.", postedDaysAgo: 90, alias: "Big A", temperament: "gentle, calm, protective, loyal", goodWith: { dogs: true, kids: true, cats: true } },
 ];
 
 export const pawPlacerFeedExample: AdoptablePetLocalItem[] = feedDogs.map((dog) => {
@@ -48,6 +49,7 @@ export const pawPlacerFeedExample: AdoptablePetLocalItem[] = feedDogs.map((dog) 
     size: dog.size,
     color: dog.color,
     weightLabel: dog.weightLabel,
+    coatLength: dog.coatLength,
     adoptionFeeLabel: dog.adoptionFeeLabel,
     description: dog.description,
     statusLabel: "Available",

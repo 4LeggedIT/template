@@ -7,7 +7,7 @@ export const REQUIRED = ["id", "source", "sourceId", "name", "species", "status"
 
 /** @typedef {{id:string,source:string,sourceId:string,name:string,alias?:string,species:string,status:string,
  *  eligible:boolean,ineligibleReason?:string,images:string[],breed:string[],color:string[],
- *  ageCategory?:string,sex?:string,size?:string,weight?:string,adoptionFee?:number,description?:string,temperament:string[],
+ *  ageCategory?:string,sex?:string,size?:string,coatLength?:string,weight?:string,adoptionFee?:number,description?:string,temperament:string[],
  *  goodWith:{dogs?:boolean,kids?:boolean,cats?:boolean},spayed?:boolean,createdAt?:string,updatedAt?:string}} NormalizedPet */
 
 export function assertNormalized(p, adapterName = "adapter") {

@@ -28,6 +28,8 @@ Visible by default. To leave it off a site, set either or both of:
 
 The PawPlacer adapter reads each pet's **Alternative Names** (API `alternative_names`) into `alias` in the generated list. It is shown by default, in small muted type after the name, for example "Echo (Econo)". Keep one alias per dog (the nickname it goes by) in PawPlacer. To hide it, pass `showAlias={false}` to `AdoptablePetsSection` (or `PetCard` / `PetProfileSection`). Search matches it either way.
 
+The adapter also reads each pet's **Coat length** (API `coat_length`: short, medium, long, wire, hairless, curly) into `coatLength` as a label ("Short coat", or "Hairless"); a pet with none gets no field. The card shows it as a chip and the profile as a "Coat" row. Petfinder requires a coat length for every dog, so a PawPlacer account that publishes there has it set on every pet.
+
 ## Profile pages
 
 Pass `profilePath="/adopt"` (any site path) to `AdoptablePetsSection` and each card links to `/adopt/<slug>`. Render that route with `PetProfileSection` (`findPetBySlug` in `src/lib/pet-profile.ts` looks the pet up), and list one prerender route per pet in the site's build config, the same way blog posts are listed:

@@ -227,6 +227,15 @@ test("alias: Alternative Names reach the list as alias, blank is left out", () =
   assert.equal("alias" in toPetCardItem(blank), false);
 });
 
+test("coat length: PawPlacer's coat_length reaches the list as a label, blank is left out", () => {
+  const pets = pawplacer.normalize(fx, cfg);
+  assert.equal(toPetCardItem(pets.find((p) => p.name === "Atlas")).coatLength, "Long coat");
+  assert.equal("coatLength" in toPetCardItem(pets.find((p) => p.name === "Willow")), false);
+  const coat = (c) => toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], coat_length: c }] }, cfg)[0]).coatLength;
+  assert.equal(coat("short"), "Short coat");
+  assert.equal(coat("hairless"), "Hairless");
+});
+
 test("adoption fee: output.adoptionFee false leaves it out of the list", () => {
   assert.equal(toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], adoption_fee: "475" }] }, cfg)[0], { adoptionFee: false }).adoptionFeeLabel, undefined);
   const willow = pawplacer.normalize(fx, cfg).find((p) => p.name === "Willow");

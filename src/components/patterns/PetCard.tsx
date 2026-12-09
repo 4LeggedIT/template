@@ -36,6 +36,8 @@ export type PetCardItem = {
   size?: string;
   color?: string;
   weightLabel?: string;
+  /** Coat length as text, for example "Short coat". Shown as a chip on the card and in the profile details (Petfinder requires it for every dog). */
+  coatLength?: string;
   /** Adoption fee as text, for example "$475". Shown on the profile page (PetProfileSection `showAdoptionFee`), not on the card. */
   adoptionFeeLabel?: string;
   summary?: string;
@@ -280,6 +282,7 @@ const PetCard = ({
       pet.size ||
       pet.color ||
       pet.weightLabel ||
+      pet.coatLength ||
       pet.temperament ||
       pet.postedAt ||
       pet.expiresAt ||
@@ -361,9 +364,9 @@ const PetCard = ({
                   </p>
                 ) : null}
               </div>
-              {(pet.color || pet.size || pet.weightLabel) ? (
+              {(pet.color || pet.size || pet.weightLabel || pet.coatLength) ? (
                 <div className="flex flex-wrap gap-1.5">
-                  {[pet.size, pet.color, pet.weightLabel].filter(Boolean).map((chip) => (
+                  {[pet.size, pet.color, pet.weightLabel, pet.coatLength].filter(Boolean).map((chip) => (
                     <span key={chip} className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                       {chip}
                     </span>
@@ -489,7 +492,7 @@ const PetCard = ({
                   {[ageLabel, pet.breed, pet.secondaryBreed, pet.locationLabel].filter(Boolean).join(" • ")}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {[pet.gender, pet.size, pet.color, pet.weightLabel].filter(Boolean).join(" • ")}
+                  {[pet.gender, pet.size, pet.color, pet.weightLabel, pet.coatLength].filter(Boolean).join(" • ")}
                 </p>
                 {healthLine}
                 {pet.temperament ? <p className="line-clamp-2 text-xs text-muted-foreground">{pet.temperament}</p> : null}
