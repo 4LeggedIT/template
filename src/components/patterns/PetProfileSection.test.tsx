@@ -53,6 +53,14 @@ describe("PetProfileSection", () => {
     expect(screen.getByText("Short coat")).toBeInTheDocument();
   });
 
+  it("lists the extra Good with and Bad with values next to dogs, kids and cats", () => {
+    renderProfile({ goodWithDogs: true, goodWithOther: "House trained, Families", badWithOther: "Other pets" });
+    expect(screen.getByText("Dogs")).toBeInTheDocument();
+    expect(screen.getByText("House trained")).toBeInTheDocument();
+    expect(screen.getByText("Families")).toBeInTheDocument();
+    expect(screen.getByText("Other pets")).toBeInTheDocument();
+  });
+
   it("shows the adoption fee by default and leaves it off when showAdoptionFee is false", () => {
     const { unmount } = renderProfile({ adoptionFeeLabel: "$475" });
     expect(screen.getByText("Adoption fee")).toBeInTheDocument();

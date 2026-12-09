@@ -28,6 +28,12 @@ export type LocalAdoptableManifestItem = {
   goodWithDogs?: boolean;
   goodWithKids?: boolean;
   goodWithCats?: boolean;
+  /** Comma-separated extra Good with / Bad with labels (House trained, Families, ...). Shown on the profile only. */
+  goodWithOther?: string;
+  badWithOther?: string;
+  /** Comma-separated PawPlacer Special needs and Tags labels. Shown on the profile only. */
+  specialNeeds?: string;
+  tags?: string;
   summary?: string;
   description?: string;
   statusLabel?: string;
@@ -86,6 +92,10 @@ export const mapLocalAdoptableManifest = (
         goodWithDogs: item.goodWithDogs,
         goodWithKids: item.goodWithKids,
         goodWithCats: item.goodWithCats,
+        goodWithOther: item.goodWithOther,
+        badWithOther: item.badWithOther,
+        specialNeeds: item.specialNeeds,
+        tags: item.tags,
         summary: item.summary,
         description: item.description,
         statusLabel: item.statusLabel,

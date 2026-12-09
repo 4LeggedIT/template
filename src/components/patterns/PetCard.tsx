@@ -49,6 +49,12 @@ export type PetCardItem = {
   goodWithDogs?: boolean;
   goodWithKids?: boolean;
   goodWithCats?: boolean;
+  /** Comma-separated extra Good with / Bad with labels (House trained, Families, ...). Shown on the profile only. */
+  goodWithOther?: string;
+  badWithOther?: string;
+  /** Comma-separated PawPlacer Special needs and Tags labels. Shown on the profile only. */
+  specialNeeds?: string;
+  tags?: string;
   urgency?: "low" | "high" | "critical";
   postedAt?: string;
   expiresAt?: string;

@@ -26,6 +26,8 @@ export type PetProfileLabels = {
   about?: string;
   goodWith?: string;
   badWith?: string;
+  specialNeeds?: string;
+  tags?: string;
   temperament?: string;
   kids?: string;
   dogs?: string;
@@ -89,6 +91,8 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
     about = "About",
     goodWith = "Good with",
     badWith = "Bad with",
+    specialNeeds = "Special needs",
+    tags = "Tags",
     temperament: temperamentLabel = "Temperament",
     kids = "Kids",
     dogs = "Dogs",
@@ -148,12 +152,15 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
     pet.goodWithDogs ? dogs : null,
     pet.goodWithCats ? cats : null,
   ].filter(Boolean) as string[];
+  const splitList = (list?: string) => (list ?? "").split(",").map((item) => item.trim()).filter(Boolean);
+  goodWithItems.push(...splitList(pet.goodWithOther));
   // `false` is PawPlacer's "bad with" (the sync leaves an unknown as undefined).
   const badWithItems = [
     pet.goodWithKids === false ? kids : null,
     pet.goodWithDogs === false ? dogs : null,
     pet.goodWithCats === false ? cats : null,
   ].filter(Boolean) as string[];
+  badWithItems.push(...splitList(pet.badWithOther));
   const temperamentItems = (pet.temperament ?? "")
     .split(",")
     .map((item) => item.trim())
@@ -163,6 +170,8 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
     [temperamentLabel, temperamentItems],
     [goodWith, goodWithItems],
     [badWith, badWithItems],
+    [specialNeeds, splitList(pet.specialNeeds)],
+    [tags, splitList(pet.tags)],
   ];
   const healthItems = [
     [spayNeuter, pet.isSpayedNeutered],

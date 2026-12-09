@@ -241,3 +241,17 @@ test("adoption fee: output.adoptionFee false leaves it out of the list", () => {
   const willow = pawplacer.normalize(fx, cfg).find((p) => p.name === "Willow");
   assert.equal(toPetCardItem(willow).adoptionFeeLabel, "$350");
 });
+
+test("good with / bad with: every PawPlacer value beyond dogs, kids and cats reaches the list as a label", () => {
+  const item = (gw, bw) => toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], good_with: gw, bad_with: bw }] }, cfg)[0]);
+  const a = item(["dogs", "houseTrained", "firstTimeOwners", "smallApartments"], ["otherPets", "some_new_value"]);
+  assert.equal(a.goodWithDogs, true);
+  assert.equal(a.goodWithOther, "House trained, First-time owners, Small apartments");
+  assert.equal(a.badWithOther, "Other pets, Some new value");
+  const sn = toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], special_needs: ["needsMedication"], tags: ["bonded_pair"] }] }, cfg)[0]);
+  assert.equal(sn.specialNeeds, "Needs medication");
+  assert.equal(sn.tags, "Bonded pair");
+  const b = item(["dogs"], []);
+  assert.equal("goodWithOther" in b, false);
+  assert.equal("badWithOther" in b, false);
+});

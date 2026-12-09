@@ -58,6 +58,8 @@ export const pawplacer = {
     return payload.pets.map((r) => {
       const images = (r.image_urls?.length ? r.image_urls : r.image_url ? [r.image_url] : []).map((u) => (/^https?:/.test(u) ? u : imgBase + u));
       const gw = new Set(r.good_with ?? []), bw = new Set(r.bad_with ?? []);
+      const BASIC = new Set(["dogs", "kids", "cats"]);
+      const other = (set) => [...set].filter((k) => !BASIC.has(k));
       const tri = (k) => (gw.has(k) ? true : bw.has(k) ? false : undefined);
       let reason;
       if (r.is_sample) reason = "sample";
@@ -75,6 +77,8 @@ export const pawplacer = {
         ageCategory: r.age_category || undefined, sex: r.sex || undefined, size: r.size || undefined, coatLength: r.coat_length || undefined,
         weight: weightLabel(r.weight), adoptionFee: feeAmount(r.adoption_fee), description: r.description || undefined,
         temperament: r.temperaments ?? [], goodWith: { dogs: tri("dogs"), kids: tri("kids"), cats: tri("cats") },
+        goodWithOther: other(gw), badWithOther: other(bw),
+        specialNeeds: r.special_needs ?? [], tags: r.tags ?? [],
         spayed: r.spayed,
         birthDate: day(r.age_birthday),
         ageMonths: !r.age_birthday && hasAge ? months : undefined,
