@@ -55,6 +55,9 @@ export type PetProfileLabels = {
   photoOf?: string;
 };
 
+/** A second button beside "Apply to adopt": a link (`href`, same-site path or full address) or a handler (`onClick`). The site decides what it is. */
+export type PetProfileSecondaryAction = { label: string } & ({ href: string; onClick?: never } | { onClick: () => void; href?: never });
+
 type PetProfileSectionProps = {
   pet: PetCardItem;
   backHref: string;
@@ -68,9 +71,11 @@ type PetProfileSectionProps = {
   showAlias?: boolean;
   /** Called on a plain left-click of the apply button. Return false to follow the link as usual; otherwise the click is handled (for example a modal opens). */
   onApply?: (pet: PetCardItem) => boolean | void;
+  /** Optional outline button beside "Apply to adopt" (its own row on narrow screens). The pattern does not decide what it is: pass a link (`href`) or a handler (`onClick`). Off unless set. Not the same as a pet's `secondaryAction`, which is the quiet link on its card. */
+  secondaryAction?: PetProfileSecondaryAction;
 };
 
-const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onApply, showAdoptionFee = true, showAlias = true }: PetProfileSectionProps) => {
+const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onApply, secondaryAction, showAdoptionFee = true, showAlias = true }: PetProfileSectionProps) => {
   const {
     back = "Back to all pets",
     age: ageLabelText = "Age",
@@ -279,20 +284,33 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
             </dl>
           ) : null}
 
-          {pet.applyUrl ? (
-            <Button asChild size="lg" className="w-full sm:w-auto">
-              <ContentLink
-                href={pet.applyUrl}
-                external
-                onClick={(event) => {
-                  if (!onApply || event.defaultPrevented || event.button !== 0) return;
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                  if (onApply(pet) !== false) event.preventDefault();
-                }}
-              >
-                {apply}
-              </ContentLink>
-            </Button>
+          {pet.applyUrl || secondaryAction ? (
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              {pet.applyUrl ? (
+                <Button asChild size="lg" className="w-full sm:w-auto">
+                  <ContentLink
+                    href={pet.applyUrl}
+                    external
+                    onClick={(event) => {
+                      if (!onApply || event.defaultPrevented || event.button !== 0) return;
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      if (onApply(pet) !== false) event.preventDefault();
+                    }}
+                  >
+                    {apply}
+                  </ContentLink>
+                </Button>
+              ) : null}
+              {secondaryAction?.href ? (
+                <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+                  <ContentLink href={secondaryAction.href}>{secondaryAction.label}</ContentLink>
+                </Button>
+              ) : secondaryAction?.onClick ? (
+                <Button type="button" size="lg" variant="outline" className="w-full sm:w-auto" onClick={secondaryAction.onClick}>
+                  {secondaryAction.label}
+                </Button>
+              ) : null}
+            </div>
           ) : null}
 
           {paragraphs.length ? (

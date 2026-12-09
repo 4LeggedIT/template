@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import PetProfileSection from "@/components/patterns/PetProfileSection";
 import { findPetBySlug, petParagraphs } from "@/lib/pet-profile";
 
@@ -22,10 +22,10 @@ const pet = {
   applyUrl: "https://example.org/apply",
 };
 
-const renderProfile = (extra = {}) =>
+const renderProfile = (extra = {}, props = {}) =>
   render(
     <MemoryRouter>
-      <PetProfileSection pet={{ ...pet, ...extra }} backHref="/adopt" />
+      <PetProfileSection pet={{ ...pet, ...extra }} backHref="/adopt" {...props} />
     </MemoryRouter>,
   );
 
@@ -124,6 +124,31 @@ describe("PetProfileSection", () => {
     const href = screen.getByRole("link", { name: "Email" }).getAttribute("href") ?? "";
     expect(decodeURIComponent(href)).toMatch(/I found Nora and thought of you!/);
     expect(decodeURIComponent(href)).toMatch(/http/);
+  });
+
+  it("draws no second button unless secondaryAction is passed", () => {
+    renderProfile();
+    expect(screen.getAllByRole("link", { name: /apply to adopt/i })).toHaveLength(1);
+    expect(screen.queryByRole("link", { name: "Follow Nora's journey" })).toBeNull();
+  });
+
+  it("secondaryAction with href is a link beside Apply to adopt", () => {
+    renderProfile({}, { secondaryAction: { label: "Follow Nora's journey", href: "/pack-journeys/nora" } });
+    expect(screen.getByRole("link", { name: "Follow Nora's journey" })).toHaveAttribute("href", "/pack-journeys/nora");
+    expect(screen.getByRole("link", { name: "Apply to adopt" })).toBeInTheDocument();
+  });
+
+  it("secondaryAction with onClick is a button that calls the handler", () => {
+    const onClick = vi.fn();
+    renderProfile({}, { secondaryAction: { label: "See the match", onClick } });
+    fireEvent.click(screen.getByRole("button", { name: "See the match" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("secondaryAction still shows when the pet has no apply link", () => {
+    renderProfile({ applyUrl: undefined }, { secondaryAction: { label: "See the match", href: "/match" } });
+    expect(screen.getByRole("link", { name: "See the match" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Apply to adopt" })).toBeNull();
   });
 
   it("finds a pet by slug and splits paragraphs", () => {
