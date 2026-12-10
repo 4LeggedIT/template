@@ -1,0 +1,9 @@
+# Mirrors the CI "Build" workflow (.github/workflows/build.yml), cheapest first,
+# so a push CI would reject is blocked here instead.
+# Output is deliberately NOT piped: the exit code must reach git.
+set -e
+fail() { echo "[pre-push] $1 failed: push blocked. Fix the findings above, then push again." >&2; exit 1; }
+echo "[pre-push] lint"; npm run lint --silent || fail "lint"
+echo "[pre-push] typecheck"; npm run typecheck --silent || fail "typecheck"
+echo "[pre-push] security:check"; npm run security:check --silent || fail "security:check"
+echo "[pre-push] qa:smoke:nojs:build"; npm run qa:smoke:nojs:build --silent || fail "qa:smoke:nojs:build"
