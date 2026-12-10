@@ -284,6 +284,7 @@
     "tools": [
       "tools/animal-sync/README.md",
       "tools/animal-sync/adapters/manifest.mjs",
+      "tools/animal-sync/adapters/pawplacer-sdk.mjs",
       "tools/animal-sync/adapters/pawplacer.mjs",
       "tools/animal-sync/animal-sync.config.json",
       "tools/animal-sync/cli.mjs",
@@ -293,6 +294,7 @@
       "tools/animal-sync/core/slug.mjs",
       "tools/animal-sync/core/spotlight.mjs",
       "tools/animal-sync/core/vocab.mjs",
+      "tools/animal-sync/parity.mjs",
       "tools/animal-sync/schedule.mjs",
       "tools/animal-sync/sinks/images-local.mjs",
       "tools/animal-sync/sinks/json-file.mjs"
@@ -311,10 +313,11 @@
     ],
     "csp": {},
     "env": [
-      "PAWPLACER_API_KEY (read-only key, build environment only)"
+      "PAWPLACER_API_KEY (read-only key, build environment only)",
+      "npm package pawplacer-sdk, only when the source selects the SDK adapter (Node 22.12 or newer)"
     ],
     "config": [
-      "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species"
+      "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species, adapter (\"pawplacer-sdk\" selects the SDK adapter), strictForm"
     ],
     "scripts": [
       "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror (before the site build)"
@@ -698,6 +701,7 @@
     "tools": [
       "tools/animal-sync/README.md",
       "tools/animal-sync/adapters/manifest.mjs",
+      "tools/animal-sync/adapters/pawplacer-sdk.mjs",
       "tools/animal-sync/adapters/pawplacer.mjs",
       "tools/animal-sync/animal-sync.config.json",
       "tools/animal-sync/cli.mjs",
@@ -707,6 +711,7 @@
       "tools/animal-sync/core/slug.mjs",
       "tools/animal-sync/core/spotlight.mjs",
       "tools/animal-sync/core/vocab.mjs",
+      "tools/animal-sync/parity.mjs",
       "tools/animal-sync/schedule.mjs",
       "tools/animal-sync/sinks/images-local.mjs",
       "tools/animal-sync/sinks/json-file.mjs"

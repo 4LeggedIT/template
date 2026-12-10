@@ -53,10 +53,11 @@
         "tools/animal-sync"
       ],
       "env": [
-        "PAWPLACER_API_KEY (read-only key, build environment only)"
+        "PAWPLACER_API_KEY (read-only key, build environment only)",
+        "npm package pawplacer-sdk, only when the source selects the SDK adapter (Node 22.12 or newer)"
       ],
       "config": [
-        "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species"
+        "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species, adapter (\"pawplacer-sdk\" selects the SDK adapter), strictForm"
       ],
       "scripts": [
         "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror (before the site build)"

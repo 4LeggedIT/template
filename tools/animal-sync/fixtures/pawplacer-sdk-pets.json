@@ -1,0 +1,234 @@
+{
+  "pets": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Willow",
+      "alternative_names": "Willie",
+      "species": "dog",
+      "sex": "female",
+      "age_category": "young",
+      "birthday": "2026-03-04",
+      "birthday_estimated": false,
+      "age_years": null,
+      "age_months": null,
+      "size": "medium",
+      "weight": "45lbs",
+      "breed": [
+        "Border Collie",
+        "Mixed Breed"
+      ],
+      "color": [
+        "Black",
+        "White"
+      ],
+      "coat_length": null,
+      "photos": [
+        "images/00000000-0000-4000-8000-000000000000/p/willow.webp"
+      ],
+      "status": "available",
+      "status_change_notes": null,
+      "spayed": true,
+      "health": "good",
+      "special_needs": [],
+      "tags": [],
+      "temperaments": [],
+      "good_with": [],
+      "bad_with": [],
+      "description": "Quick learner who loves a puzzle toy.",
+      "adoption_fee": "350",
+      "custom_id": null,
+      "intake_date": "2026-10-20",
+      "outcome_date": null,
+      "hold_until": null,
+      "visible_to_adopters": true,
+      "is_sample": false,
+      "created_at": "2026-10-20T18:00:00.000+00:00",
+      "updated_at": "2026-10-21T09:00:00.000000+00:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Maple",
+      "alternative_names": null,
+      "species": "dog",
+      "sex": "female",
+      "age_category": "adult",
+      "birthday": "2024-05-12",
+      "birthday_estimated": false,
+      "age_years": null,
+      "age_months": null,
+      "size": "small",
+      "weight": "28lbs",
+      "breed": [
+        "Cocker Spaniel"
+      ],
+      "color": [
+        "Brown / Chocolate"
+      ],
+      "coat_length": null,
+      "photos": [
+        "images/00000000-0000-4000-8000-000000000000/p/maple.webp"
+      ],
+      "status": "hold",
+      "status_change_notes": null,
+      "spayed": true,
+      "health": "good",
+      "special_needs": [],
+      "tags": [],
+      "temperaments": [],
+      "good_with": [],
+      "bad_with": [],
+      "description": "",
+      "adoption_fee": null,
+      "custom_id": null,
+      "intake_date": "2026-10-12",
+      "outcome_date": null,
+      "hold_until": null,
+      "visible_to_adopters": true,
+      "is_sample": false,
+      "created_at": "2026-10-12T18:00:00.000+00:00",
+      "updated_at": "2026-10-12T18:00:00.000000+00:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "Buster",
+      "alternative_names": null,
+      "species": "dog",
+      "sex": "male",
+      "age_category": "adult",
+      "birthday": "2022-08-30",
+      "birthday_estimated": false,
+      "age_years": null,
+      "age_months": null,
+      "size": "large",
+      "weight": "62lbs",
+      "breed": [
+        "Boxer",
+        "Mixed Breed"
+      ],
+      "color": [
+        "Brown / Chocolate",
+        "White"
+      ],
+      "coat_length": null,
+      "photos": [
+        "images/00000000-0000-4000-8000-000000000000/p/buster.webp"
+      ],
+      "status": "available",
+      "status_change_notes": null,
+      "spayed": true,
+      "health": "good",
+      "special_needs": [],
+      "tags": [],
+      "temperaments": [],
+      "good_with": [],
+      "bad_with": [],
+      "description": "Goofy, loyal, and always up for a walk.",
+      "adoption_fee": null,
+      "custom_id": null,
+      "intake_date": "2026-09-30",
+      "outcome_date": null,
+      "hold_until": null,
+      "visible_to_adopters": true,
+      "is_sample": false,
+      "created_at": "2026-09-30T18:00:00.000+00:00",
+      "updated_at": "2026-10-02T09:00:00.000000+00:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "name": "Juniper",
+      "alternative_names": null,
+      "species": "dog",
+      "sex": "female",
+      "age_category": "adult",
+      "birthday": "2024-01-15",
+      "birthday_estimated": false,
+      "age_years": null,
+      "age_months": null,
+      "size": "medium",
+      "weight": "55lbs",
+      "breed": [
+        "Labrador Retriever",
+        "Mixed Breed"
+      ],
+      "color": [
+        "Yellow / Tan / Blond / Fawn"
+      ],
+      "coat_length": null,
+      "photos": [
+        "images/00000000-0000-4000-8000-000000000000/p/juniper.webp"
+      ],
+      "status": "available",
+      "status_change_notes": null,
+      "spayed": true,
+      "health": "good",
+      "special_needs": [],
+      "tags": [],
+      "temperaments": [],
+      "good_with": [],
+      "bad_with": [],
+      "description": "",
+      "adoption_fee": null,
+      "custom_id": null,
+      "intake_date": "2026-09-01",
+      "outcome_date": null,
+      "hold_until": null,
+      "visible_to_adopters": true,
+      "is_sample": false,
+      "created_at": "2026-09-01T18:00:00.000+00:00",
+      "updated_at": "2026-09-02T09:00:00.000000+00:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "name": "Atlas",
+      "alternative_names": null,
+      "species": "dog",
+      "sex": "male",
+      "age_category": "adult",
+      "birthday": "2023-08-05",
+      "birthday_estimated": true,
+      "age_years": "3",
+      "age_months": null,
+      "size": "large",
+      "weight": "95lbs",
+      "breed": [
+        "Great Pyrenees",
+        "Mixed Breed"
+      ],
+      "color": [
+        "White"
+      ],
+      "coat_length": "long",
+      "photos": [
+        "images/00000000-0000-4000-8000-000000000000/p/atlas.webp"
+      ],
+      "status": "available",
+      "status_change_notes": null,
+      "spayed": true,
+      "health": "good",
+      "special_needs": [],
+      "tags": [],
+      "temperaments": [],
+      "good_with": [],
+      "bad_with": [],
+      "description": "A gentle giant who loves quiet evenings.",
+      "adoption_fee": null,
+      "custom_id": null,
+      "intake_date": "2026-08-05",
+      "outcome_date": null,
+      "hold_until": null,
+      "visible_to_adopters": true,
+      "is_sample": false,
+      "created_at": "2026-08-05T18:00:00.000+00:00",
+      "updated_at": "2026-08-05T18:00:00.000000+00:00"
+    }
+  ],
+  "statusLabels": {
+    "intake": "Intake",
+    "available": "Available",
+    "fostered": "Fostered",
+    "hold": "Hold",
+    "medical_treatment": "Medical Treatment",
+    "adopted": "Adopted"
+  },
+  "hiddenFields": []
+}

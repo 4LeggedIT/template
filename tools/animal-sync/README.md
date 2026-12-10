@@ -15,6 +15,22 @@ node --test tools/animal-sync/test/
 - **Tests** use recorded payloads in `fixtures/`; add one per adapter. `fixtures/make-fixture.mjs` documents how the PawPlacer one was built.
 - Not done yet: R2 image sink, Worker/KV sink (Phase 2), ShelterLuv adapter. See `docs/planning/pawplacer-api-listings-plan.md`.
 
+## PawPlacer SDK adapter (`pawplacer-sdk`), not in use yet
+
+`adapters/pawplacer-sdk.mjs` is the same adapter on PawPlacer's supported SDK 3.0 (npm `pawplacer-sdk`) instead of the REST API v2. It produces the same normalized pets with the same ids (`pawplacer:<id>`), so slugs, profile URLs, cards and the spotlight do not change. Nothing selects it by default. To switch a site, set `"adapter": "pawplacer-sdk"` on its `pawplacer` source.
+
+Before switching a site, in this order:
+
+1. **Run the parity check** with the site's key: `node tools/animal-sync/parity.mjs --config tools/animal-sync/animal-sync.config.json`. It runs both adapters on the live workspace and lists every difference. "Expected 3.0 differences" need no action (`youngest` is now `baby`; a spay status that was never recorded is no longer reported as "No"). Anything under "needs a decision" does.
+2. **Show Temperaments, Good with and Bad with in the org's Pet form** (Settings > Forms > Pet form). 3.0 leaves a field out of every pet while the form hides it, and a new workspace hides these three. The adapter warns on every sync when they are hidden (`"strictForm": true` fails the sync instead), and parity.mjs reports it.
+3. **Decide on adoption fees.** 3.0's `adoption_fee` is the fee PawPlacer shows adopters: the pet's own fee, or the fee from the org's fee rules when the pet has none (the REST API's `global_adoption_fee` is gone, so the two cannot be told apart). A pet with no fee of its own can gain a fee on the site. Accept that, set a fee on the pet, or leave fees off with `output.adoptionFee: false`.
+4. **Install the package where the sync runs.** `npm install -D pawplacer-sdk` (Node 22.12 or newer; it has no dependencies). The adapter imports it on first use, so sites that stay on REST never need it. The carried `.github/workflows/animal-sync.yml` installs it (`npm ci --ignore-scripts`) before the sync only when the config selects this adapter; the site build installs packages already.
+5. **The key does not change.** The `PAWPLACER_API_KEY` secret (a `ppk_live_` Read only key) works for both.
+
+Other differences the adapter already handles: status keys are lowercase (`publicStatuses` accepts labels such as `"Hold"` or keys such as `"hold"`); Good with / Bad with use snake_case keys, mapped back to the camelCase keys the vocabulary uses (so `output.locale` translations still apply); photos can include videos, which are dropped; photo paths are still relative to the storage bucket; an age-only pet gets a fixed estimated birthday. `public-only` from the SDK is not used: it follows PawPlacer's own public statuses, which can differ from `publicStatuses` (Hold is not public in a default workspace).
+
+Tests: `test/pawplacer-sdk.test.mjs` (fixtures only, no SDK install needed). Rebuild the fixture with `node fixtures/make-sdk-fixture.mjs`.
+
 ## Adoption fee
 
 The PawPlacer adapter reads each pet's own **Adoption Fee** (Pet profile > Adoption Information; the API's `adoption_fee`) and writes it to the listings as `adoptionFeeLabel` (`"$475"`, `"$475.50"` when there are cents). `PetProfileSection` shows it as an "Adoption fee" row in the details grid; cards do not. A blank or zero fee shows nothing. The org-wide defaults in PawPlacer's Settings > Adoption Fees are not read (they are only starting values, not stored on the pet).

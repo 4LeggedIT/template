@@ -13,6 +13,7 @@ import { readFile } from "node:fs/promises";
 import { runPipeline } from "./core/pipeline.mjs";
 import { selectSpotlight, toSpotlightItem } from "./core/spotlight.mjs";
 import { pawplacer } from "./adapters/pawplacer.mjs";
+import { pawplacerSdk } from "./adapters/pawplacer-sdk.mjs";
 import { manifest } from "./adapters/manifest.mjs";
 import { writeJson, writeSpotlightJson } from "./sinks/json-file.mjs";
 import { mirrorImages, pruneImages } from "./sinks/images-local.mjs";
@@ -20,7 +21,7 @@ import { mirrorImages, pruneImages } from "./sinks/images-local.mjs";
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(`--${n}`);
 const opt = (n) => (args.includes(`--${n}`) ? args[args.indexOf(`--${n}`) + 1] : undefined);
-const adapters = { pawplacer, manifest };
+const adapters = { pawplacer, "pawplacer-sdk": pawplacerSdk, manifest };
 
 async function resolveSources(sources) {
   let out = sources;

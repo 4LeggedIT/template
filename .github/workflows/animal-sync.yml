@@ -37,6 +37,13 @@ jobs:
         id: gate
         run: node tools/animal-sync/schedule.mjs
 
+      - name: Install the PawPlacer SDK (only when a source selects the SDK adapter)
+        if: steps.gate.outputs.active == 'true'
+        run: |
+          if grep -q '"pawplacer-sdk"' tools/animal-sync/animal-sync.config.json; then
+            npm ci --ignore-scripts
+          fi
+
       - name: Sync animals
         if: steps.gate.outputs.active == 'true'
         env:
