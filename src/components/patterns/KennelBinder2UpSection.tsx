@@ -4,6 +4,7 @@
  *   4leggedit-websites/templates-sources/patterns/KennelBinder2UpSection.tsx
  * Change it there, then sync it to every site.
  */
+import DocumentToolbar from "@/components/patterns/DocumentToolbar";
 import { useState } from "react";
 import { resolvePetAgeLabel } from "@/lib/pet-age";
 import type { PetCardItem } from "@/components/patterns/PetCard";
@@ -63,7 +64,7 @@ const KennelBinder2UpSection = ({
   const selectStyle = { width: "100%", border: "1px solid #d1d5db", borderRadius: 6, padding: "6px 10px", fontSize: 13, fontFamily: "inherit" };
 
   return (
-    <div className="binder-root" style={{ minHeight: "100vh", background: "#f9fafb", fontFamily: "'Segoe UI', system-ui, Arial, sans-serif" }}>
+    <div className="binder-root" style={{ minHeight: "100vh", background: "#fff", fontFamily: "'Segoe UI', system-ui, Arial, sans-serif" }}>
       <style>{`
         @page { size: letter portrait; margin: 0.25in; }
         @media print {
@@ -77,12 +78,10 @@ const KennelBinder2UpSection = ({
         }
       `}</style>
 
-      <header style={{ borderBottom: "1px solid #e5e7eb", background: "#fdf8f3", padding: "24px 16px" }} className="print:hidden">
-        <div style={{ maxWidth: 1152, margin: "0 auto" }}>
-          <h1 style={{ fontSize: 28, fontWeight: 800, marginBottom: 4 }}>Kennel Binder Cards (2 per page)</h1>
-          <p style={{ color: "#6b7280", fontSize: 14 }}>Choose up to 2 dogs and print a single letter page with 2 cards side by side. Empty slots print as blank placeholders.</p>
-        </div>
-      </header>
+      <DocumentToolbar
+        title="Kennel Binder Cards (2 per page)"
+        description="Choose up to 2 dogs and print a single letter page with 2 cards side by side. Empty slots print as blank placeholders."
+      />
 
       <section className="binder-section" style={{ padding: "24px 16px" }}>
         <div style={{ maxWidth: 1152, margin: "0 auto", display: "grid", gap: 24, gridTemplateColumns: "1.1fr 1fr" }} className="print:block">

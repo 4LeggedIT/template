@@ -6,7 +6,7 @@
  */
 import "@/styles/documents.css";
 import type { PrintableDocConfig } from "@/components/patterns/printable-doc-config";
-import PrintPageHeader from "@/components/patterns/PrintPageHeader";
+import DocumentToolbar from "@/components/patterns/DocumentToolbar";
 
 export type SafetyRule = {
   bold?: boolean;
@@ -111,16 +111,19 @@ const InteractionSafetySignSection = ({ config, rules = DEFAULT_RULES }: Interac
         @media print {
           body { background: #fff; }
           .no-print { display: none !important; }
-          .safety-sign-page { height: 10in; overflow: hidden; page-break-inside: avoid; }
+          .safety-sign-sheet { margin: 0 !important; padding: 0 !important; box-shadow: none !important; max-width: none !important; }
+          .safety-sign-page { box-sizing: border-box; height: 10.4in; overflow: hidden; page-break-inside: avoid; }
         }
       `}</style>
 
-      <PrintPageHeader
-        buttonLabel="Print Safety Sign"
-        instructions="Print on Letter paper (8.5 × 11) in portrait orientation. Post where clearly visible to visitors."
+      <DocumentToolbar
+        title="Pet Interaction Safety Sign"
+        description="A sign that reminds visitors how to meet the animals safely."
+        printLabel="Print Safety Sign"
+        note="Print on Letter paper (8.5 × 11) in portrait orientation. Post where clearly visible to visitors."
       />
 
-      <div style={{ background: "#fff", maxWidth: "8.5in", margin: "20px auto", padding: "0.25in", boxShadow: "0 3px 16px rgba(0,0,0,0.14)" }}>
+      <div className="safety-sign-sheet" style={{ background: "#fff", maxWidth: "8.5in", margin: "20px auto", padding: "0.25in", boxShadow: "0 3px 16px rgba(0,0,0,0.14)" }}>
         <div className="safety-sign-page">
           <div>
             <p className="safety-notice-label">Important Notice</p>

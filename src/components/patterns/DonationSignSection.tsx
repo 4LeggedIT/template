@@ -6,7 +6,7 @@
  */
 import "@/styles/documents.css";
 import type { PrintableDocConfig } from "@/components/patterns/printable-doc-config";
-import PrintPageHeader from "@/components/patterns/PrintPageHeader";
+import DocumentToolbar from "@/components/patterns/DocumentToolbar";
 
 const DEFAULT_USES = [
   "Veterinary care & medical supplies",
@@ -172,9 +172,11 @@ const DonationSignSection = ({ config }: DonationSignSectionProps) => {
         }
       `}</style>
 
-      <PrintPageHeader
-        buttonLabel="Print Donation Sign"
-        instructions="Print on Letter paper (8.5 × 11) in portrait orientation."
+      <DocumentToolbar
+        title="Donation Sign (QR Codes)"
+        description="A sign with QR codes so visitors can donate on the spot."
+        printLabel="Print Donation Sign"
+        note="Print on Letter paper (8.5 × 11) in portrait orientation."
       />
 
       <div className="donation-page-wrapper" style={{ background: "#fff", maxWidth: "8.5in", margin: "20px auto", padding: "0.25in", boxShadow: "0 3px 16px rgba(0,0,0,0.14)" }}>

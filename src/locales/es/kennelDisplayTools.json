@@ -7,7 +7,7 @@
   "tools": {
     "adoptableSlideshow": {
       "title": "Presentación de Mascotas Adoptables",
-      "description": "Presentación de pantalla completa y avance automático de mascotas adoptables con foto, biografía y un código QR hacia la URL de adopción — para una pantalla de recepción o kiosco. Incluye reproducir/pausar y un alternador de pantalla completa nativo."
+      "description": "Una presentación de mascotas adoptables que avanza sola, para una pantalla de recepción o un kiosco. En pantalla completa solo se ve la diapositiva, y los controles se ocultan hasta que mueva el ratón."
     },
     "kennelBinder2Up": {
       "title": "Tarjetas de Carpeta de Perrera (2 por página)",
@@ -15,22 +15,36 @@
     },
     "kennelCards2Up": {
       "title": "Tarjetas de Perrera (2 por página)",
-      "description": "Complete los datos de un perro manualmente o cárguelos desde el manifiesto, luego imprima dos tarjetas de perrera en una sola página tamaño carta con una línea de corte entre ellas."
+      "description": "Elija una mascota para cada una de las dos tarjetas e imprima ambas en una página tamaño carta con una línea de corte entre ellas. También puede imprimir todas las mascotas, dos por página."
+    },
+    "kennelCardFlyer": {
+      "title": "Volante de Tarjeta de Perrera",
+      "description": "Un volante de una página sobre un animal, con foto, tarifa, datos, descripción y un código QR a la página de ese animal. Los visitantes se lo llevan a casa."
+    },
+    "kennelBinderPages": {
+      "title": "Páginas de Carpeta de Perrera",
+      "description": "Una página en formato de volante por cada animal adoptable, más códigos QR para adoptar y ser hogar de acogida. Imprímalas todas para una carpeta de perrera."
+    },
+    "kennelBinderCustom": {
+      "title": "Página de Carpeta de Perrera - Manual",
+      "description": "Complete los datos de un animal a mano e imprima una página en el mismo formato de volante. Úsela para un animal que aún no está en la lista."
     }
   },
   "openLiveTool": "Abrir herramienta en vivo",
   "standard": {
     "title": "Reglas de uso",
     "items": [
-      "Estos tres componentes son páginas autónomas de pantalla completa con su propio encabezado y reglas `@media print` — a diferencia de todos los demás patrones de esta plantilla, no están pensados para incrustarse dentro de un diseño de página normal ni para previsualizarse en línea en una página de estándares.",
-      "Sus rutas (`/tools/*`) se montan deliberadamente fuera del envoltorio compartido `SiteLayout`/`AppShell`, de modo que no se renderiza ningún encabezado ni pie de página del sitio a su alrededor — de lo contrario, ese elemento de interfaz se imprimiría junto con la salida de la tarjeta o presentación.",
-      "Los tres reciben las mismas props principales: `pets` (`PetCardItem[]`), `orgName`, opcionalmente `orgLogoSrc`, y `adoptUrl` (codificada en un código QR dentro de la página).",
-      "La fuente de datos es independiente del origen — pase `PetCardItem[]` desde un manifiesto local, un arreglo seleccionado o cualquier adaptador que mapee a esa forma; estos componentes no tienen opinión sobre de dónde vienen las mascotas.",
-      "`AdoptableSlideshowSection` avanza automáticamente (`slideIntervalMs`, predeterminado 6000ms) y expone un alternador nativo de la API de Pantalla Completa — pensado para una pantalla de recepción o kiosco, no para incrustarse en el contenido de una página.",
-      "`KennelBinder2UpSection` y `KennelCards2UpSection` están diseñados para tamaño carta (Letter) en orientación vertical (`@page { size: letter portrait }`) y colocan exactamente 2 tarjetas por página impresa; use el diálogo de impresión nativo del navegador (`window.print()`, conectado al botón de impresión de cada página).",
-      "`KennelCards2UpSection` además permite que el personal complete a mano o cargue una foto para una tarjeta sin una entrada en el manifiesto (por ejemplo, para un ingreso el mismo día en un evento), a diferencia de `KennelBinder2UpSection`, que solo toma datos de `pets`.",
-      "Todas las etiquetas se pueden sobrescribir mediante la prop `labels` de cada componente, para personalización de i18n/sitio.",
-      "Componentes: `template/src/components/patterns/AdoptableSlideshowSection.tsx`, `KennelBinder2UpSection.tsx`, `KennelCards2UpSection.tsx`"
+      "Son páginas independientes de impresión y exhibición, no secciones para colocar dentro de una página normal. Monte sus rutas (`/tools/*`, o `/documents/*` en el sitio de un cliente) fuera del envoltorio compartido `SiteLayout`/`AppShell`, de modo que ningún encabezado ni pie del sitio se imprima con ellas.",
+      "Todas las páginas, salvo la manual, reciben las mismas props principales: `pets` (`PetCardItem[]`), `orgName`, y opcionalmente `orgLogoSrc` y `adoptUrl`. Pase la misma lista de mascotas que usa la página de mascotas adoptables, ya venga de una lista local, de un feed de PawPlacer o de otro adaptador, para que un feed nuevo aparezca en todas partes sin trabajo adicional.",
+      "Pase `profileUrl={(pet) => ...}` para que cada código QR abra la página de ese animal, y `contactLine` para la línea bajo el logo. Sin `profileUrl`, el código QR usa `adoptUrl`.",
+      "El Volante de Tarjeta de Perrera, las Tarjetas de Perrera, las Páginas de Carpeta, la Página de Carpeta - Manual y la presentación dibujan a cada animal con `PetSheet`, en tres tamaños: `flyer` (una página carta), `card` (una tarjeta horizontal, dos por página) y `slide` (16:9). Un animal se ve igual en papel y en pantalla. La foto nunca se recorta, y la diapositiva omite el Largo de pelaje y el Color porque la foto ya los muestra.",
+      "Cada página abre con el encabezado compartido `DocumentToolbar`: un título, una descripción de una línea, los selectores, el botón de imprimir y una nota breve de impresión. Es blanco y nunca se imprime. Vea el estándar de Documentos.",
+      "El Volante de Tarjeta de Perrera imprime un volante por animal, o todos los animales a una página cada uno. Las Tarjetas de Perrera (2 por página) imprimen dos tarjetas por página carta, elegidas de dos listas o todos los animales de dos en dos. Las Páginas de Carpeta imprimen una página en formato de volante por animal con códigos QR para adoptar y ser hogar de acogida. Cada una cabe exactamente en una hoja por página impresa.",
+      "`KennelBinderCustomSection` es la versión manual: escriba los datos (Género, Tamaño y Edad son menús desplegables con los mismos valores que PawPlacer) e imprime una página en formato de volante. Recibe un `config` (`PrintableDocConfig`) en lugar de una lista de mascotas.",
+      "`AdoptableSlideshowSection` avanza sola (`slideIntervalMs`, predeterminado 6000 ms). En pantalla completa solo se ve la diapositiva, con controles de Anterior, Siguiente y Pausa que se ocultan hasta que mueva el ratón. Funcionan las flechas, la barra espaciadora y Esc.",
+      "`KennelBinder2UpSection` es la hoja de carpeta anterior de dos tarjetas. Para trabajo nuevo use las Páginas de Carpeta.",
+      "Todas las etiquetas se pueden reemplazar con la prop `labels` de cada componente.",
+      "Componentes: `template/src/components/patterns/PetSheet.tsx`, `KennelCardFlyerSection.tsx`, `KennelCards2UpSection.tsx`, `KennelBinderPagesSection.tsx`, `KennelBinderCustomSection.tsx`, `KennelBinder2UpSection.tsx`, `AdoptableSlideshowSection.tsx`, `DocumentToolbar.tsx`"
     ]
   }
 }

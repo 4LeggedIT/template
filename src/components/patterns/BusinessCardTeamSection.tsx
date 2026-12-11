@@ -7,7 +7,7 @@
 import { useState } from "react";
 import "@/styles/documents.css";
 import type { PrintableDocConfig } from "@/components/patterns/printable-doc-config";
-import PrintPageHeader from "@/components/patterns/PrintPageHeader";
+import DocumentToolbar, { ToolbarField } from "@/components/patterns/DocumentToolbar";
 import { SocialIconRow } from "@/components/patterns/BusinessCardGenericSection";
 
 type TeamMember = {
@@ -113,41 +113,41 @@ const BusinessCardTeamSection = ({ config }: BusinessCardTeamSectionProps) => {
   };
 
   const field = (label: string, key: keyof TeamMember, placeholder: string, type: string = "text") => (
-    <label key={key} style={{ display: "flex", flexDirection: "column", gap: 3, fontSize: "9pt" }}>
-      <span style={{ fontWeight: 600, color: "var(--doc-dark, hsl(212,30%,20%))" }}>{label}</span>
+    <ToolbarField key={key} label={label}>
       <input
         type={type}
         value={member[key]}
         placeholder={placeholder}
         onChange={(e) => setMember((prev) => ({ ...prev, [key]: e.target.value }))}
-        style={{ border: "1px solid hsl(210,20%,82%)", borderRadius: 4, padding: "5px 8px", fontSize: "9pt", fontFamily: "inherit", color: "var(--doc-dark, hsl(212,30%,20%))" }}
       />
-    </label>
+    </ToolbarField>
   );
 
   return (
-    <div style={{ fontFamily: "'Segoe UI', system-ui, Arial, sans-serif", background: "#fff", minHeight: "100vh", padding: 24 }}>
+    <div className="biz-root" style={{ fontFamily: "'Segoe UI', system-ui, Arial, sans-serif", background: "#fff", minHeight: "100vh", padding: 24 }}>
       <style>{`
         @page { size: 8.5in 11in; margin: 0; }
         @media print {
           body { background: #fff; padding: 0; }
           .biz-print-info { display: none !important; }
-          .biz-sheet { box-shadow: none; margin: 0; }
+          .biz-root { min-height: 0 !important; padding: 0 !important; }
+            .biz-sheet { box-shadow: none; margin: 0 !important; }
           .biz-back-sheet { break-before: page; page-break-before: always; }
         }
       `}</style>
 
-      <PrintPageHeader buttonLabel="Print Cards" instructions="Avery Clean Edge Business Cards (8871 / 28371) — Business Card (Team), front + back. Print at actual size (100%). Page 1 = fronts · Page 2 = backs (QR saves the person as a contact). For double-sided: print page 1, flip on long edge, then print page 2." />
-      <div className="biz-print-info no-print" style={{ maxWidth: "8.5in", margin: "0 auto 16px", background: "#fff", padding: "10px 16px", fontSize: "9.5pt", lineHeight: 1.6 }}>
-        <strong>Team Member Cards</strong> — Fill in the person's details below. All 10 cards update live.
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 12 }}>
-          {field("First Name", "firstName", "Jane")}
-          {field("Last Name", "lastName", "Smith")}
-          {field("Role / Title", "role", "Volunteer Coordinator")}
-          {field("Phone (optional)", "phone", "(555) 555-5555")}
-          {field("Email (optional)", "email", contact.email || "jane@example.org", "email")}
-        </div>
-      </div>
+      <DocumentToolbar
+        title="Business Card (Team)"
+        description="Cards for one team member, with a QR code that saves them as a contact. Fill in their details and all 10 cards update live."
+        printLabel="Print Cards"
+        note="Avery Clean Edge Business Cards (8871 / 28371). Print at actual size (100%). Page 1 = fronts · Page 2 = backs. For double-sided: print page 1, flip on long edge, then print page 2."
+      >
+        {field("First Name", "firstName", "Jane")}
+        {field("Last Name", "lastName", "Smith")}
+        {field("Role / Title", "role", "Volunteer Coordinator")}
+        {field("Phone (optional)", "phone", "(555) 555-5555")}
+        {field("Email (optional)", "email", contact.email || "jane@example.org", "email")}
+      </DocumentToolbar>
 
       <div className="biz-sheet" style={{ width: "8.5in", height: "11in", background: "#fff", margin: "0 auto 24px", padding: ".5in .75in", boxShadow: "0 3px 16px rgba(0,0,0,.14)", display: "grid", gridTemplateColumns: "3.5in 3.5in", gridTemplateRows: "repeat(5, 2in)", gap: 0 }}>
         {cards.map((_, i) => <TeamCard key={i} m={member} />)}

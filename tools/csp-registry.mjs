@@ -64,6 +64,8 @@ export const patternCspRequirements = {
   KennelBinder2UpSection: { imgSrc: ["https://api.qrserver.com"] },
   KennelBinderCoverSection: { imgSrc: ["https://api.qrserver.com"] },
   KennelCards2UpSection: { imgSrc: ["https://api.qrserver.com"] },
+  KennelCardFlyerSection: { imgSrc: ["https://api.qrserver.com"] },
+  PetSheet: { imgSrc: ["https://api.qrserver.com"] },
   BusinessCardGenericSection: { imgSrc: ["https://api.qrserver.com"] },
   PayPalHostedButton: {
     // HOSTED_BUTTONS_SDK_ORIGIN = paypal.com/sdk/js?components=hosted-buttons

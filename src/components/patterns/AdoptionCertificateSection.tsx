@@ -6,7 +6,7 @@
  */
 import "@/styles/documents.css";
 import type { PrintableDocConfig } from "@/components/patterns/printable-doc-config";
-import PrintPageHeader from "@/components/patterns/PrintPageHeader";
+import DocumentToolbar from "@/components/patterns/DocumentToolbar";
 
 type AdoptionCertificateSectionProps = {
   config: PrintableDocConfig;
@@ -263,9 +263,11 @@ const AdoptionCertificateSection = ({
         }}
       />
 
-      <PrintPageHeader
-        buttonLabel="Print Certificate"
-        instructions="Print on Letter paper in landscape orientation."
+      <DocumentToolbar
+        title="Certificate of Adoption"
+        description="A keepsake certificate to give adopters on adoption day."
+        printLabel="Print Certificate"
+        note="Print on Letter paper in landscape orientation."
       />
 
       <section className="doc-page adoption-certificate-page">

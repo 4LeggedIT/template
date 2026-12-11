@@ -14,6 +14,21 @@ const tools = [
     component: "AdoptableSlideshowSection.tsx",
   },
   {
+    key: "kennelCardFlyer",
+    href: "/tools/kennel-card-flyer",
+    component: "KennelCardFlyerSection.tsx",
+  },
+  {
+    key: "kennelBinderPages",
+    href: "/tools/kennel-binder-pages",
+    component: "KennelBinderPagesSection.tsx",
+  },
+  {
+    key: "kennelBinderCustom",
+    href: "/tools/kennel-binder-custom",
+    component: "KennelBinderCustomSection.tsx",
+  },
+  {
     key: "kennelBinder2Up",
     href: "/tools/kennel-binder-2up",
     component: "KennelBinder2UpSection.tsx",
@@ -25,13 +40,16 @@ const tools = [
   },
 ];
 
-const snippetExample = `import KennelCards2UpSection from "@/components/patterns/KennelCards2UpSection";
+const snippetExample = `import KennelCardFlyerSection from "@/components/patterns/KennelCardFlyerSection";
 
-// A standalone, full-viewport print page mounted outside the site layout, e.g. at /tools/kennel-cards-2up
-<KennelCards2UpSection
-  pets={kennelPets} // the same local adoptable manifest items used by AdoptablePetsSection
+// A standalone print page mounted outside the site layout, e.g. at /tools/kennel-card-flyer
+<KennelCardFlyerSection
+  pets={kennelPets} // the same adoptable pet list the adoptable-pets page uses
   orgName="Example Rescue"
+  orgLogoSrc={logoSrc}
   adoptUrl="https://example.org/adoptable-pets"
+  profileUrl={(pet) => \`https://example.org/adoptable-pets/\${pet.id}\`} // each QR code opens that pet's own page
+  contactLine="hello@example.org · example.org"
 />`;
 
 const KennelDisplayToolsStandardPage = () => {
@@ -76,7 +94,7 @@ const KennelDisplayToolsStandardPage = () => {
 
         <StandardSnippet
           code={snippetExample}
-          description={t("common:snippet.forTool", { tool: t("kennelDisplayTools:tools.kennelCards2Up.title") })}
+          description={t("common:snippet.forTool", { tool: t("kennelDisplayTools:tools.kennelCardFlyer.title") })}
         />
 
         <StandardFiles id="kennel-display-tools" />

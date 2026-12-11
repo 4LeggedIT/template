@@ -5,7 +5,7 @@
  * Change it there, then sync it to every site.
  */
 import "@/styles/documents.css";
-import PrintPageHeader from "@/components/patterns/PrintPageHeader";
+import DocumentToolbar from "@/components/patterns/DocumentToolbar";
 
 type PrintableImageSectionProps = {
   /** The image to print. Not part of this pattern — supplied by the caller (a certificate, sign, poster, etc. designed elsewhere). */
@@ -22,6 +22,9 @@ type PrintableImageSectionProps = {
   /** Shown above the printable area, e.g. "Print on cardstock for best results." */
   printInstructions: string;
   buttonLabel?: string;
+  /** Page title and one-line description for the header. Optional: without a title the header shows just the Print button and note. */
+  title?: string;
+  description?: string;
 };
 
 const PrintableImageSection = ({
@@ -33,6 +36,8 @@ const PrintableImageSection = ({
   fit = "contain",
   printInstructions,
   buttonLabel = "Print",
+  title,
+  description,
 }: PrintableImageSectionProps) => {
   const defaultWidth = orientation === "landscape" ? 11 : 8.5;
   const defaultHeight = orientation === "landscape" ? 8.5 : 11;
@@ -70,7 +75,7 @@ const PrintableImageSection = ({
         }
       `}</style>
 
-      <PrintPageHeader buttonLabel={buttonLabel} instructions={printInstructions} />
+      <DocumentToolbar title={title ?? ""} description={description} printLabel={buttonLabel} note={printInstructions} />
 
       <section className="pis-page">
         <img src={imageSrc} alt={imageAlt} className="pis-img" />

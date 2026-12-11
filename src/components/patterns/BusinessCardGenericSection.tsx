@@ -7,7 +7,7 @@
 import { Facebook, Instagram } from "lucide-react";
 import "@/styles/documents.css";
 import type { PrintableDocConfig } from "@/components/patterns/printable-doc-config";
-import PrintPageHeader from "@/components/patterns/PrintPageHeader";
+import DocumentToolbar from "@/components/patterns/DocumentToolbar";
 
 const TikTokIcon = ({ size = 14 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -133,19 +133,22 @@ const BusinessCardGenericSection = ({ config, layout = "generic", cardImageSrc, 
 
   if (layout === "simple") {
     return (
-      <div style={{ fontFamily: "'Segoe UI', system-ui, Arial, sans-serif", background: "#fff", minHeight: "100vh", padding: 24 }}>
+      <div className="biz-root" style={{ fontFamily: "'Segoe UI', system-ui, Arial, sans-serif", background: "#fff", minHeight: "100vh", padding: 24 }}>
         <style>{`
           @page { size: 8.5in 11in; margin: 0; }
           @media print {
             body { background: #fff; padding: 0; }
             .biz-print-info { display: none !important; }
-            .biz-sheet { box-shadow: none; margin: 0; }
+            .biz-root { min-height: 0 !important; padding: 0 !important; }
+            .biz-sheet { box-shadow: none; margin: 0 !important; }
           }
         `}</style>
 
-        <PrintPageHeader
-          buttonLabel="Print Cards"
-          instructions="Avery Clean Edge Business Cards (8871 / 28371) — Business Card (Simple), single-sided. Print at actual size (100%)."
+        <DocumentToolbar
+          title="Business Card (Simple)"
+          description="Ten matching cards per sheet, single-sided."
+          printLabel="Print Cards"
+          note="Avery Clean Edge Business Cards (8871 / 28371). Print at actual size (100%)."
         />
 
         <div className="biz-sheet" style={{ width: "8.5in", height: "11in", background: "#fff", margin: "0 auto 24px", padding: ".5in .75in", boxShadow: "0 3px 16px rgba(0,0,0,.14)", display: "grid", gridTemplateColumns: "3.5in 3.5in", gridTemplateRows: "repeat(5, 2in)", gap: 0 }}>
@@ -156,20 +159,23 @@ const BusinessCardGenericSection = ({ config, layout = "generic", cardImageSrc, 
   }
 
   return (
-    <div style={{ fontFamily: "'Segoe UI', system-ui, Arial, sans-serif", background: "#fff", minHeight: "100vh", padding: 24 }}>
+    <div className="biz-root" style={{ fontFamily: "'Segoe UI', system-ui, Arial, sans-serif", background: "#fff", minHeight: "100vh", padding: 24 }}>
       <style>{`
         @page { size: 8.5in 11in; margin: 0; }
         @media print {
           body { background: #fff; padding: 0; }
           .biz-print-info { display: none !important; }
-          .biz-sheet { box-shadow: none; margin: 0; }
+          .biz-root { min-height: 0 !important; padding: 0 !important; }
+            .biz-sheet { box-shadow: none; margin: 0 !important; }
           .biz-back-sheet { break-before: page; page-break-before: always; }
         }
       `}</style>
 
-      <PrintPageHeader
-        buttonLabel="Print Cards"
-        instructions="Avery Clean Edge Business Cards (8871 / 28371) — Business Card (Generic), front + back. Print at actual size (100%). Page 1 = fronts · Page 2 = backs. For double-sided: print page 1, flip on long edge, then print page 2."
+      <DocumentToolbar
+        title="Business Card (Generic)"
+        description="Front and back cards for the whole team, ten per sheet."
+        printLabel="Print Cards"
+        note="Avery Clean Edge Business Cards (8871 / 28371). Print at actual size (100%). Page 1 = fronts · Page 2 = backs. For double-sided: print page 1, flip on long edge, then print page 2."
       />
 
       <div className="biz-sheet" style={{ width: "8.5in", height: "11in", background: "#fff", margin: "0 auto 24px", padding: ".5in .75in", boxShadow: "0 3px 16px rgba(0,0,0,.14)", display: "grid", gridTemplateColumns: "3.5in 3.5in", gridTemplateRows: "repeat(5, 2in)", gap: 0 }}>

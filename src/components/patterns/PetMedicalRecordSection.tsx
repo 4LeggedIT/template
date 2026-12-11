@@ -6,7 +6,7 @@
  */
 import "@/styles/documents.css";
 import type { PrintableDocConfig } from "@/components/patterns/printable-doc-config";
-import PrintPageHeader from "@/components/patterns/PrintPageHeader";
+import DocumentToolbar from "@/components/patterns/DocumentToolbar";
 
 const Field = ({ label, wide = false }: { label: string; wide?: boolean }) => (
   <div className={wide ? "med-field med-field-wide" : "med-field"}>
@@ -380,9 +380,11 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
         }}
       />
 
-      <PrintPageHeader
-        buttonLabel="Print Medical Record"
-        instructions="Print double-sided on Letter landscape, then fold into thirds."
+      <DocumentToolbar
+        title="Pet Medical Record"
+        description="A fold-out record where adopters keep their pet's vaccines and medical history."
+        printLabel="Print Medical Record"
+        note="Print double-sided on Letter landscape, then fold into thirds."
       />
 
       <Page>

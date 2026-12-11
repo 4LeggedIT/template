@@ -726,7 +726,7 @@
     "files": {
       "patterns": [
         "src/components/patterns/AdoptionCertificateSection.tsx",
-        "src/components/patterns/PrintPageHeader.tsx",
+        "src/components/patterns/DocumentToolbar.tsx",
         "src/components/patterns/printable-doc-config.ts"
       ],
       "ui": [],
@@ -737,7 +737,9 @@
     "tools": [
       "tools/gen-document-pdf.mjs"
     ],
-    "packages": [],
+    "packages": [
+      "react"
+    ],
     "csp": {},
     "env": [],
     "config": [],
@@ -1265,13 +1267,15 @@
   },
   "kennel-display-tools": {
     "entries": [
-      "src/components/patterns/KennelCards2UpSection.tsx"
+      "src/components/patterns/KennelCardFlyerSection.tsx"
     ],
     "files": {
       "patterns": [
         "src/components/patterns/ContentLink.tsx",
-        "src/components/patterns/KennelCards2UpSection.tsx",
-        "src/components/patterns/PetCard.tsx"
+        "src/components/patterns/DocumentToolbar.tsx",
+        "src/components/patterns/KennelCardFlyerSection.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetSheet.tsx"
       ],
       "ui": [
         "src/components/ui/button.tsx",
@@ -1279,6 +1283,7 @@
       ],
       "lib": [
         "src/lib/pet-age.ts",
+        "src/lib/pet-profile.ts",
         "src/lib/pet-status.ts",
         "src/lib/safe-url.ts",
         "src/lib/utils.ts"

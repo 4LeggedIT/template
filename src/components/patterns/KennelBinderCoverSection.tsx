@@ -6,7 +6,7 @@
  */
 import "@/styles/documents.css";
 import type { PrintableDocConfig } from "@/components/patterns/printable-doc-config";
-import PrintPageHeader from "@/components/patterns/PrintPageHeader";
+import DocumentToolbar from "@/components/patterns/DocumentToolbar";
 
 type KennelBinderCoverSectionProps = {
   config: PrintableDocConfig;
@@ -319,9 +319,11 @@ const KennelBinderCoverSection = ({
         }
       `}</style>
 
-      <PrintPageHeader
-        buttonLabel="Print Cover Page"
-        instructions="Print on Letter paper in portrait orientation."
+      <DocumentToolbar
+        title="Kennel Binder Cover Page"
+        description="The front cover for the kennel binder."
+        printLabel="Print Cover Page"
+        note="Print on Letter paper in portrait orientation."
       />
 
       <section className="doc-page kennel-cover-page">
