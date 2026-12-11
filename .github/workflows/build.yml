@@ -46,9 +46,12 @@ jobs:
         run: npm run typecheck --silent
 
       - name: Security Check (CSP registry, safe URLs, headers)
-        run: npm run security:check --silent
+        run: npm run csp:check --silent && npm run urls:check --silent && npm run headers:check --silent
 
       # qa:smoke:nojs:build runs `npm run build` first (event recurrence, links check, prerender,
       # check-seo-meta), then the smoke test. A separate Links Check or Build step only repeats that work.
       - name: No-JS Smoke (build + smoke)
         run: npm run qa:smoke:nojs:build --silent
+
+      - name: Dependency Audit (high/critical advisories)
+        run: npm run audit:check --silent
