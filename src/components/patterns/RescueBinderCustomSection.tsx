@@ -1,16 +1,16 @@
 /**
  * SHARED PATTERN: do not edit in a site repo.
  * Source: github.com/4LeggedIT/internal-tools
- *   4leggedit-websites/templates-sources/patterns/KennelBinderCustomSection.tsx
+ *   4leggedit-websites/templates-sources/patterns/RescueBinderCustomSection.tsx
  * Change it there, then sync it to every site.
  */
 import { useEffect, useMemo, useState } from "react";
 import DocumentToolbar, { ToolbarField } from "@/components/patterns/DocumentToolbar";
-import KennelBinderPagesSection from "@/components/patterns/KennelBinderPagesSection";
+import RescueBinderPagesSection from "@/components/patterns/RescueBinderPagesSection";
 import type { PetCardItem } from "@/components/patterns/PetCard";
 import type { PrintableDocConfig } from "@/components/patterns/printable-doc-config";
 
-type KennelBinderCustomSectionProps = {
+type RescueBinderCustomSectionProps = {
   config: PrintableDocConfig;
 };
 
@@ -30,7 +30,7 @@ const blankForm = {
   goodWithCats: false,
 };
 
-const KennelBinderCustomSection = ({ config }: KennelBinderCustomSectionProps) => {
+const RescueBinderCustomSection = ({ config }: RescueBinderCustomSectionProps) => {
   const { orgName, logoSrc, adoptUrl, fosterUrl, contact } = config;
   const contactLine = [contact.phoneDisplay, contact.website?.replace(/^https?:\/\/(www\.)?/, "")].filter(Boolean).join(" · ");
 
@@ -53,7 +53,7 @@ const KennelBinderCustomSection = ({ config }: KennelBinderCustomSectionProps) =
     setForm((current) => ({ ...current, [key]: value }));
 
   const pet: PetCardItem = {
-    id: "custom-kennel-binder-page",
+    id: "custom-rescue-binder-page",
     name: form.name || "Pet Name",
     imageSrc: uploadedPhotoUrl || photoUrl,
     imageAlt: form.name ? `Photo of ${form.name}` : "Pet photo",
@@ -93,7 +93,7 @@ const KennelBinderCustomSection = ({ config }: KennelBinderCustomSectionProps) =
   return (
     <div>
       <DocumentToolbar
-        title="Kennel Binder Page - Manual"
+        title="Rescue Binder Page - Manual"
         description="Fill in the details by hand. The page below uses the Kennel Card Flyer format and prints as one page."
         printLabel="Print This Binder Page"
         note="Print on Letter paper in portrait orientation."
@@ -123,7 +123,7 @@ const KennelBinderCustomSection = ({ config }: KennelBinderCustomSectionProps) =
         </ToolbarField>
       </DocumentToolbar>
 
-      <KennelBinderPagesSection
+      <RescueBinderPagesSection
         pets={[pet]}
         orgName={orgName}
         orgLogoSrc={logoSrc}
@@ -136,4 +136,4 @@ const KennelBinderCustomSection = ({ config }: KennelBinderCustomSectionProps) =
   );
 };
 
-export default KennelBinderCustomSection;
+export default RescueBinderCustomSection;

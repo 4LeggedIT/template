@@ -19,19 +19,19 @@ const tools = [
     component: "KennelCardFlyerSection.tsx",
   },
   {
-    key: "kennelBinderPages",
-    href: "/tools/kennel-binder-pages",
-    component: "KennelBinderPagesSection.tsx",
+    key: "rescueBinderPages",
+    href: "/tools/rescue-binder-pages",
+    component: "RescueBinderPagesSection.tsx",
   },
   {
-    key: "kennelBinderCustom",
-    href: "/tools/kennel-binder-custom",
-    component: "KennelBinderCustomSection.tsx",
+    key: "rescueBinderCustom",
+    href: "/tools/rescue-binder-custom",
+    component: "RescueBinderCustomSection.tsx",
   },
   {
-    key: "kennelBinder2Up",
-    href: "/tools/kennel-binder-2up",
-    component: "KennelBinder2UpSection.tsx",
+    key: "rescueBinder2Up",
+    href: "/tools/rescue-binder-2up",
+    component: "RescueBinder2UpSection.tsx",
   },
   {
     key: "kennelCards2Up",

@@ -57,9 +57,9 @@ import NewsArticleExamplePage from "@/pages/news/NewsArticleExamplePage";
 import NewsVideoArticleExamplePage from "@/pages/news/NewsVideoArticleExamplePage";
 import NewsSocialEmbedArticleExamplePage from "@/pages/news/NewsSocialEmbedArticleExamplePage";
 import AdoptableSlideshowPage from "@/pages/tools/AdoptableSlideshowPage";
-import KennelBinder2UpPage from "@/pages/tools/KennelBinder2UpPage";
-import KennelBinderCustomPage from "@/pages/tools/KennelBinderCustomPage";
-import KennelBinderPagesPage from "@/pages/tools/KennelBinderPagesPage";
+import RescueBinder2UpPage from "@/pages/tools/RescueBinder2UpPage";
+import RescueBinderCustomPage from "@/pages/tools/RescueBinderCustomPage";
+import RescueBinderPagesPage from "@/pages/tools/RescueBinderPagesPage";
 import KennelCardFlyerPage from "@/pages/tools/KennelCardFlyerPage";
 import KennelCards2UpPage from "@/pages/tools/KennelCards2UpPage";
 import DocumentsIndexPage from "@/pages/tools/DocumentsIndexPage";
@@ -167,9 +167,9 @@ const AppRoutes = () => {
       </Route>
       <Route path="/examples/application-process/received/:id" element={<ApplicationConfirmationExamplePage />} />
       <Route path="/tools/adoptable-slideshow" element={<AdoptableSlideshowPage />} />
-      <Route path="/tools/kennel-binder-2up" element={<KennelBinder2UpPage />} />
-      <Route path="/tools/kennel-binder-custom" element={<KennelBinderCustomPage />} />
-      <Route path="/tools/kennel-binder-pages" element={<KennelBinderPagesPage />} />
+      <Route path="/tools/rescue-binder-2up" element={<RescueBinder2UpPage />} />
+      <Route path="/tools/rescue-binder-custom" element={<RescueBinderCustomPage />} />
+      <Route path="/tools/rescue-binder-pages" element={<RescueBinderPagesPage />} />
       <Route path="/tools/kennel-card-flyer" element={<KennelCardFlyerPage />} />
       <Route path="/tools/kennel-cards-2up" element={<KennelCards2UpPage />} />
       <Route path="/tools/documents-index" element={<DocumentsIndexPage />} />

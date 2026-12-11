@@ -1,18 +1,18 @@
-import KennelBinderCustomSection from "@/components/patterns/KennelBinderCustomSection";
+import RescueBinderCustomSection from "@/components/patterns/RescueBinderCustomSection";
 import SEOHead from "@/components/patterns/SEOHead";
 import { printableDocExampleConfig } from "@/data/printable-doc-example-config";
 
-const KennelBinderCustomPage = () => {
+const RescueBinderCustomPage = () => {
   return (
     <>
       <SEOHead
-        title="Kennel Binder Page - Manual"
-        canonicalPath="/tools/kennel-binder-custom"
+        title="Rescue Binder Page - Manual"
+        canonicalPath="/tools/rescue-binder-custom"
         description="Print tool: fill in an animal's details by hand, with dropdowns for gender, size and age, and print one page in the Kennel Card Flyer format."
       />
-      <KennelBinderCustomSection config={printableDocExampleConfig} />
+      <RescueBinderCustomSection config={printableDocExampleConfig} />
     </>
   );
 };
 
-export default KennelBinderCustomPage;
+export default RescueBinderCustomPage;

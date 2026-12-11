@@ -9,7 +9,7 @@
       "title": "Presentación de Mascotas Adoptables",
       "description": "Una presentación de mascotas adoptables que avanza sola, para una pantalla de recepción o un kiosco. En pantalla completa solo se ve la diapositiva, y los controles se ocultan hasta que mueva el ratón."
     },
-    "kennelBinder2Up": {
+    "rescueBinder2Up": {
       "title": "Tarjetas de Carpeta de Perrera (2 por página)",
       "description": "Elija hasta dos perros del manifiesto e imprima una página tamaño carta con dos tarjetas de carpeta de perrera una junto a la otra, lista para una carpeta física en el refugio."
     },
@@ -21,11 +21,11 @@
       "title": "Volante de Tarjeta de Perrera",
       "description": "Un volante de una página sobre un animal, con foto, tarifa, datos, descripción y un código QR a la página de ese animal. Los visitantes se lo llevan a casa."
     },
-    "kennelBinderPages": {
+    "rescueBinderPages": {
       "title": "Páginas de Carpeta de Perrera",
       "description": "Una página en formato de volante por cada animal adoptable, más códigos QR para adoptar y ser hogar de acogida. Imprímalas todas para una carpeta de perrera."
     },
-    "kennelBinderCustom": {
+    "rescueBinderCustom": {
       "title": "Página de Carpeta de Perrera - Manual",
       "description": "Complete los datos de un animal a mano e imprima una página en el mismo formato de volante. Úsela para un animal que aún no está en la lista."
     }
@@ -40,11 +40,11 @@
       "El Volante de Tarjeta de Perrera, las Tarjetas de Perrera, las Páginas de Carpeta, la Página de Carpeta - Manual y la presentación dibujan a cada animal con `PetSheet`, en tres tamaños: `flyer` (una página carta), `card` (una tarjeta horizontal, dos por página) y `slide` (16:9). Un animal se ve igual en papel y en pantalla. La foto nunca se recorta, y la diapositiva omite el Largo de pelaje y el Color porque la foto ya los muestra.",
       "Cada página abre con el encabezado compartido `DocumentToolbar`: un título, una descripción de una línea, los selectores, el botón de imprimir y una nota breve de impresión. Es blanco y nunca se imprime. Vea el estándar de Documentos.",
       "El Volante de Tarjeta de Perrera imprime un volante por animal, o todos los animales a una página cada uno. Las Tarjetas de Perrera (2 por página) imprimen dos tarjetas por página carta, elegidas de dos listas o todos los animales de dos en dos. Las Páginas de Carpeta imprimen una página en formato de volante por animal con códigos QR para adoptar y ser hogar de acogida. Cada una cabe exactamente en una hoja por página impresa.",
-      "`KennelBinderCustomSection` es la versión manual: escriba los datos (Género, Tamaño y Edad son menús desplegables con los mismos valores que PawPlacer) e imprime una página en formato de volante. Recibe un `config` (`PrintableDocConfig`) en lugar de una lista de mascotas.",
+      "`RescueBinderCustomSection` es la versión manual: escriba los datos (Género, Tamaño y Edad son menús desplegables con los mismos valores que PawPlacer) e imprime una página en formato de volante. Recibe un `config` (`PrintableDocConfig`) en lugar de una lista de mascotas.",
       "`AdoptableSlideshowSection` avanza sola (`slideIntervalMs`, predeterminado 6000 ms). En pantalla completa solo se ve la diapositiva, con controles de Anterior, Siguiente y Pausa que se ocultan hasta que mueva el ratón. Funcionan las flechas, la barra espaciadora y Esc.",
-      "`KennelBinder2UpSection` es la hoja de carpeta anterior de dos tarjetas. Para trabajo nuevo use las Páginas de Carpeta.",
+      "`RescueBinder2UpSection` es la hoja de carpeta anterior de dos tarjetas. Para trabajo nuevo use las Páginas de Carpeta.",
       "Todas las etiquetas se pueden reemplazar con la prop `labels` de cada componente.",
-      "Componentes: `template/src/components/patterns/PetSheet.tsx`, `KennelCardFlyerSection.tsx`, `KennelCards2UpSection.tsx`, `KennelBinderPagesSection.tsx`, `KennelBinderCustomSection.tsx`, `KennelBinder2UpSection.tsx`, `AdoptableSlideshowSection.tsx`, `DocumentToolbar.tsx`"
+      "Componentes: `template/src/components/patterns/PetSheet.tsx`, `KennelCardFlyerSection.tsx`, `KennelCards2UpSection.tsx`, `RescueBinderPagesSection.tsx`, `RescueBinderCustomSection.tsx`, `RescueBinder2UpSection.tsx`, `AdoptableSlideshowSection.tsx`, `DocumentToolbar.tsx`"
     ]
   }
 }

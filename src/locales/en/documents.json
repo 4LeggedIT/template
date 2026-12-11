@@ -38,7 +38,7 @@
   "standard": {
     "title": "Usage rules",
     "items": [
-      "A site's `/documents` index (`DocumentsIndexSection`, or a site-local page using the same `.doc-page` markup) groups its documents into labelled categories, in two columns. Which documents a site carries depends on the site: Certificate of Adoption and Pet Medical Record go in only when the site has adoptable pets (any shared adoptable module); business cards and the Kennel Binder set are opt-in, added only when the owner says so.",
+      "A site's `/documents` index (`DocumentsIndexSection`, or a site-local page using the same `.doc-page` markup) groups its documents into labelled categories, in two columns. Which documents a site carries depends on the site: Certificate of Adoption and Pet Medical Record go in only when the site has adoptable pets (any shared adoptable module); business cards and the Rescue Binder set are opt-in, added only when the owner says so.",
       "Every document and tool page opens with the shared `DocumentToolbar`: a title, a one-line description, an optional row of pickers or fields (`ToolbarField`), the primary Print button in the same place, any secondary buttons (`ToolbarButton`) and a short print note. It is white with a bottom border only, and it never prints. Do not hand-roll a header in a document section.",
       "Every printable must print to the page count it is designed for, with no blank last page and no on-screen controls on paper. Check each route by printing it to PDF and counting pages.",
       "`AdoptionCertificateSection` and `PetMedicalRecordSection` are dedicated, purpose-built components — use them instead of hand-rolling a document layout for these two required document types.",

@@ -1,7 +1,7 @@
 /**
  * SHARED PATTERN: do not edit in a site repo.
  * Source: github.com/4LeggedIT/internal-tools
- *   4leggedit-websites/templates-sources/patterns/KennelBinder2UpSection.tsx
+ *   4leggedit-websites/templates-sources/patterns/RescueBinder2UpSection.tsx
  * Change it there, then sync it to every site.
  */
 import DocumentToolbar from "@/components/patterns/DocumentToolbar";
@@ -9,7 +9,7 @@ import { useState } from "react";
 import { resolvePetAgeLabel } from "@/lib/pet-age";
 import type { PetCardItem } from "@/components/patterns/PetCard";
 
-export type KennelBinder2UpSectionLabels = {
+export type RescueBinder2UpSectionLabels = {
   loadingPets?: string;
   emptySlot?: string;
   printButton?: string;
@@ -22,17 +22,17 @@ export type KennelBinder2UpSectionLabels = {
 
 const SLOT_COUNT = 2;
 
-type KennelBinder2UpSectionProps = {
+type RescueBinder2UpSectionProps = {
   pets: PetCardItem[];
   isLoading?: boolean;
   orgName: string;
   orgLogoSrc?: string;
   orgTagline?: string;
   adoptUrl: string;
-  labels?: KennelBinder2UpSectionLabels;
+  labels?: RescueBinder2UpSectionLabels;
 };
 
-const KennelBinder2UpSection = ({
+const RescueBinder2UpSection = ({
   pets,
   isLoading = false,
   orgName,
@@ -40,7 +40,7 @@ const KennelBinder2UpSection = ({
   orgTagline,
   adoptUrl,
   labels = {},
-}: KennelBinder2UpSectionProps) => {
+}: RescueBinder2UpSectionProps) => {
   const {
     loadingPets = "Loading dogs…",
     emptySlot = "Empty slot",
@@ -79,7 +79,7 @@ const KennelBinder2UpSection = ({
       `}</style>
 
       <DocumentToolbar
-        title="Kennel Binder Cards (2 per page)"
+        title="Rescue Binder Cards (2 per page)"
         description="Choose up to 2 dogs and print a single letter page with 2 cards side by side. Empty slots print as blank placeholders."
       />
 
@@ -157,4 +157,4 @@ const KennelBinder2UpSection = ({
   );
 };
 
-export default KennelBinder2UpSection;
+export default RescueBinder2UpSection;

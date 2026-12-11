@@ -1,14 +1,14 @@
 /**
  * SHARED PATTERN: do not edit in a site repo.
  * Source: github.com/4LeggedIT/internal-tools
- *   4leggedit-websites/templates-sources/patterns/KennelBinderPagesSection.tsx
+ *   4leggedit-websites/templates-sources/patterns/RescueBinderPagesSection.tsx
  * Change it there, then sync it to every site.
  */
 import PetSheet, { PetSheetStyles, type PetSheetLabels } from "@/components/patterns/PetSheet";
 import type { PetCardItem } from "@/components/patterns/PetCard";
 import DocumentToolbar from "@/components/patterns/DocumentToolbar";
 
-export type KennelBinderPagesSectionLabels = {
+export type RescueBinderPagesSectionLabels = {
   loadingPets?: string;
   printButton?: string;
   /** Shown when the pet has no `adoptionFeeLabel` of its own (for example "Dogs $350 / Cats $150"). */
@@ -25,7 +25,7 @@ export type KennelBinderPagesSectionLabels = {
   sheet?: PetSheetLabels;
 };
 
-type KennelBinderPagesSectionProps = {
+type RescueBinderPagesSectionProps = {
   pets: PetCardItem[];
   isLoading?: boolean;
   orgName: string;
@@ -39,11 +39,11 @@ type KennelBinderPagesSectionProps = {
   showAdoptionFee?: boolean;
   /** Set false when a page supplies its own header above this section (the manual page does). Default true. */
   showToolbar?: boolean;
-  labels?: KennelBinderPagesSectionLabels;
+  labels?: RescueBinderPagesSectionLabels;
 };
 
 /** One full page per animal, in the Kennel Card Flyer format, with "Ready to adopt?" and "Can you foster?" QR boxes for binder readers. */
-const KennelBinderPagesSection = ({
+const RescueBinderPagesSection = ({
   pets,
   isLoading = false,
   orgName,
@@ -55,16 +55,16 @@ const KennelBinderPagesSection = ({
   showAdoptionFee = true,
   showToolbar = true,
   labels = {},
-}: KennelBinderPagesSectionProps) => {
+}: RescueBinderPagesSectionProps) => {
   const {
     loadingPets = "Loading pets...",
-    printButton = "Print Kennel Binder Pages",
+    printButton = "Print Rescue Binder Pages",
     defaultFee = "",
     adoptHeading = "Ready to adopt?",
     adoptDescription = "Complete the adoption application so our team can review fit and next steps.",
     fosterHeading = "Can you foster?",
     fosterDescription = "Apply to provide temporary care while pets wait for placement or adoption.",
-    screenTitle = "Kennel Binder Pages",
+    screenTitle = "Rescue Binder Pages",
     screenDescription = "Print one full-page profile for each adoptable pet. Each page has the pet's details, photo, description and application links.",
     noPets = "No adoptable pets found yet.",
     instructions = "Print on Letter paper in portrait orientation.",
@@ -124,4 +124,4 @@ const KennelBinderPagesSection = ({
   );
 };
 
-export default KennelBinderPagesSection;
+export default RescueBinderPagesSection;

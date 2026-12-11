@@ -1,14 +1,14 @@
 /**
  * SHARED PATTERN: do not edit in a site repo.
  * Source: github.com/4LeggedIT/internal-tools
- *   4leggedit-websites/templates-sources/patterns/KennelBinderCoverSection.tsx
+ *   4leggedit-websites/templates-sources/patterns/RescueBinderCoverSection.tsx
  * Change it there, then sync it to every site.
  */
 import "@/styles/documents.css";
 import type { PrintableDocConfig } from "@/components/patterns/printable-doc-config";
 import DocumentToolbar from "@/components/patterns/DocumentToolbar";
 
-type KennelBinderCoverSectionProps = {
+type RescueBinderCoverSectionProps = {
   config: PrintableDocConfig;
   eyebrow?: string;
   title?: string;
@@ -73,7 +73,7 @@ const PawWatermark = ({ style }: { style: React.CSSProperties }) => (
   </div>
 );
 
-const KennelBinderCoverSection = ({
+const RescueBinderCoverSection = ({
   config,
   eyebrow,
   title = "Adoptable Pet Binder",
@@ -83,7 +83,7 @@ const KennelBinderCoverSection = ({
   adoptBody = "Apply to adopt a pet and our team will follow up about fit, next steps, and current availability.",
   fosterLabel = "Able to Foster?",
   fosterBody = "Apply to foster and help provide temporary care while pets wait for placement or adoption.",
-}: KennelBinderCoverSectionProps) => {
+}: RescueBinderCoverSectionProps) => {
   const { orgName, orgTagline, logoSrc, adoptUrl, fosterUrl, contact, social } = config;
   const cleanUrl = contact.website.replace(/^https?:\/\//, "");
 
@@ -320,8 +320,8 @@ const KennelBinderCoverSection = ({
       `}</style>
 
       <DocumentToolbar
-        title="Kennel Binder Cover Page"
-        description="The front cover for the kennel binder."
+        title="Rescue Binder Cover Page"
+        description="The front cover for the rescue binder."
         printLabel="Print Cover Page"
         note="Print on Letter paper in portrait orientation."
       />
@@ -382,4 +382,4 @@ const KennelBinderCoverSection = ({
   );
 };
 
-export default KennelBinderCoverSection;
+export default RescueBinderCoverSection;

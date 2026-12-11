@@ -1,17 +1,17 @@
-import KennelBinderPagesSection from "@/components/patterns/KennelBinderPagesSection";
+import RescueBinderPagesSection from "@/components/patterns/RescueBinderPagesSection";
 import SEOHead from "@/components/patterns/SEOHead";
 import { kennelExamplePets } from "@/data/kennel-example-pets";
 import { exampleImages } from "@/data/examples/images";
 
-const KennelBinderPagesPage = () => {
+const RescueBinderPagesPage = () => {
   return (
     <>
       <SEOHead
-        title="Kennel Binder Pages"
-        canonicalPath="/tools/kennel-binder-pages"
-        description="Print tool: one flyer-format page per adoptable animal, with adopt and foster QR codes, for a kennel binder."
+        title="Rescue Binder Pages"
+        canonicalPath="/tools/rescue-binder-pages"
+        description="Print tool: one flyer-format page per adoptable animal, with adopt and foster QR codes, for a rescue binder."
       />
-      <KennelBinderPagesSection
+      <RescueBinderPagesSection
         pets={kennelExamplePets}
         orgName="Example Rescue"
         orgLogoSrc={exampleImages.exampleLogo}
@@ -24,4 +24,4 @@ const KennelBinderPagesPage = () => {
   );
 };
 
-export default KennelBinderPagesPage;
+export default RescueBinderPagesPage;

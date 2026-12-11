@@ -9,9 +9,9 @@
       "title": "Adoptable Pets Slideshow",
       "description": "A slideshow of adoptable pets that advances on its own, for a lobby TV or kiosk. Full screen shows only the slide, and the controls hide until you move the mouse."
     },
-    "kennelBinder2Up": {
-      "title": "Kennel Binder Cards (2-Up)",
-      "description": "Pick up to two dogs from the manifest and print one letter page with two kennel binder cards side by side, ready for a physical binder at the shelter."
+    "rescueBinder2Up": {
+      "title": "Rescue Binder Cards (2-Up)",
+      "description": "Pick up to two dogs from the manifest and print one letter page with two rescue binder cards side by side, ready for a physical binder at the shelter."
     },
     "kennelCards2Up": {
       "title": "Kennel Cards (2-Up)",
@@ -21,12 +21,12 @@
       "title": "Kennel Card Flyer",
       "description": "A one-page flyer about one animal, with photo, fee, facts, description and a QR code to that animal's page. Visitors take it home."
     },
-    "kennelBinderPages": {
-      "title": "Kennel Binder Pages",
-      "description": "One flyer-format page per adoptable animal, plus adopt and foster QR codes. Print them all for a kennel binder."
+    "rescueBinderPages": {
+      "title": "Rescue Binder Pages",
+      "description": "One flyer-format page per adoptable animal, plus adopt and foster QR codes. Print them all for a rescue binder."
     },
-    "kennelBinderCustom": {
-      "title": "Kennel Binder Page - Manual",
+    "rescueBinderCustom": {
+      "title": "Rescue Binder Page - Manual",
       "description": "Fill in an animal's details by hand and print one page in the same flyer format. Use it for an animal that is not in the list yet."
     }
   },
@@ -37,14 +37,14 @@
       "These are standalone print and display pages, not sections to place inside a normal page. Mount their routes (`/tools/*`, or `/documents/*` on a client site) outside the shared `SiteLayout`/`AppShell` wrapper so no site header or footer prints with them.",
       "Every page except the manual one takes the same core props: `pets` (`PetCardItem[]`), `orgName`, optional `orgLogoSrc` and `adoptUrl`. Pass the same pet list the adoptable-pets page uses, whether it comes from a local list, a PawPlacer feed or another adapter, so a new feed shows up everywhere without extra work.",
       "Pass `profileUrl={(pet) => ...}` so each QR code opens that animal's own page, and `contactLine` for the line under the logo. Without `profileUrl` the QR code falls back to `adoptUrl`.",
-      "The Kennel Card Flyer, Kennel Cards, Kennel Binder Pages, Kennel Binder Page - Manual and the slideshow all draw each animal with `PetSheet`, in three sizes: `flyer` (a letter page), `card` (a landscape card, two to a page) and `slide` (16:9). An animal looks the same on paper and on screen. The photo is never cropped, and the slide leaves out Coat length and Color because the photo shows them.",
+      "The Kennel Card Flyer, Kennel Cards, Rescue Binder Pages, Rescue Binder Page - Manual and the slideshow all draw each animal with `PetSheet`, in three sizes: `flyer` (a letter page), `card` (a landscape card, two to a page) and `slide` (16:9). An animal looks the same on paper and on screen. The photo is never cropped, and the slide leaves out Coat length and Color because the photo shows them.",
       "Each page opens with the shared `DocumentToolbar` header: a title, a one-line description, any pickers, the Print button and a short print note. It is white and never prints. See the Documents standard.",
-      "Kennel Card Flyer prints one flyer per animal, or every animal one per page. Kennel Cards (2-Up) prints two cards per letter page, picked from two lists or all animals two per page. Kennel Binder Pages prints one flyer-format page per animal with adopt and foster QR codes. Each fits exactly one sheet per printed page.",
-      "`KennelBinderCustomSection` is the manual version: type in the details (Gender, Size and Age are dropdowns using the same values as PawPlacer) and it prints one page in the flyer format. It takes a `config` (`PrintableDocConfig`) instead of a pet list.",
+      "Kennel Card Flyer prints one flyer per animal, or every animal one per page. Kennel Cards (2-Up) prints two cards per letter page, picked from two lists or all animals two per page. Rescue Binder Pages prints one flyer-format page per animal with adopt and foster QR codes. Each fits exactly one sheet per printed page.",
+      "`RescueBinderCustomSection` is the manual version: type in the details (Gender, Size and Age are dropdowns using the same values as PawPlacer) and it prints one page in the flyer format. It takes a `config` (`PrintableDocConfig`) instead of a pet list.",
       "`AdoptableSlideshowSection` advances by itself (`slideIntervalMs`, default 6000 ms). Full screen shows only the slide, with Previous, Next and Pause controls that hide until the mouse moves. Arrow keys, Space and Esc work.",
-      "`KennelBinder2UpSection` is the older two-card binder sheet. Use Kennel Binder Pages instead for new work.",
+      "`RescueBinder2UpSection` is the older two-card binder sheet. Use Rescue Binder Pages instead for new work.",
       "All labels can be overridden with each component's `labels` prop.",
-      "Components: `template/src/components/patterns/PetSheet.tsx`, `KennelCardFlyerSection.tsx`, `KennelCards2UpSection.tsx`, `KennelBinderPagesSection.tsx`, `KennelBinderCustomSection.tsx`, `KennelBinder2UpSection.tsx`, `AdoptableSlideshowSection.tsx`, `DocumentToolbar.tsx`"
+      "Components: `template/src/components/patterns/PetSheet.tsx`, `KennelCardFlyerSection.tsx`, `KennelCards2UpSection.tsx`, `RescueBinderPagesSection.tsx`, `RescueBinderCustomSection.tsx`, `RescueBinder2UpSection.tsx`, `AdoptableSlideshowSection.tsx`, `DocumentToolbar.tsx`"
     ]
   }
 }
