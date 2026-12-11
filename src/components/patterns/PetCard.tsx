@@ -223,7 +223,10 @@ const PetCard = ({
     [badWithLabel, badWithItems],
   ];
 
-  const healthLine = hasHealthData(pet) ? (
+  // Health facts (spayed/neutered, vaccinated, microchipped) belong on the pet's profile page; the adoptable card stays
+  // to adoption basics. Placement cards (a pet listed for rescues to pull) have no profile page, so they keep the line.
+  const showHealth = variant !== "adoptable";
+  const healthLine = showHealth && hasHealthData(pet) ? (
     <p className="text-xs text-muted-foreground">
       {[
         toBooleanLabel(spayNeuterLabel, pet.isSpayedNeutered, yesLabel, noLabel),
@@ -295,7 +298,7 @@ const PetCard = ({
       pet.temperament ||
       pet.postedAt ||
       pet.expiresAt ||
-      hasHealthData(pet),
+      (showHealth && hasHealthData(pet)),
   );
 
   return (

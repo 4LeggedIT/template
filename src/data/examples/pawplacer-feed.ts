@@ -57,6 +57,8 @@ export const pawPlacerFeedExample: AdoptablePetLocalItem[] = feedDogs.map((dog) 
     statusLabel: "Available",
     temperament: dog.temperament,
     isSpayedNeutered: true,
+    isVaccinated: true,
+    isMicrochipped: true,
     goodWithDogs: dog.goodWith?.dogs,
     goodWithKids: dog.goodWith?.kids,
     goodWithCats: dog.goodWith?.cats,

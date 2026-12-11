@@ -2,7 +2,7 @@
 // Source: github.com/4LeggedIT/internal-tools
 //   4leggedit-websites/templates-sources/tools/animal-sync/
 // Change it there, then sync it to every site.
-// PawPlacer SDK 3.0 adapter (npm "pawplacer-sdk"). Same contract and the same normalized output as adapters/pawplacer.mjs
+// PawPlacer SDK 3.0 adapter (npm "pawplacer-sdk"). Same contract and the same normalized output as adapters/pawplacer-api.mjs
 // (REST API v2), so a site switches by setting `"adapter": "pawplacer-sdk"` on its pawplacer source; ids stay
 // "pawplacer:<id>", so slugs and profile URLs do not change.
 // Config: { adapter: "pawplacer-sdk", apiKeyEnv, baseUrl, imageBase, publicStatuses, organizationId, strictForm, fixture }
@@ -20,6 +20,7 @@
 //     instead of false.
 // The SDK is server-only and needs Node 22.12+. It is imported on first use, so a site that never selects this adapter
 // does not need it installed.
+import { healthFlags } from "../core/health.mjs";
 const BASE = "https://www.pawplacer.com";
 const IMAGE_BASE = "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/"; // undocumented; mirror at sync time
 const VIDEO = /\.(mp4|mov|m4v|webm|avi|mkv)(\?|#|$)/i;
@@ -137,6 +138,7 @@ export const pawplacerSdk = {
         specialNeeds: r.special_needs ?? [], tags: r.tags ?? [],
         // null = not recorded. The REST API reported false for that, which cards showed as "Spayed/neutered: No".
         spayed: typeof r.spayed === "boolean" ? r.spayed : undefined,
+        ...healthFlags({ tags: r.tags, custom: r, chip: r.microchip_id }, cfg),
         birthDate: day(r.birthday),
         ageMonths: !r.birthday && hasAge ? months : undefined,
         ageAsOf: day(r.updated_at),

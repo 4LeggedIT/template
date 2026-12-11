@@ -31,6 +31,15 @@ describe("PetCard adoptable variant", () => {
     expect(screen.queryByText("(Nonny)")).not.toBeInTheDocument();
   });
 
+  it("keeps the health line (spayed/neutered, vaccinated, microchipped) off the adoptable card but on the placement card", () => {
+    const health = { isSpayedNeutered: true, isVaccinated: true, isMicrochipped: true };
+    const { rerender } = render(<PetCard pet={{ ...pet, ...health }} variant="adoptable" />);
+    expect(screen.queryByText(/Microchipped/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Spayed/)).not.toBeInTheDocument();
+    rerender(<PetCard pet={{ ...pet, ...health }} variant="placement" />);
+    expect(screen.getByText(/Microchipped: Yes/)).toBeInTheDocument();
+  });
+
   it("shows the coat length beside size and color", () => {
     render(<PetCard pet={{ ...pet, size: "Medium", coatLength: "Short coat" }} variant="adoptable" />);
     expect(screen.getByText("Short coat")).toBeInTheDocument();

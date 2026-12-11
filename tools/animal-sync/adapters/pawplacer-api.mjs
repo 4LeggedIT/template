@@ -3,6 +3,7 @@
 //   4leggedit-websites/templates-sources/tools/animal-sync/
 // Change it there, then sync it to every site.
 // PawPlacer REST API v2 adapter. Config: { apiKeyEnv, baseUrl, imageBase, publicStatuses, fixture }
+import { healthFlags } from "../core/health.mjs";
 const BASE = "https://www.pawplacer.com";
 // 2.1.0 returns weights as "45lbs" for imported and hand-entered pets alike (PawPlacer support, 2026-12-07).
 const API_VERSION = "2.1.0";
@@ -34,7 +35,7 @@ const feeAmount = (v) => {
 const day = (iso) => (iso ? String(iso).slice(0, 10) : undefined);
 const IMAGE_BASE = "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/"; // undocumented; mirror at sync time
 
-export const pawplacer = {
+export const pawplacerApi = {
   name: "pawplacer",
 
   /** Pages through /api/pets (limit 100). `cfg.fixture` replays a recorded payload offline. */
@@ -80,6 +81,7 @@ export const pawplacer = {
         goodWithOther: other(gw), badWithOther: other(bw),
         specialNeeds: r.special_needs ?? [], tags: r.tags ?? [],
         spayed: r.spayed,
+        ...healthFlags({ tags: r.tags, custom: r.custom_field_data, chip: r.microchip_id }, cfg),
         birthDate: day(r.age_birthday),
         ageMonths: !r.age_birthday && hasAge ? months : undefined,
         ageAsOf: day(r.updated_at),

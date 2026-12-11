@@ -7,7 +7,7 @@ node tools/animal-sync/cli.mjs --config animal-sync.config.json [--source pawpla
 node --test tools/animal-sync/test/
 ```
 
-- **Adapters** (`adapters/`): `pawplacer` (REST API v2, `x-api-key` from `PAWPLACER_API_KEY`), `manifest` (hand-kept JSON). A new source (e.g. ShelterLuv) = one adapter exposing `fetch(cfg)` and `normalize(raw, cfg)` that returns `NormalizedPet[]` (`core/schema.mjs`), plus a config block.
+- **Adapters** (`adapters/`): `adapters/pawplacer-api.mjs` (REST API v2, `x-api-key` from `PAWPLACER_API_KEY`; export `pawplacerApi`; a config source named `pawplacer` still finds it, and `adapter: "pawplacer-api"` also works), `adapters/pawplacer-sdk.mjs` (see below), `manifest` (hand-kept JSON). A new source (e.g. ShelterLuv) = one adapter exposing `fetch(cfg)` and `normalize(raw, cfg)` that returns `NormalizedPet[]` (`core/schema.mjs`), plus a config block.
 - **Eligibility is per source**: PawPlacer needs `publicStatuses` (the API does not say which statuses are public; `show_public` is true even for Hold). Sample, non-public and imageless pets are dropped and reported.
 - **Weight** comes back from PawPlacer as `"45lbs"` for pets added in the app, but as a JSON string (`{"weightPounds":45,"weightKilograms":20.41,"preferredUnit":"pounds"}`) for pets loaded through the CSV Data Uploader. The adapter turns either into `"45 lbs"` (or kg when `preferredUnit` is kilograms).
 - **Ids** are `<source>:<sourceId>`; sources never collide. Each card also gets a `slug` (name plus the tail of the id, for example `willow-000001`) for its profile page, and a `species`.
@@ -48,6 +48,10 @@ The PawPlacer adapter reads each pet's **Alternative Names** (API `alternative_n
 The adapter also reads each pet's **Coat length** (API `coat_length`: short, medium, long, wire, hairless, curly) into `coatLength` as a label ("Short coat", or "Hairless"); a pet with none gets no field. The card shows it as a chip and the profile as a "Coat" row. Petfinder requires a coat length for every dog, so a PawPlacer account that publishes there has it set on every pet.
 
 The adapter also carries every PawPlacer **Good with** and **Bad with** value beyond dogs, kids and cats (House Trained, Families, First-Time Owners, ...) as `goodWithOther` / `badWithOther`, plus **Special needs** and **Tags**, as comma-separated labels. Good with and Bad with values show on the card and the profile; Special needs and Tags on the profile only. An unknown value PawPlacer adds later is split into words and shown. Internal fields (adopter, microchip, vet, intake dates, notes, custom fields) are never written.
+
+## Microchipped and Vaccinated
+
+Neither PawPlacer API returns vaccination records, and `microchip_id` is internal-only (REST returns null, the SDK leaves it out, unless the key has "Read internal pet fields"). So the rescue sets the two flags itself: two **Yes/No fields on the Pet form** (Settings > Forms > Pet form > Health & Medical > Add field; keys `microchipped` and `vaccinated`; leave "Internal only" unchecked) or **tags** with the same names. `core/health.mjs` reads them (REST: `custom_field_data.<key>`; SDK: the plain key; then the tag) and writes `microchipped: true` / `vaccinated: true` only when set. Blank or No shows nothing. The microchip number is never read into the output. The card output carries `isMicrochipped` / `isVaccinated`; the profile's Health line shows them, the adoptable card does not. Rename a tag or field per site with `healthFlags: { vaccinated: { tag: "Shots current" } }` in the source config. Vaccinated is the rescue's statement that the dog is current, so set it by hand when the shots are.
 
 ## Profile pages
 

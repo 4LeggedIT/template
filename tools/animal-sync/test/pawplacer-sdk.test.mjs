@@ -7,7 +7,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { pawplacer } from "../adapters/pawplacer.mjs";
+import { pawplacerApi } from "../adapters/pawplacer-api.mjs";
 import { pawplacerSdk, hiddenFormFields } from "../adapters/pawplacer-sdk.mjs";
 import { runPipeline } from "../core/pipeline.mjs";
 import { assertNormalized } from "../core/schema.mjs";
@@ -18,7 +18,7 @@ const sdk = JSON.parse(readFileSync(new URL("../fixtures/pawplacer-sdk-pets.json
 const cfg = { publicStatuses: ["Available"], organizationId: "ORG" };
 const base = (o = {}) => ({ ...rest.pets[0], ...o });
 const run = (restPets, c = cfg) => ({
-  rest: pawplacer.normalize({ pets: restPets }, c),
+  rest: pawplacerApi.normalize({ pets: restPets }, c),
   sdk: pawplacerSdk.normalize({ pets: restPets.map(toSdkPet), statusLabels: sdk.statusLabels }, c),
 });
 
@@ -154,4 +154,27 @@ test("sdk: spayed null (not recorded) is left unset, not shown as No; true and f
 test("sdk: age_category baby stays baby (the REST API's youngest has no 3.0 equivalent)", () => {
   const [p] = pawplacerSdk.normalize({ pets: [{ ...toSdkPet(base()), age_category: "baby" }], statusLabels: {} }, cfg);
   assert.equal(p.ageCategory, "baby");
+});
+
+test("health flags: tag or Yes/No field sets microchipped/vaccinated on both adapters; absent otherwise; other tags and the chip number never leak", () => {
+  const flags = (pet) => {
+    const { rest: r, sdk: s } = run([pet]);
+    return [r[0], s[0]].map((p) => ({ microchipped: p.microchipped, vaccinated: p.vaccinated, tags: p.tags }));
+  };
+  // by tag, case-insensitive
+  for (const f of flags(base({ tags: ["microchipped", "VACCINATED"] }))) assert.deepEqual([f.microchipped, f.vaccinated], [true, true]);
+  // by Yes/No field (REST custom_field_data, SDK plain key)
+  const sdkPet = { ...toSdkPet(base()), vaccinated: true };
+  assert.equal(pawplacerSdk.normalize({ pets: [sdkPet], statusLabels: {} }, cfg)[0].vaccinated, true);
+  assert.equal(pawplacerApi.normalize({ pets: [base({ custom_field_data: { vaccinated: true } })] }, cfg)[0].vaccinated, true);
+  // nothing set, or No: key stays absent so nothing is shown
+  for (const f of flags(base({ tags: ["Friendly"] }))) assert.deepEqual([f.microchipped, f.vaccinated], [undefined, undefined]);
+  assert.equal(pawplacerApi.normalize({ pets: [base({ custom_field_data: { vaccinated: false } })] }, cfg)[0].vaccinated, undefined);
+  // a chip number on file (internal-fields key) counts as microchipped, but the number itself is never in the output
+  const [chipped] = pawplacerApi.normalize({ pets: [base({ microchip_id: "900263005055920" })] }, cfg);
+  assert.equal(chipped.microchipped, true);
+  assert.equal(JSON.stringify(chipped).includes("900263005055920"), false);
+  // configurable names
+  const named = { ...cfg, healthFlags: { vaccinated: { tag: "Shots current" } } };
+  assert.equal(pawplacerApi.normalize({ pets: [base({ tags: ["Shots current"] })] }, named)[0].vaccinated, true);
 });

@@ -48,6 +48,8 @@ export function toPetCardItem(p, opts = {}) {
     tags: list(p.tags, compatLabel),
     badWithOther: list(p.badWithOther, compatLabel),
     isSpayedNeutered: p.sex === "unknown" ? undefined : p.spayed,
+    isMicrochipped: p.microchipped,
+    isVaccinated: p.vaccinated,
     statusLabel: p.status,
     postedAt: p.createdAt,
   });

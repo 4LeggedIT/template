@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { pawplacer } from "../adapters/pawplacer.mjs";
+import { pawplacerApi } from "../adapters/pawplacer-api.mjs";
 import { manifest } from "../adapters/manifest.mjs";
 import { runPipeline } from "../core/pipeline.mjs";
 import { toPetCardItem } from "../core/petcard.mjs";
@@ -13,10 +13,10 @@ import { assertNormalized } from "../core/schema.mjs";
 
 const fx = JSON.parse(readFileSync(new URL("../fixtures/pawplacer-pets.json", import.meta.url)));
 const cfg = { publicStatuses: ["Available"], organizationId: "ORG", fixture: fx };
-const adapters = { pawplacer, manifest };
+const adapters = { "pawplacer-api": pawplacerApi, pawplacer: pawplacerApi, manifest };
 
 test("pawplacer: every normalized pet satisfies the contract", () => {
-  for (const p of pawplacer.normalize(fx, cfg)) assertNormalized(p, "pawplacer");
+  for (const p of pawplacerApi.normalize(fx, cfg)) assertNormalized(p, "pawplacer");
 });
 
 test("pawplacer: Hold pet is dropped even though show_public is true", async () => {
@@ -26,32 +26,32 @@ test("pawplacer: Hold pet is dropped even though show_public is true", async () 
 });
 
 test("pawplacer: relative image paths resolve to the public bucket", () => {
-  const [p] = pawplacer.normalize(fx, cfg);
+  const [p] = pawplacerApi.normalize(fx, cfg);
   assert.match(p.images[0], /^https:\/\/xefcizbjaiorvdsckjqf\.supabase\.co\/storage\/v1\/object\/public\/images\//);
 });
 
 test("pawplacer: sample / private / imageless pets are ineligible", () => {
   const mk = (o) => ({ pets: [{ ...fx.pets[0], ...o }] });
-  const why = (o) => pawplacer.normalize(mk(o), cfg)[0].ineligibleReason;
+  const why = (o) => pawplacerApi.normalize(mk(o), cfg)[0].ineligibleReason;
   assert.equal(why({ is_sample: true }), "sample");
   assert.equal(why({ show_public: false }), "show_public:false");
   assert.equal(why({ image_url: "", image_urls: [] }), "no-image");
 });
 
 test("petcard mapping: Willow", () => {
-  const willow = pawplacer.normalize(fx, cfg).find((p) => p.name === "Willow");
+  const willow = pawplacerApi.normalize(fx, cfg).find((p) => p.name === "Willow");
   const c = toPetCardItem(willow);
   assert.equal(c.id, "pawplacer:00000000-0000-4000-8000-000000000001");
   assert.deepEqual([c.breed, c.secondaryBreed, c.birthDate, c.gender, c.size, c.color, c.weightLabel, c.isSpayedNeutered],
     ["Border Collie", "Mixed Breed", "2026-03-04", "Female", "Medium", "Black, White", "45 lbs", true]);
   assert.equal(c.ageLabel, undefined); // exact birthday replaces the category label
-  const juniper = toPetCardItem(pawplacer.normalize(fx, cfg).find((p) => p.name === "Juniper"));
+  const juniper = toPetCardItem(pawplacerApi.normalize(fx, cfg).find((p) => p.name === "Juniper"));
   assert.equal("description" in juniper, false); // empty strings are dropped
 });
 
 test("petcard mapping: unknown sex omits gender and spay flag", () => {
   const unknown = { pets: [{ ...fx.pets[0], sex: "unknown", spayed: false }] };
-  const c = toPetCardItem(pawplacer.normalize(unknown, cfg)[0]);
+  const c = toPetCardItem(pawplacerApi.normalize(unknown, cfg)[0]);
   assert.equal(c.gender, undefined);
   assert.equal(c.isSpayedNeutered, undefined);
 });
@@ -63,7 +63,7 @@ test("multi-source: manifest + pawplacer merge, ids are namespaced, no collision
   assert.equal(new Set(pets.map((p) => p.id)).size, pets.length);
 });
 
-test("pawplacer.fetch paginates until hasMore is false and sends x-api-key", async () => {
+test("pawplacerApi.fetch paginates until hasMore is false and sends x-api-key", async () => {
   process.env.TEST_KEY = "k";
   const calls = [];
   const fetchImpl = async (url, init) => {
@@ -71,7 +71,7 @@ test("pawplacer.fetch paginates until hasMore is false and sends x-api-key", asy
     const first = calls.length === 1;
     return { ok: true, json: async () => ({ pets: [fx.pets[first ? 0 : 1]], hasMore: first }) };
   };
-  const out = await pawplacer.fetch({ apiKeyEnv: "TEST_KEY" }, fetchImpl);
+  const out = await pawplacerApi.fetch({ apiKeyEnv: "TEST_KEY" }, fetchImpl);
   assert.equal(out.pets.length, 2);
   assert.match(calls[1][0], /offset=100/);
   assert.equal(calls[0][2], "2.1.0");
@@ -83,29 +83,29 @@ test("adapter contract violation is caught", () => {
 });
 
 test("exact age: birthday wins; else years/months become a reference age; else the category", () => {
-  const withBirthday = toPetCardItem(pawplacer.normalize(fx, cfg).find((p) => p.name === "Juniper"));
+  const withBirthday = toPetCardItem(pawplacerApi.normalize(fx, cfg).find((p) => p.name === "Juniper"));
   assert.deepEqual([withBirthday.birthDate, withBirthday.ageLabel, withBirthday.ageAtReferenceMonths], ["2024-01-15", undefined, undefined]);
-  const years = toPetCardItem(pawplacer.normalize(fx, cfg).find((p) => p.name === "Atlas"));
+  const years = toPetCardItem(pawplacerApi.normalize(fx, cfg).find((p) => p.name === "Atlas"));
   assert.deepEqual([years.birthDate, years.ageAtReferenceMonths, years.ageReferenceDate], [undefined, 36, "2026-08-05"]);
   const yearsMonths = { pets: [{ ...fx.pets[4], age_years: "1", age_months: "3" }] };
-  assert.equal(toPetCardItem(pawplacer.normalize(yearsMonths, cfg)[0]).ageAtReferenceMonths, 15);
+  assert.equal(toPetCardItem(pawplacerApi.normalize(yearsMonths, cfg)[0]).ageAtReferenceMonths, 15);
   const categoryOnly = { pets: [{ ...fx.pets[0], age_birthday: null }] };
-  assert.equal(toPetCardItem(pawplacer.normalize(categoryOnly, cfg)[0]).ageLabel, "Young");
+  assert.equal(toPetCardItem(pawplacerApi.normalize(categoryOnly, cfg)[0]).ageLabel, "Young");
 });
 
 test("apply link points at the pet's PawPlacer application; absent without organizationId", () => {
-  const willow = pawplacer.normalize(fx, cfg).find((p) => p.name === "Willow");
+  const willow = pawplacerApi.normalize(fx, cfg).find((p) => p.name === "Willow");
   assert.equal(toPetCardItem(willow).applyUrl, "https://www.pawplacer.com/adopter/ORG?petId=00000000-0000-4000-8000-000000000001");
-  assert.equal(pawplacer.normalize(fx, { ...cfg, organizationId: undefined })[0].applyUrl, undefined);
+  assert.equal(pawplacerApi.normalize(fx, { ...cfg, organizationId: undefined })[0].applyUrl, undefined);
 });
 
 test("weight gets a space between number and unit; other shapes pass through", () => {
-  const w = (weight) => pawplacer.normalize({ pets: [{ ...fx.pets[0], weight }] }, cfg)[0].weight;
+  const w = (weight) => pawplacerApi.normalize({ pets: [{ ...fx.pets[0], weight }] }, cfg)[0].weight;
   assert.deepEqual([w("85lbs"), w("85 lbs"), w("12.5kg"), w(null), w("about 60")], ["85 lbs", "85 lbs", "12.5 kg", undefined, "about 60"]);
 });
 
 test("weight from a CSV Data Uploader import (JSON string) is shown as plain text", () => {
-  const w = (weight) => pawplacer.normalize({ pets: [{ ...fx.pets[0], weight }] }, cfg)[0].weight;
+  const w = (weight) => pawplacerApi.normalize({ pets: [{ ...fx.pets[0], weight }] }, cfg)[0].weight;
   const json = (o) => JSON.stringify(o);
   assert.deepEqual(
     [
@@ -159,14 +159,14 @@ test("spotlight: manual entries and PawPlacer mix; undated manual entries never 
 test("spotlight item mapping: PawPlacer pet and manual entry both produce a DogSpotlightItem", async () => {
   const { toSpotlightItem } = await import("../core/spotlight.mjs");
   const ctx = { rescueId: "r", rescueName: "R", link: "provider" };
-  const juniper = pawplacer.normalize(fx, { ...cfg, organizationId: "ORG" }).find((p) => p.name === "Juniper");
+  const juniper = pawplacerApi.normalize(fx, { ...cfg, organizationId: "ORG" }).find((p) => p.name === "Juniper");
   const a = toSpotlightItem(juniper, ctx);
   assert.deepEqual([a.id, a.rescueId, a.breed, a.gender, a.birthDate, a.age], [juniper.id, "r", juniper.breed.join(" / "), "Female", "2024-01-15", undefined]);
   assert.equal(a.detailsUrl, `https://www.pawplacer.com/search/${juniper.sourceId}`);
   assert.match(toSpotlightItem(juniper, { ...ctx, link: "apply" }).detailsUrl, /\/adopter\/ORG\?petId=/);
   const m = toSpotlightItem(manifest.normalize([{ id: "m1", name: "Hand", image: "/i.webp", breed: "Lab", gender: "Male", detailsUrl: "https://x.test/m1" }])[0], ctx);
   assert.deepEqual([m.image, m.breed, m.gender, m.detailsUrl], ["/i.webp", "Lab", "Male", "https://x.test/m1"]);
-  const noAge = toSpotlightItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], age_birthday: null, age_years: null, age_months: null, age_category: "" }] }, cfg)[0], ctx);
+  const noAge = toSpotlightItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], age_birthday: null, age_years: null, age_months: null, age_category: "" }] }, cfg)[0], ctx);
   assert.equal("age" in noAge || "birthDate" in noAge, false); // nothing known, nothing shown
 });
 
@@ -182,13 +182,13 @@ test("pruneImages removes only files nothing references", async () => {
 });
 
 test("pawplacer: names are trimmed (a stray trailing space from the provider never reaches the page)", () => {
-  assert.equal(pawplacer.normalize({ pets: [{ ...fx.pets[0], name: "Jiyan " }] }, cfg)[0].name, "Jiyan");
+  assert.equal(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], name: "Jiyan " }] }, cfg)[0].name, "Jiyan");
 });
 
 test("spotlight link: profile (default) is the site's own profile page with the listings slug; page is one site page; both demand a path", async () => {
   const { toSpotlightItem } = await import("../core/spotlight.mjs");
   const { petSlug } = await import("../core/slug.mjs");
-  const [pet] = pawplacer.normalize(fx, { ...cfg, organizationId: "ORG" });
+  const [pet] = pawplacerApi.normalize(fx, { ...cfg, organizationId: "ORG" });
   const profile = toSpotlightItem(pet, { profilePath: "/adoptable-pets/" }).detailsUrl;
   assert.equal(profile, `/adoptable-pets/${petSlug(pet.name, pet.sourceId)}`);
   assert.equal(profile, `/adoptable-pets/${toPetCardItem(pet).slug}`); // same slug the listings give it
@@ -210,45 +210,45 @@ test("scheduled sync is inactive unless the site opts in", () => {
 });
 
 test("adoption fee: the pet's own fee becomes a $ label; blank, zero and junk show nothing", () => {
-  const fee = (adoption_fee) => pawplacer.normalize({ pets: [{ ...fx.pets[0], adoption_fee }] }, cfg)[0].adoptionFee;
+  const fee = (adoption_fee) => pawplacerApi.normalize({ pets: [{ ...fx.pets[0], adoption_fee }] }, cfg)[0].adoptionFee;
   assert.equal(fee("475"), 475);
   assert.equal(fee("$375.00"), 375);
   assert.equal(fee("475.5"), 475.5);
   for (const none of ["", "0", "n/a", null, undefined]) assert.equal(fee(none), undefined);
-  const card = (adoption_fee, opts) => toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], adoption_fee }] }, cfg)[0], opts);
+  const card = (adoption_fee, opts) => toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], adoption_fee }] }, cfg)[0], opts);
   assert.equal(card("475").adoptionFeeLabel, "$475");
   assert.equal(card("475.5").adoptionFeeLabel, "$475.50");
   assert.equal("adoptionFeeLabel" in card(""), false);
 });
 
 test("alias: Alternative Names reach the list as alias, blank is left out", () => {
-  assert.equal(toPetCardItem(pawplacer.normalize(fx, cfg).find((p) => p.name === "Willow")).alias, "Willie");
-  const blank = pawplacer.normalize({ pets: [{ ...fx.pets[0], alternative_names: "  " }] }, cfg)[0];
+  assert.equal(toPetCardItem(pawplacerApi.normalize(fx, cfg).find((p) => p.name === "Willow")).alias, "Willie");
+  const blank = pawplacerApi.normalize({ pets: [{ ...fx.pets[0], alternative_names: "  " }] }, cfg)[0];
   assert.equal("alias" in toPetCardItem(blank), false);
 });
 
 test("coat length: PawPlacer's coat_length reaches the list as a label, blank is left out", () => {
-  const pets = pawplacer.normalize(fx, cfg);
+  const pets = pawplacerApi.normalize(fx, cfg);
   assert.equal(toPetCardItem(pets.find((p) => p.name === "Atlas")).coatLength, "Long coat");
   assert.equal("coatLength" in toPetCardItem(pets.find((p) => p.name === "Willow")), false);
-  const coat = (c) => toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], coat_length: c }] }, cfg)[0]).coatLength;
+  const coat = (c) => toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], coat_length: c }] }, cfg)[0]).coatLength;
   assert.equal(coat("short"), "Short coat");
   assert.equal(coat("hairless"), "Hairless");
 });
 
 test("adoption fee: output.adoptionFee false leaves it out of the list", () => {
-  assert.equal(toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], adoption_fee: "475" }] }, cfg)[0], { adoptionFee: false }).adoptionFeeLabel, undefined);
-  const willow = pawplacer.normalize(fx, cfg).find((p) => p.name === "Willow");
+  assert.equal(toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], adoption_fee: "475" }] }, cfg)[0], { adoptionFee: false }).adoptionFeeLabel, undefined);
+  const willow = pawplacerApi.normalize(fx, cfg).find((p) => p.name === "Willow");
   assert.equal(toPetCardItem(willow).adoptionFeeLabel, "$350");
 });
 
 test("good with / bad with: every PawPlacer value beyond dogs, kids and cats reaches the list as a label", () => {
-  const item = (gw, bw) => toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], good_with: gw, bad_with: bw }] }, cfg)[0]);
+  const item = (gw, bw) => toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], good_with: gw, bad_with: bw }] }, cfg)[0]);
   const a = item(["dogs", "houseTrained", "firstTimeOwners", "smallApartments"], ["otherPets", "some_new_value"]);
   assert.equal(a.goodWithDogs, true);
   assert.equal(a.goodWithOther, "House trained, First-time owners, Small apartments");
   assert.equal(a.badWithOther, "Other pets, Some new value");
-  const sn = toPetCardItem(pawplacer.normalize({ pets: [{ ...fx.pets[0], special_needs: ["needsMedication"], tags: ["bonded_pair"] }] }, cfg)[0]);
+  const sn = toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], special_needs: ["needsMedication"], tags: ["bonded_pair"] }] }, cfg)[0]);
   assert.equal(sn.specialNeeds, "Needs medication");
   assert.equal(sn.tags, "Bonded pair");
   const b = item(["dogs"], []);
@@ -258,7 +258,7 @@ test("good with / bad with: every PawPlacer value beyond dogs, kids and cats rea
 
 test("output.locale es: vocabulary labels come out in Spanish, unknown values stay in English, default is unchanged", () => {
   const raw = { ...fx.pets[0], sex: "female", size: "medium", coat_length: "long", temperaments: ["affectionate", "brand_new"], good_with: ["houseTrained", "mysteryValue"] };
-  const pet = pawplacer.normalize({ pets: [raw] }, cfg)[0];
+  const pet = pawplacerApi.normalize({ pets: [raw] }, cfg)[0];
   const es = toPetCardItem(pet, { locale: "es" });
   assert.equal(es.gender, "Hembra");
   assert.equal(es.size, "Mediano");
@@ -269,4 +269,11 @@ test("output.locale es: vocabulary labels come out in Spanish, unknown values st
   assert.equal(en.gender, "Female");
   assert.equal(en.coatLength, "Long coat");
   assert.equal(en.goodWithOther, "House trained, Mystery value");
+});
+
+test("petcard mapping: isMicrochipped / isVaccinated only when set", () => {
+  const set = toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], tags: ["Microchipped", "Vaccinated"] }] }, cfg)[0]);
+  assert.deepEqual([set.isMicrochipped, set.isVaccinated], [true, true]);
+  const none = toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], tags: [] }] }, cfg)[0]);
+  assert.deepEqual([none.isMicrochipped, none.isVaccinated], [undefined, undefined]);
 });

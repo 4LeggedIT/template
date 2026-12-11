@@ -8,7 +8,7 @@
 //   node tools/animal-sync/parity.mjs [--config animal-sync.config.json] [--source pawplacer]
 // Exit 0: identical (or only the expected age-storage difference). Exit 1: a real difference. Needs the site's key in PAWPLACER_API_KEY.
 import { readFile } from "node:fs/promises";
-import { pawplacer } from "./adapters/pawplacer.mjs";
+import { pawplacerApi } from "./adapters/pawplacer-api.mjs";
 import { pawplacerSdk } from "./adapters/pawplacer-sdk.mjs";
 
 const args = process.argv.slice(2);
@@ -19,8 +19,8 @@ const src = cfg.sources?.[name];
 if (!src) { console.error(`parity: no source "${name}" in the config`); process.exit(1); }
 const { fixture, fixturePath, adapter, ...live } = src;
 
-const [restRaw, sdkRaw] = await Promise.all([pawplacer.fetch(live), pawplacerSdk.fetch(live)]);
-const rest = new Map(pawplacer.normalize(restRaw, live).map((p) => [p.id, p]));
+const [restRaw, sdkRaw] = await Promise.all([pawplacerApi.fetch(live), pawplacerSdk.fetch(live)]);
+const rest = new Map(pawplacerApi.normalize(restRaw, live).map((p) => [p.id, p]));
 const sdk = new Map(pawplacerSdk.normalize(sdkRaw, live).map((p) => [p.id, p]));
 // 3.0 stores an age-only pet as an estimated birthday; the REST API as years/months. They show the same age.
 const AGE = ["birthDate", "ageMonths", "ageAsOf"];
