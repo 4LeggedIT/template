@@ -341,9 +341,11 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
           {healthItems.length ? (
             <div className="space-y-1">
               <h2 className="text-sm font-medium">{health}</h2>
-              <p className="text-sm text-muted-foreground">
-                {healthItems.map(([label, value]) => `${label}: ${value ? yes : no}`).join(" • ")}
-              </p>
+              <ul className="space-y-0.5 text-sm text-muted-foreground">
+                {healthItems.map(([label, value]) => (
+                  <li key={label}>{`${label}: ${value ? yes : no}`}</li>
+                ))}
+              </ul>
             </div>
           ) : null}
 
