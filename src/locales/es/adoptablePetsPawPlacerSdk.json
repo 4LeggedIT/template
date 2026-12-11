@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "Mascotas adoptables — Feed del SDK de PawPlacer",
-    "description": "Los animales de PawPlacer leídos mediante el SDK de PawPlacer en lugar de su API REST. La misma herramienta de compilación escribe la misma lista, por lo que las tarjetas, los perfiles y los enlaces no cambian; solo cambia el adaptador de origen."
+    "description": "Los animales de PawPlacer leídos mediante el SDK de PawPlacer en lugar de su API REST. La misma herramienta de compilación escribe la misma lista para el modo local de la sección, por lo que las tarjetas, los perfiles y los enlaces no cambian; solo cambia el adaptador de origen."
   },
   "breadcrumb": {
     "parent": "Mascotas adoptables",
@@ -9,11 +9,12 @@
   },
   "example": {
     "title": "Las mismas tarjetas desde el adaptador del SDK",
-    "description": "Cuatro perros mostrados como tarjetas propias del sitio, exactamente como los muestra el feed REST. Cambiar un sitio al adaptador del SDK modifica de dónde se lee la lista, no su aspecto."
+    "description": "Cuatro perros mostrados como tarjetas propias del sitio en modo local, exactamente como los muestra el feed de la API. Cambiar un sitio al adaptador del SDK modifica de dónde se lee la lista, no su aspecto."
   },
   "standard": {
     "title": "Reglas de uso",
     "items": [
+      "El feed del SDK usa `AdoptablePetsSection` en `mode=\"local\"`, igual que el feed de la API: la herramienta lee PawPlacer durante la compilación, escribe la lista en `out/animals.json` y la página pasa esa lista como `localPets`. No se ejecuta ningún script de PawPlacer en la página y el navegador del visitante nunca consulta PawPlacer, sin importar qué adaptador produjo la lista.",
       "Seleccione el adaptador con `\"adapter\": \"pawplacer-sdk\"` en la fuente `pawplacer` de la configuración de animal-sync. Sin esa línea la fuente usa el adaptador REST, y la lista, los identificadores y las direcciones de perfil son los mismos en ambos casos.",
       "Instale `pawplacer-sdk` como dependencia de desarrollo (`npm install -D pawplacer-sdk`; Node 22.12 o superior). El paquete solo funciona del lado del servidor, nunca en el navegador. El flujo de trabajo `animal-sync` incluido lo instala únicamente cuando la configuración selecciona el adaptador.",
       "Use la misma clave de API de solo lectura que con el adaptador REST, guardada en el entorno de compilación (`PAWPLACER_API_KEY`) y nunca en el código del sitio.",

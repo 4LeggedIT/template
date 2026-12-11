@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "Adoptable Pets — PawPlacer SDK feed",
-    "description": "PawPlacer's animals read through PawPlacer's SDK instead of its REST API. The same build-time tool writes the same list, so the cards, profiles and links do not change; only the source adapter does."
+    "description": "PawPlacer's animals read through PawPlacer's SDK instead of its REST API. The same build-time tool writes the same list for the section's local mode, so the cards, profiles and links do not change; only the source adapter does."
   },
   "breadcrumb": {
     "parent": "Adoptable Pets",
@@ -9,11 +9,12 @@
   },
   "example": {
     "title": "The same cards from the SDK adapter",
-    "description": "Four dogs shown as the site's own cards, exactly as the REST feed shows them. Switching a site to the SDK adapter changes where the list is read from, not how it looks."
+    "description": "Four dogs shown as the site's own cards in local mode, exactly as the API feed shows them. Switching a site to the SDK adapter changes where the list is read from, not how it looks."
   },
   "standard": {
     "title": "Usage rules",
     "items": [
+      "The SDK feed uses `AdoptablePetsSection` in `mode=\"local\"`, exactly like the API feed: the tool reads PawPlacer at build time, writes the list to `out/animals.json`, and the page passes that list as `localPets`. No PawPlacer script runs on the page and the visitor's browser never calls PawPlacer, whichever adapter produced the list.",
       "Select the adapter with `\"adapter\": \"pawplacer-sdk\"` on the `pawplacer` source in the animal-sync config. Without it the source uses the REST adapter, and the list, the ids and the profile addresses are the same either way.",
       "Install `pawplacer-sdk` as a dev dependency (`npm install -D pawplacer-sdk`; Node 22.12 or newer). The package runs only on the server side, never in the browser. The carried `animal-sync` workflow installs it only when the config selects the adapter.",
       "Use the same read-only API key as for the REST adapter, kept in the build environment (`PAWPLACER_API_KEY`) and never in the site's code.",
