@@ -12,6 +12,7 @@ const modePages = [
   { key: "getbuddyEmbed", href: "/standards/adoptable-pets/getbuddy-embed" },
   { key: "pawPlacerEmbed", href: "/standards/adoptable-pets/pawplacer-embed" },
   { key: "pawPlacerApi", href: "/standards/adoptable-pets/pawplacer-api" },
+  { key: "pawPlacerSdk", href: "/standards/adoptable-pets/pawplacer-sdk" },
   { key: "hybrid", href: "/standards/adoptable-pets/hybrid" },
 ];
 

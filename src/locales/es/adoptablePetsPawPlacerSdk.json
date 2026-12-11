@@ -1,0 +1,40 @@
+{
+  "hero": {
+    "title": "Mascotas adoptables — Feed del SDK de PawPlacer",
+    "description": "El feed de PawPlacer leído mediante el SDK de PawPlacer en lugar de su API REST. La misma herramienta de compilación escribe la misma lista, por lo que las tarjetas, los perfiles y los enlaces no cambian; solo cambia el adaptador de origen."
+  },
+  "breadcrumb": {
+    "parent": "Mascotas adoptables",
+    "current": "Feed del SDK de PawPlacer"
+  },
+  "example": {
+    "title": "Las mismas tarjetas desde el adaptador del SDK",
+    "description": "Cuatro perros mostrados como tarjetas propias del sitio, exactamente como los muestra el feed REST. Cambiar un sitio al adaptador del SDK modifica de dónde se lee la lista, no su aspecto."
+  },
+  "standard": {
+    "title": "Reglas de uso",
+    "items": [
+      "Seleccione el adaptador con `\"adapter\": \"pawplacer-sdk\"` en la fuente `pawplacer` de la configuración de animal-sync. Sin esa línea la fuente usa el adaptador REST, y la lista, los identificadores y las direcciones de perfil son los mismos en ambos casos.",
+      "Instale `pawplacer-sdk` como dependencia de desarrollo (`npm install -D pawplacer-sdk`; Node 22.12 o superior). El paquete solo funciona del lado del servidor, nunca en el navegador. El flujo de trabajo `animal-sync` incluido lo instala únicamente cuando la configuración selecciona el adaptador.",
+      "Use la misma clave de API de solo lectura que con el adaptador REST, guardada en el entorno de compilación (`PAWPLACER_API_KEY`) y nunca en el código del sitio.",
+      "Ejecute `node tools/animal-sync/parity.mjs --config tools/animal-sync/animal-sync.config.json` antes de cambiar un sitio. Ejecuta ambos adaptadores sobre el espacio de trabajo real y enumera cada diferencia, separando las esperadas de las que requieren una decisión. Resuelva estas últimas antes de cambiar.",
+      "Muestre Temperamentos, Se lleva bien con y No se lleva bien con en el formulario de mascotas de la organización en PawPlacer (Configuración > Formularios > Formulario de mascotas). El SDK omite un campo de cada mascota mientras el formulario lo oculta. La herramienta avisa en cada ejecución cuando están ocultos, y `\"strictForm\": true` lo convierte en un error.",
+      "La tarifa de adopción del SDK es la que PawPlacer muestra a los adoptantes: la tarifa propia de la mascota o, si no tiene, la regla de tarifas de la organización. Establezca una tarifa en cada mascota que deba mostrarla, o fije `output.adoptionFee` en `false`.",
+      "`publicStatuses` decide qué mascotas se muestran y acepta la etiqueta de un estado (`\"Hold\"`) o su clave (`\"hold\"`). La herramienta no usa el filtro de solo públicas de PawPlacer, que en un espacio de trabajo predeterminado deja fuera el estado Hold.",
+      "Una mascota que PawPlacer conoce solo por su edad recibe una fecha de nacimiento estimada, de modo que su tarjeta muestra la misma edad de antes. Un estado de esterilización que nunca se registró no se muestra, en lugar de mostrarse como No.",
+      "Los videos entre las fotos de una mascota se omiten; solo las imágenes se convierten en fotos de la tarjeta y del perfil. Siga ejecutando la herramienta con `--mirror` para que el sitio sirva sus propias copias.",
+      "Todo lo demás de la tarjeta y del perfil (filtros, páginas de perfil, el botón de solicitud, los campos mostrados, el calendario de actualización) sigue la página del feed de PawPlacer en `/standards/adoptable-pets/pawplacer-api`.",
+      "Componente: `template/src/components/patterns/AdoptablePetsSection.tsx`",
+      "Herramienta: `template/tools/animal-sync/` (`adapters/pawplacer-sdk.mjs`, `parity.mjs`)",
+      "Datos: `template/src/data/examples/pawplacer-feed.ts`"
+    ]
+  },
+  "localization": {
+    "items": [
+      "El texto de PawPlacer (raza, color, descripción) llega en un solo idioma y no se traduce automáticamente. Muéstrelo tal cual o escriba usted una descripción por idioma.",
+      "La edad calculada a partir de la fecha de nacimiento siempre está en inglés. En una página en español, entregue usted el texto de la edad.",
+      "Entregue los textos propios de la sección (mensaje de lista vacía, botón de solicitud) en el idioma del visitante.",
+      "Los valores del perfil que vienen de la sincronización (edad, sexo, tamaño, largo de pelaje, temperamento, Se lleva bien con, No se lleva bien con, Necesidades especiales, Etiquetas) llegan en inglés, tal como los nombra PawPlacer. Un sitio solo en español pone `\"output\": { \"locale\": \"es\" }` en la configuración de animal-sync para escribirlos en español (un valor sin entrada en español se queda en inglés). Un sitio con ambos idiomas escribe un solo archivo, así que conserva los valores en inglés y pasa `labels.badWith`, `labels.specialNeeds` y `labels.tags` para los nombres de fila traducidos."
+    ]
+  }
+}

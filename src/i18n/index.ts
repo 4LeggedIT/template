@@ -13,6 +13,7 @@ import enAdoptablePetsLocal from "@/locales/en/adoptablePetsLocal.json";
 import enAdoptablePetsPetfinderEmbed from "@/locales/en/adoptablePetsPetfinderEmbed.json";
 import enAdoptablePetsPawPlacerEmbed from "@/locales/en/adoptablePetsPawPlacerEmbed.json";
 import enAdoptablePetsPawPlacerApi from "@/locales/en/adoptablePetsPawPlacerApi.json";
+import enAdoptablePetsPawPlacerSdk from "@/locales/en/adoptablePetsPawPlacerSdk.json";
 import enDogSpotlight from "@/locales/en/dogSpotlight.json";
 import enEventsNews from "@/locales/en/eventsNews.json";
 import enJourneyTimeline from "@/locales/en/journeyTimeline.json";
@@ -62,6 +63,7 @@ import esAdoptablePetsLocal from "@/locales/es/adoptablePetsLocal.json";
 import esAdoptablePetsPetfinderEmbed from "@/locales/es/adoptablePetsPetfinderEmbed.json";
 import esAdoptablePetsPawPlacerEmbed from "@/locales/es/adoptablePetsPawPlacerEmbed.json";
 import esAdoptablePetsPawPlacerApi from "@/locales/es/adoptablePetsPawPlacerApi.json";
+import esAdoptablePetsPawPlacerSdk from "@/locales/es/adoptablePetsPawPlacerSdk.json";
 import esDogSpotlight from "@/locales/es/dogSpotlight.json";
 import esEventsNews from "@/locales/es/eventsNews.json";
 import esJourneyTimeline from "@/locales/es/journeyTimeline.json";
@@ -117,6 +119,7 @@ i18n.use(initReactI18next).init({
       adoptablePetsPetfinderEmbed: enAdoptablePetsPetfinderEmbed,
       adoptablePetsPawPlacerEmbed: enAdoptablePetsPawPlacerEmbed,
       adoptablePetsPawPlacerApi: enAdoptablePetsPawPlacerApi,
+      adoptablePetsPawPlacerSdk: enAdoptablePetsPawPlacerSdk,
       dogSpotlight: enDogSpotlight,
       eventsNews: enEventsNews,
       journeyTimeline: enJourneyTimeline,
@@ -167,6 +170,7 @@ i18n.use(initReactI18next).init({
       adoptablePetsPetfinderEmbed: esAdoptablePetsPetfinderEmbed,
       adoptablePetsPawPlacerEmbed: esAdoptablePetsPawPlacerEmbed,
       adoptablePetsPawPlacerApi: esAdoptablePetsPawPlacerApi,
+      adoptablePetsPawPlacerSdk: esAdoptablePetsPawPlacerSdk,
       dogSpotlight: esDogSpotlight,
       eventsNews: esEventsNews,
       journeyTimeline: esJourneyTimeline,
@@ -220,6 +224,7 @@ i18n.use(initReactI18next).init({
     "adoptablePetsPetfinderEmbed",
     "adoptablePetsPawPlacerEmbed",
     "adoptablePetsPawPlacerApi",
+    "adoptablePetsPawPlacerSdk",
     "dogSpotlight",
     "eventsNews",
     "journeyTimeline",

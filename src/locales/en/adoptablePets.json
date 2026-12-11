@@ -11,6 +11,7 @@
     "getbuddyEmbed": { "title": "GetBuddy embed", "description": "GetBuddy's embeddable listings iframe, keyed off an organization ID." },
     "pawPlacerEmbed": { "title": "PawPlacer embed", "description": "PawPlacer's own live embed widget, keyed off an organization ID — has its own dedicated pattern page." },
     "pawPlacerApi": { "title": "PawPlacer feed", "description": "PawPlacer's animals shown as the site's own cards, generated at build time from PawPlacer's API, with no embed script." },
+    "pawPlacerSdk": { "title": "PawPlacer SDK feed", "description": "The same cards generated from PawPlacer's SDK instead of its REST API: one adapter setting, the same list." },
     "hybrid": { "title": "Hybrid", "description": "Local listings shown alongside one or more provider adapters at once." }
   },
   "standard": {

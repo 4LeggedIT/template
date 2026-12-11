@@ -53,13 +53,36 @@
         "tools/animal-sync"
       ],
       "env": [
-        "PAWPLACER_API_KEY (read-only key, build environment only)",
-        "npm package pawplacer-sdk, only when the source selects the SDK adapter (Node 22.12 or newer)"
+        "PAWPLACER_API_KEY (read-only key, build environment only)"
       ],
       "config": [
-        "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species, adapter (\"pawplacer-sdk\" selects the SDK adapter), strictForm"
+        "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species"
       ],
       "scripts": [
+        "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror (before the site build)"
+      ],
+      "data": [
+        "out/animals.json and out/images/animals/ written by the tool, then passed as localPets"
+      ],
+      "cspPatterns": []
+    },
+    "adoptable-pets-pawplacer-sdk": {
+      "entry": [
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/PetApplyModal.tsx"
+      ],
+      "toolDirs": [
+        "tools/animal-sync"
+      ],
+      "env": [
+        "PAWPLACER_API_KEY (read-only key, build environment only)",
+        "npm package pawplacer-sdk (Node 22.12 or newer)"
+      ],
+      "config": [
+        "tools/animal-sync/animal-sync.config.json: sources.pawplacer.adapter set to \"pawplacer-sdk\", organizationId, publicStatuses, species, strictForm"
+      ],
+      "scripts": [
+        "node tools/animal-sync/parity.mjs --config tools/animal-sync/animal-sync.config.json (before switching a site)",
         "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror (before the site build)"
       ],
       "data": [

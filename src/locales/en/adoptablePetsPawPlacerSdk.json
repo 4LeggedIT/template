@@ -1,0 +1,40 @@
+{
+  "hero": {
+    "title": "Adoptable Pets — PawPlacer SDK feed",
+    "description": "The PawPlacer feed read through PawPlacer's SDK instead of its REST API. The same build-time tool writes the same list, so the cards, profiles and links do not change; only the source adapter does."
+  },
+  "breadcrumb": {
+    "parent": "Adoptable Pets",
+    "current": "PawPlacer SDK feed"
+  },
+  "example": {
+    "title": "The same cards from the SDK adapter",
+    "description": "Four dogs shown as the site's own cards, exactly as the REST feed shows them. Switching a site to the SDK adapter changes where the list is read from, not how it looks."
+  },
+  "standard": {
+    "title": "Usage rules",
+    "items": [
+      "Select the adapter with `\"adapter\": \"pawplacer-sdk\"` on the `pawplacer` source in the animal-sync config. Without it the source uses the REST adapter, and the list, the ids and the profile addresses are the same either way.",
+      "Install `pawplacer-sdk` as a dev dependency (`npm install -D pawplacer-sdk`; Node 22.12 or newer). The package runs only on the server side, never in the browser. The carried `animal-sync` workflow installs it only when the config selects the adapter.",
+      "Use the same read-only API key as for the REST adapter, kept in the build environment (`PAWPLACER_API_KEY`) and never in the site's code.",
+      "Run `node tools/animal-sync/parity.mjs --config tools/animal-sync/animal-sync.config.json` before switching a site. It runs both adapters on the live workspace and lists every difference, split into the expected ones and the ones that need a decision. Resolve those before switching.",
+      "Show Temperaments, Good with and Bad with in the organization's PawPlacer Pet form (Settings > Forms > Pet form). The SDK leaves a field out of every pet while the form hides it. The tool warns on every run when they are hidden, and `\"strictForm\": true` turns that into an error.",
+      "The SDK's adoption fee is the fee PawPlacer shows adopters: the pet's own fee, or the organization's fee rule when the pet has none. Set a fee on each pet that should show one, or set `output.adoptionFee` to `false`.",
+      "`publicStatuses` decides which pets are shown and accepts a status label (`\"Hold\"`) or key (`\"hold\"`). The tool does not use PawPlacer's own public-only filter, which leaves out Hold in a default workspace.",
+      "A pet PawPlacer knows only by an age gets an estimated birthday, so its card shows the same age as before. A spay or neuter status that was never recorded is not shown, instead of being shown as No.",
+      "Videos among a pet's photos are skipped; only images become card and profile photos. Keep running the tool with `--mirror` so the site serves its own copies.",
+      "Everything else on the card and the profile (filters, profile pages, the apply button, the fields shown, the refresh schedule) follows the PawPlacer feed page at `/standards/adoptable-pets/pawplacer-api`.",
+      "Component: `template/src/components/patterns/AdoptablePetsSection.tsx`",
+      "Tool: `template/tools/animal-sync/` (`adapters/pawplacer-sdk.mjs`, `parity.mjs`)",
+      "Data: `template/src/data/examples/pawplacer-feed.ts`"
+    ]
+  },
+  "localization": {
+    "items": [
+      "PawPlacer text (breed, color, description) arrives in one language and is not translated for you. Show it as it is, or write a description per language yourself.",
+      "The age calculated from a birthday is always in English. On a Spanish page, pass the age text yourself.",
+      "Pass the section's own text (empty message, apply button) in the visitor's language.",
+      "The pet profile values from the sync (age, sex, size, coat length, temperament, Good with, Bad with, Special needs, Tags) arrive in English, as PawPlacer names them. A Spanish-only site sets `\"output\": { \"locale\": \"es\" }` in the animal-sync config to write them in Spanish (a value with no Spanish entry stays in English). A site with both languages writes one file, so it keeps English values and passes `labels.badWith`, `labels.specialNeeds` and `labels.tags` for the translated row names."
+    ]
+  }
+}

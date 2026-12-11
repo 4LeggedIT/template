@@ -11,6 +11,7 @@
     "getbuddyEmbed": { "title": "Inserción de GetBuddy", "description": "El iframe de listados incrustable de GetBuddy, vinculado a un ID de organización." },
     "pawPlacerEmbed": { "title": "Inserción de PawPlacer", "description": "El propio widget de inserción en vivo de PawPlacer, vinculado a un ID de organización — tiene su propia página de patrón dedicada." },
     "pawPlacerApi": { "title": "Feed de PawPlacer", "description": "Los animales de PawPlacer mostrados como tarjetas propias del sitio, generadas en la compilación desde la API de PawPlacer, sin script de inserción." },
+    "pawPlacerSdk": { "title": "Feed del SDK de PawPlacer", "description": "Las mismas tarjetas generadas desde el SDK de PawPlacer en lugar de su API REST: un solo ajuste de adaptador, la misma lista." },
     "hybrid": { "title": "Híbrido", "description": "Listados locales mostrados junto con uno o más adaptadores de proveedor a la vez." }
   },
   "standard": {

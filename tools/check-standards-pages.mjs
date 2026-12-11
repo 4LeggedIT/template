@@ -23,7 +23,7 @@ const localizationPages = new Set([
   "EventsNewsStandardPage.tsx", "PartnersStandardPage.tsx", "MissingStandardPage.tsx", "PromoModalStandardPage.tsx",
   "BlogStandardPage.tsx", "SuccessStoriesStandardPage.tsx", "TestimonialsStandardPage.tsx", "FaqStandardPage.tsx",
   "AdoptablePetsLocalStandardPage.tsx", "AdoptablePetsHybridStandardPage.tsx",
-  "AdoptablePetsPawPlacerApiStandardPage.tsx",
+  "AdoptablePetsPawPlacerApiStandardPage.tsx", "AdoptablePetsPawPlacerSdkStandardPage.tsx",
   "CuratedLinksStandardPage.tsx", "SocialPostEmbedStandardPage.tsx", "ApplicationProcessStandardPage.tsx",
 ]);
 const readLocale = (lang, ns) => {

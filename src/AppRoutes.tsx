@@ -19,6 +19,7 @@ import CuratedLinksStandardPage from "@/pages/standards/CuratedLinksStandardPage
 import SocialPostEmbedStandardPage from "@/pages/standards/SocialPostEmbedStandardPage";
 import AdoptablePetsPawPlacerEmbedStandardPage from "@/pages/standards/AdoptablePetsPawPlacerEmbedStandardPage";
 import AdoptablePetsPawPlacerApiStandardPage from "@/pages/standards/AdoptablePetsPawPlacerApiStandardPage";
+import AdoptablePetsPawPlacerSdkStandardPage from "@/pages/standards/AdoptablePetsPawPlacerSdkStandardPage";
 import FaqStandardPage from "@/pages/standards/FaqStandardPage";
 import FoundStandardPage from "@/pages/standards/FoundStandardPage";
 import MissingStandardPage from "@/pages/standards/MissingStandardPage";
@@ -130,6 +131,7 @@ const AppRoutes = () => {
         <Route path="/standards/social-post-embed" element={<SocialPostEmbedStandardPage />} />
         <Route path="/standards/adoptable-pets/pawplacer-embed" element={<AdoptablePetsPawPlacerEmbedStandardPage />} />
         <Route path="/standards/adoptable-pets/pawplacer-api" element={<AdoptablePetsPawPlacerApiStandardPage />} />
+        <Route path="/standards/adoptable-pets/pawplacer-sdk" element={<AdoptablePetsPawPlacerSdkStandardPage />} />
         <Route path="/standards/faq" element={<FaqStandardPage />} />
         <Route path="/standards/found" element={<FoundStandardPage />} />
         <Route path="/standards/missing" element={<MissingStandardPage />} />

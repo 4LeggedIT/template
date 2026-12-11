@@ -313,11 +313,10 @@
     ],
     "csp": {},
     "env": [
-      "PAWPLACER_API_KEY (read-only key, build environment only)",
-      "npm package pawplacer-sdk, only when the source selects the SDK adapter (Node 22.12 or newer)"
+      "PAWPLACER_API_KEY (read-only key, build environment only)"
     ],
     "config": [
-      "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species, adapter (\"pawplacer-sdk\" selects the SDK adapter), strictForm"
+      "tools/animal-sync/animal-sync.config.json: organizationId, publicStatuses, species"
     ],
     "scripts": [
       "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror (before the site build)"
@@ -384,6 +383,89 @@
     ],
     "scripts": [],
     "data": []
+  },
+  "adoptable-pets-pawplacer-sdk": {
+    "entries": [
+      "src/components/patterns/AdoptablePetsSection.tsx",
+      "src/components/patterns/PetApplyModal.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/AdoptAPetEmbed.tsx",
+        "src/components/patterns/AdoptablePetsSection.tsx",
+        "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/FormEmbedModal.tsx",
+        "src/components/patterns/GetBuddyEmbed.tsx",
+        "src/components/patterns/PawPlacerEmbed.tsx",
+        "src/components/patterns/PetApplyModal.tsx",
+        "src/components/patterns/PetCard.tsx",
+        "src/components/patterns/PetFilterBar.tsx",
+        "src/components/patterns/PetfinderScrollerEmbed.tsx",
+        "src/components/patterns/petfinder-url.ts"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/components/ui/popover.tsx"
+      ],
+      "lib": [
+        "src/lib/application-messages.ts",
+        "src/lib/pet-age.ts",
+        "src/lib/pet-expiry.ts",
+        "src/lib/pet-filters.ts",
+        "src/lib/pet-status.ts",
+        "src/lib/safe-url.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [
+      "tools/animal-sync/README.md",
+      "tools/animal-sync/adapters/manifest.mjs",
+      "tools/animal-sync/adapters/pawplacer-sdk.mjs",
+      "tools/animal-sync/adapters/pawplacer.mjs",
+      "tools/animal-sync/animal-sync.config.json",
+      "tools/animal-sync/cli.mjs",
+      "tools/animal-sync/core/petcard.mjs",
+      "tools/animal-sync/core/pipeline.mjs",
+      "tools/animal-sync/core/schema.mjs",
+      "tools/animal-sync/core/slug.mjs",
+      "tools/animal-sync/core/spotlight.mjs",
+      "tools/animal-sync/core/vocab.mjs",
+      "tools/animal-sync/parity.mjs",
+      "tools/animal-sync/schedule.mjs",
+      "tools/animal-sync/sinks/images-local.mjs",
+      "tools/animal-sync/sinks/json-file.mjs"
+    ],
+    "packages": [
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-popover",
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "react-helmet-async",
+      "react-router-dom",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [
+      "PAWPLACER_API_KEY (read-only key, build environment only)",
+      "npm package pawplacer-sdk (Node 22.12 or newer)"
+    ],
+    "config": [
+      "tools/animal-sync/animal-sync.config.json: sources.pawplacer.adapter set to \"pawplacer-sdk\", organizationId, publicStatuses, species, strictForm"
+    ],
+    "scripts": [
+      "node tools/animal-sync/parity.mjs --config tools/animal-sync/animal-sync.config.json (before switching a site)",
+      "node tools/animal-sync/cli.mjs --config tools/animal-sync/animal-sync.config.json --mirror (before the site build)"
+    ],
+    "data": [
+      "out/animals.json and out/images/animals/ written by the tool, then passed as localPets"
+    ]
   },
   "adoptable-pets-petfinder-embed": {
     "entries": [
