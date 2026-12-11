@@ -21,7 +21,7 @@ const PetProfileExamplePage = () => {
           breadcrumbs={[
             { label: "Home", href: "/" },
             { label: "Standards", href: "/standards" },
-            { label: "PawPlacer feed", href: "/standards/adoptable-pets/pawplacer-api" },
+            { label: "PawPlacer API feed", href: "/standards/adoptable-pets/pawplacer-api" },
             { label: "Profile" },
           ]}
         />
@@ -37,7 +37,7 @@ const PetProfileExamplePage = () => {
         description={`Profile page for ${pet.name}, an example dog built with PetProfileSection from the same list of pets that drives the adoptable pet cards.`}
       />
       <section className="container px-4 py-10">
-        <PetProfileSection pet={pet} backHref="/standards/adoptable-pets/pawplacer-api" emailTo="adopt@example.org" labels={{ back: "Back to the PawPlacer feed pattern" }} secondaryAction={{ label: "Meet the rest of the litter", href: "/examples/adoptable-pets" }} />
+        <PetProfileSection pet={pet} backHref="/standards/adoptable-pets/pawplacer-api" emailTo="adopt@example.org" labels={{ back: "Back to the PawPlacer API feed pattern" }} secondaryAction={{ label: "Meet the rest of the litter", href: "/examples/adoptable-pets" }} />
       </section>
     </>
   );

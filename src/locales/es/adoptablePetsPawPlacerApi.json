@@ -1,14 +1,14 @@
 {
   "hero": {
-    "title": "Mascotas Adoptables — feed de PawPlacer",
+    "title": "Mascotas Adoptables — feed de la API de PawPlacer",
     "description": "Los animales de PawPlacer de un rescate mostrados como tarjetas propias del sitio. Una herramienta de compilación lee la API de PawPlacer, conserva solo los animales que pueden mostrarse públicamente y escribe la lista que muestra el modo local, por lo que ningún script de PawPlacer se ejecuta en la página."
   },
   "breadcrumb": {
     "parent": "Mascotas Adoptables",
-    "current": "Feed de PawPlacer"
+    "current": "Feed de la API de PawPlacer"
   },
   "example": {
-    "title": "Listados desde un feed de PawPlacer",
+    "title": "Listados desde un feed de la API de PawPlacer",
     "description": "Cuatro perros mostrados como tarjetas propias del sitio, cada una con foto, edad calculada desde la fecha de nacimiento, raza, tamaño, color, peso y un botón que abre la solicitud de adopción de ese perro. El sitio aporta solo la lista generada de perros; la página que la rodea, como el encabezado y un botón de contacto general, sigue siendo del propio sitio."
   },
   "listings": {

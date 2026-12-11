@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "Mascotas adoptables — Feed del SDK de PawPlacer",
-    "description": "El feed de PawPlacer leído mediante el SDK de PawPlacer en lugar de su API REST. La misma herramienta de compilación escribe la misma lista, por lo que las tarjetas, los perfiles y los enlaces no cambian; solo cambia el adaptador de origen."
+    "description": "Los animales de PawPlacer leídos mediante el SDK de PawPlacer en lugar de su API REST. La misma herramienta de compilación escribe la misma lista, por lo que las tarjetas, los perfiles y los enlaces no cambian; solo cambia el adaptador de origen."
   },
   "breadcrumb": {
     "parent": "Mascotas adoptables",
@@ -23,7 +23,7 @@
       "`publicStatuses` decide qué mascotas se muestran y acepta la etiqueta de un estado (`\"Hold\"`) o su clave (`\"hold\"`). La herramienta no usa el filtro de solo públicas de PawPlacer, que en un espacio de trabajo predeterminado deja fuera el estado Hold.",
       "Una mascota que PawPlacer conoce solo por su edad recibe una fecha de nacimiento estimada, de modo que su tarjeta muestra la misma edad de antes. Un estado de esterilización que nunca se registró no se muestra, en lugar de mostrarse como No.",
       "Los videos entre las fotos de una mascota se omiten; solo las imágenes se convierten en fotos de la tarjeta y del perfil. Siga ejecutando la herramienta con `--mirror` para que el sitio sirva sus propias copias.",
-      "Todo lo demás de la tarjeta y del perfil (filtros, páginas de perfil, el botón de solicitud, los campos mostrados, el calendario de actualización) sigue la página del feed de PawPlacer en `/standards/adoptable-pets/pawplacer-api`.",
+      "Todo lo demás de la tarjeta y del perfil (filtros, páginas de perfil, el botón de solicitud, los campos mostrados, el calendario de actualización) sigue la página del feed de la API de PawPlacer en `/standards/adoptable-pets/pawplacer-api`.",
       "Componente: `template/src/components/patterns/AdoptablePetsSection.tsx`",
       "Herramienta: `template/tools/animal-sync/` (`adapters/pawplacer-sdk.mjs`, `parity.mjs`)",
       "Datos: `template/src/data/examples/pawplacer-feed.ts`"

@@ -29,7 +29,7 @@ const AdoptablePetsPawPlacerSdkStandardPage = () => {
       <SEOHead
         title="Adoptable Pets — PawPlacer SDK feed"
         canonicalPath="/standards/adoptable-pets/pawplacer-sdk"
-        description="The PawPlacer feed read through PawPlacer's SDK instead of its REST API: the same build-time tool, the same cards, a different source adapter."
+        description="PawPlacer's animals read through PawPlacer's SDK instead of its REST API: the same build-time tool, the same cards, a different source adapter."
       />
       <PageHero
         eyebrow={t("common:nav.standards")}

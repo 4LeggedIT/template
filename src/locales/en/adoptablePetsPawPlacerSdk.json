@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "Adoptable Pets — PawPlacer SDK feed",
-    "description": "The PawPlacer feed read through PawPlacer's SDK instead of its REST API. The same build-time tool writes the same list, so the cards, profiles and links do not change; only the source adapter does."
+    "description": "PawPlacer's animals read through PawPlacer's SDK instead of its REST API. The same build-time tool writes the same list, so the cards, profiles and links do not change; only the source adapter does."
   },
   "breadcrumb": {
     "parent": "Adoptable Pets",
@@ -23,7 +23,7 @@
       "`publicStatuses` decides which pets are shown and accepts a status label (`\"Hold\"`) or key (`\"hold\"`). The tool does not use PawPlacer's own public-only filter, which leaves out Hold in a default workspace.",
       "A pet PawPlacer knows only by an age gets an estimated birthday, so its card shows the same age as before. A spay or neuter status that was never recorded is not shown, instead of being shown as No.",
       "Videos among a pet's photos are skipped; only images become card and profile photos. Keep running the tool with `--mirror` so the site serves its own copies.",
-      "Everything else on the card and the profile (filters, profile pages, the apply button, the fields shown, the refresh schedule) follows the PawPlacer feed page at `/standards/adoptable-pets/pawplacer-api`.",
+      "Everything else on the card and the profile (filters, profile pages, the apply button, the fields shown, the refresh schedule) follows the PawPlacer API feed page at `/standards/adoptable-pets/pawplacer-api`.",
       "Component: `template/src/components/patterns/AdoptablePetsSection.tsx`",
       "Tool: `template/tools/animal-sync/` (`adapters/pawplacer-sdk.mjs`, `parity.mjs`)",
       "Data: `template/src/data/examples/pawplacer-feed.ts`"

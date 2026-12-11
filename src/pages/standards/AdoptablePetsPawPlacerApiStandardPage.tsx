@@ -27,7 +27,7 @@ const AdoptablePetsPawPlacerApiStandardPage = () => {
   return (
     <>
       <SEOHead
-        title="Adoptable Pets — PawPlacer feed"
+        title="Adoptable Pets — PawPlacer API feed"
         canonicalPath="/standards/adoptable-pets/pawplacer-api"
         description="AdoptablePetsSection in local mode, fed from PawPlacer's API by a build-time tool: the site's own cards, with no PawPlacer embed script."
       />

@@ -1,14 +1,14 @@
 {
   "hero": {
-    "title": "Adoptable Pets — PawPlacer feed",
+    "title": "Adoptable Pets — PawPlacer API feed",
     "description": "A rescue's PawPlacer animals shown as the site's own cards. A build-time tool reads PawPlacer's API, keeps only the animals that may be shown publicly, and writes the list the local mode displays, so no PawPlacer script runs on the page."
   },
   "breadcrumb": {
     "parent": "Adoptable Pets",
-    "current": "PawPlacer feed"
+    "current": "PawPlacer API feed"
   },
   "example": {
-    "title": "Listings from a PawPlacer feed",
+    "title": "Listings from a PawPlacer API feed",
     "description": "Four dogs shown as the site's own cards, each with a photo, an age counted from the birthday, breed, size, color, weight and a button that opens that dog's adoption application. The site supplies only the generated list of dogs; the page around it, such as the heading and a general contact button, stays the site's own."
   },
   "listings": {
