@@ -7,12 +7,15 @@ import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { resolveLocalPets } from "@/data/adoptable-pets";
 import { toContentLocale } from "@/lib/localized-content";
-import { buildExampleSnippet } from "@/lib/example-snippet";
+import { getAdoptablePetsLabels } from "@/lib/adoptable-pets-labels";
+import { localizePets } from "@/lib/localize-pets";
+import { buildExampleSnippet, rawCode } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 
 const AdoptablePetsLocalStandardPage = () => {
   const { t, i18n } = useTranslation(["adoptablePetsLocal", "common"]);
-  const localPets = resolveLocalPets(toContentLocale(i18n.resolvedLanguage));
+  const language = i18n.resolvedLanguage ?? "en";
+  const localPets = localizePets(resolveLocalPets(toContentLocale(language)), language);
 
   const externalRegistries = {
     petfinderProfileUrl: "https://www.petfinder.com/",
@@ -24,7 +27,8 @@ const AdoptablePetsLocalStandardPage = () => {
 
   const snippetExample = buildExampleSnippet({
     component: "AdoptablePetsSection",
-    props: { mode: "local", title: t("adoptablePetsLocal:localPets.title"), localPets, externalRegistries },
+    props: { mode: "local", title: t("adoptablePetsLocal:localPets.title"), localPets: rawCode("localizePets(pets, language)"), labels: rawCode("getAdoptablePetsLabels(language).labels"), externalRegistries },
+    imports: ['import { getAdoptablePetsLabels } from "@/lib/adoptable-pets-labels";', 'import { localizePets } from "@/lib/localize-pets";'],
   });
 
   return (
@@ -54,6 +58,7 @@ const AdoptablePetsLocalStandardPage = () => {
             mode="local"
             title={t("adoptablePetsLocal:localPets.title")}
             localPets={localPets}
+            labels={getAdoptablePetsLabels(language).labels}
             externalRegistries={externalRegistries}
             footerCta={{ label: t("adoptablePetsLocal:footerCta.label"), href: "https://example.org/forms/adopt", external: true }}
           />

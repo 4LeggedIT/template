@@ -39,7 +39,9 @@
     "items": [
       "Write each pet's description once per language, and choose the visitor's language before giving the list to the section.",
       "The age calculated from a birthday is always in English. On a Spanish page, pass the age text yourself.",
-      "Pass the section's own text (empty message, button labels) in the visitor's language."
+      "Pass the section's own text (empty message, button labels) in the visitor's language.",
+      "Pass `labels={getAdoptablePetsLabels(language).labels}` to `AdoptablePetsSection` and `labels={getAdoptablePetsLabels(language).profile}` to `PetProfileSection` for ready-made English or Spanish text on the cards, the filter bar and the profile page. Write only your own page copy (hero, SEO, buttons) in the site.",
+      "On the Spanish site, pass the PawPlacer list through `localizePets(pets, language)` (and a single pet through `localizePet`) so sex, status, breed, size and age are shown in Spanish. A breed that is not in `lib/pet-vocab-es.ts` is shown as it arrived; add it there upstream. Free text such as the description and color is not translated."
     ]
   },
   "registries": {

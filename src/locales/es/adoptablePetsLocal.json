@@ -39,7 +39,9 @@
     "items": [
       "Escriba la descripción de cada mascota una vez por idioma, y elija el idioma del visitante antes de entregar la lista a la sección.",
       "La edad calculada a partir de la fecha de nacimiento siempre está en inglés. En una página en español, entregue usted el texto de la edad.",
-      "Entregue los textos propios de la sección (mensaje de lista vacía, etiquetas de botones) en el idioma del visitante."
+      "Entregue los textos propios de la sección (mensaje de lista vacía, etiquetas de botones) en el idioma del visitante.",
+      "Pase `labels={getAdoptablePetsLabels(language).labels}` a `AdoptablePetsSection` y `labels={getAdoptablePetsLabels(language).profile}` a `PetProfileSection` para tener el texto listo en inglés o español en las tarjetas, la barra de filtros y la página de perfil. En el sitio escriba solo el texto de su propia página (portada, SEO, botones).",
+      "En el sitio en español, pase la lista de PawPlacer por `localizePets(pets, language)` (y una sola mascota por `localizePet`) para que el sexo, el estado, la raza, el tamaño y la edad se muestren en español. Una raza que no esté en `lib/pet-vocab-es.ts` se muestra tal como llegó; añádala allí en el origen compartido. El texto libre, como la descripción y el color, no se traduce."
     ]
   },
   "registries": {
