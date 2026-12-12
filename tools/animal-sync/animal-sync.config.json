@@ -3,7 +3,7 @@
     "pawplacer": {
       "apiKeyEnv": "PAWPLACER_API_KEY",
       "organizationId": "YOUR-PAWPLACER-ORGANIZATION-ID",
-      "publicStatuses": ["Available", "Hold"],
+      "publicStatuses": ["Available"],
       "species": ["dog", "cat"],
       "fixturePath": "fixtures/pawplacer-pets.json"
     }
