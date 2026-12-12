@@ -227,15 +227,17 @@ const PetCard = ({
   // to adoption basics. Placement cards (a pet listed for rescues to pull) have no profile page, so they keep the line.
   const showHealth = variant !== "adoptable";
   const healthLine = showHealth && hasHealthData(pet) ? (
-    <p className="text-xs text-muted-foreground">
+    <ul className="space-y-0.5 text-xs text-muted-foreground">
       {[
         toBooleanLabel(spayNeuterLabel, pet.isSpayedNeutered, yesLabel, noLabel),
         toBooleanLabel(vaccinatedLabel, pet.isVaccinated, yesLabel, noLabel),
         toBooleanLabel(microchippedLabel, pet.isMicrochipped, yesLabel, noLabel),
       ]
         .filter(Boolean)
-        .join(" • ")}
-    </p>
+        .map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+    </ul>
   ) : null;
 
   const descriptionBlock = pet.description ? (
