@@ -8,7 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pawplacerApi } from "../adapters/pawplacer-api.mjs";
-import { pawplacerSdk, hiddenFormFields } from "../adapters/pawplacer-sdk.mjs";
+import { pawplacerSdk, hiddenFormFields, addChipPresence } from "../adapters/pawplacer-sdk.mjs";
 import { runPipeline } from "../core/pipeline.mjs";
 import { assertNormalized } from "../core/schema.mjs";
 import { toSdkPet } from "../fixtures/to-sdk.mjs";
@@ -132,6 +132,54 @@ test("sdk.fetch: each form the pets use is read; a field hidden on any of them i
     const out = await pawplacerSdk.fetch({}, { client: fakeClient(pets, { A: form(ALL), B: form(["temperaments", "good_with"]) }) });
     assert.deepEqual(out.hiddenFields, ["bad_with"]);
   } finally { console.warn = orig; }
+});
+
+// pets.get answers per id; a thrown error stands in for the SDK's PawPlacerError.
+const chipClient = (chips, fail) => ({
+  pets: {
+    async *listAll() { for (const p of sdk.pets) yield p; },
+    async getForm() { return form(ALL); },
+    async get(id, opts) {
+      assert.equal(opts.includeInternal, true);
+      if (fail) throw Object.assign(new Error("This API key cannot read internal pet fields."), fail);
+      return { id, microchip_id: chips[id] ?? null, location_found: "SECRET PLACE" };
+    },
+  },
+});
+
+test("sdk.fetch: readInternalFields reads each pet's chip, keeps only whether one is on file, and sets microchipped", async () => {
+  const chipped = sdk.pets[0].id;
+  const out = await pawplacerSdk.fetch({ readInternalFields: true }, { client: chipClient({ [chipped]: "900263005055920" }) });
+  assert.equal(out.pets.find((p) => p.id === chipped).microchip_id, "on file");
+  assert.equal(out.pets.find((p) => p.id !== chipped).microchip_id, null);
+  const dump = JSON.stringify(out);
+  assert.ok(!dump.includes("900263005055920") && !dump.includes("SECRET PLACE"), "the chip number and other internal fields are dropped");
+  const items = pawplacerSdk.normalize(out, cfg);
+  assert.equal(items.find((p) => p.sourceId === chipped).microchipped, true);
+});
+
+test("sdk.fetch: readInternalFields is off by default (no per-pet reads)", async () => {
+  const client = chipClient({});
+  client.pets.get = async () => { throw new Error("pets.get must not be called"); };
+  const out = await pawplacerSdk.fetch({}, { client });
+  assert.equal(out.pets.length, 5);
+});
+
+test("sdk.fetch: a key without the permission warns once and falls back to the Yes/No field", async () => {
+  const warned = [];
+  const orig = console.warn; console.warn = (m) => warned.push(m);
+  try {
+    const out = await pawplacerSdk.fetch({ readInternalFields: true }, { client: chipClient({}, { code: "insufficient_scope", status: 403 }) });
+    assert.equal(warned.filter((m) => /cannot read internal pet fields/.test(m)).length, 1);
+    assert.ok(out.pets.every((p) => !("microchip_id" in p)));
+    const flagged = pawplacerSdk.normalize({ ...out, pets: [{ ...out.pets[0], microchipped: true }] }, cfg)[0];
+    assert.equal(flagged.microchipped, true);
+  } finally { console.warn = orig; }
+});
+
+test("sdk.fetch: any other error from the per-pet read is not swallowed", async () => {
+  const pets = [{ id: "x" }];
+  await assert.rejects(addChipPresence({ pets: { get: async () => { throw Object.assign(new Error("boom"), { code: "server_error", status: 500 }); } } }, pets), /boom/);
 });
 
 test("sdk.fetch: without a client it needs the API key env var", async () => {

@@ -5,7 +5,7 @@
 // PawPlacer SDK 3.0 adapter (npm "pawplacer-sdk"). Same contract and the same normalized output as adapters/pawplacer-api.mjs
 // (REST API v2), so a site switches by setting `"adapter": "pawplacer-sdk"` on its pawplacer source; ids stay
 // "pawplacer:<id>", so slugs and profile URLs do not change.
-// Config: { adapter: "pawplacer-sdk", apiKeyEnv, baseUrl, imageBase, publicStatuses, organizationId, strictForm, fixture }
+// Config: { adapter: "pawplacer-sdk", apiKeyEnv, baseUrl, imageBase, publicStatuses, organizationId, strictForm, readInternalFields, fixture }
 //
 // What differs from the REST adapter (all handled here, so nothing downstream changes):
 //   - 3.0 returns a field only while the org's Pet form shows it. Temperaments, Good with and Bad with are hidden in a
@@ -18,6 +18,10 @@
 //     Pets with no fee of their own can therefore gain a fee; run parity.mjs per org, or set output.adoptionFee false.
 //   - age_category "baby" replaces the REST API's "youngest" (shown as "Baby"); spayed null (not recorded) is left unset
 //     instead of false.
+//   - microchip_id is internal-only: pets.listAll() never returns it. With `readInternalFields: true` fetch() asks
+//     pets.get(id, { includeInternal: true }) for each pet, which needs a key with "Read internal pet fields", and keeps only
+//     whether a chip number is on file (the number itself is dropped here). A key without the permission is answered 403
+//     insufficient_scope: fetch() warns once and carries on, so the Yes/No field or tag in core/health.mjs still decides.
 // The SDK is server-only and needs Node 22.12+. It is imported on first use, so a site that never selects this adapter
 // does not need it installed.
 import { healthFlags } from "../core/health.mjs";
@@ -63,6 +67,32 @@ export function hiddenFormFields(form) {
   return WARN_IF_HIDDEN.filter((k) => !keys.has(k));
 }
 
+const isScopeError = (e) => e?.code === "insufficient_scope" || e?.status === 403;
+
+/**
+ * Sets pet.microchip_id to "on file" or null from pets.get(id, { includeInternal: true }), five pets at a time. The chip
+ * number is read here and dropped; no other internal field (found location, surrender reason) is copied. A key without
+ * "Read internal pet fields" stops the pass with one warning and leaves the pets as listed.
+ */
+export async function addChipPresence(client, pets) {
+  let denied = false;
+  for (let i = 0; i < pets.length && !denied; i += 5) {
+    await Promise.all(pets.slice(i, i + 5).map(async (p) => {
+      try {
+        const full = await client.pets.get(p.id, { includeInternal: true });
+        p.microchip_id = full.microchip_id ? "on file" : null;
+      } catch (e) {
+        if (!isScopeError(e)) throw e;
+        denied = true;
+      }
+    }));
+  }
+  if (denied) {
+    for (const p of pets) delete p.microchip_id;
+    console.warn('pawplacer-sdk: readInternalFields is on but this API key cannot read internal pet fields (create the key with "Read internal pet fields"); microchipped comes from the Pet form field or tag only');
+  }
+}
+
 export const pawplacerSdk = {
   name: "pawplacer-sdk",
 
@@ -87,6 +117,7 @@ export const pawplacerSdk = {
     }
     const pets = [];
     for await (const p of client.pets.listAll()) pets.push(p);
+    if (cfg.readInternalFields) await addChipPresence(client, pets);
 
     // One form per template the pets use (a workspace can have several); the default form when there are no pets.
     const templateIds = [...new Set(pets.map((p) => p.template_id).filter(Boolean))];

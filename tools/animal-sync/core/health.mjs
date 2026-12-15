@@ -5,6 +5,8 @@
 // Rescue-controlled health flags. Neither PawPlacer API returns vaccination records, and microchip_id is internal-only
 // (REST returns null, SDK omits it, unless the key has "Read internal pet fields"). So each flag comes from what the
 // rescue sets on the pet: a Yes/No field added to the Pet form (key `microchipped` / `vaccinated`) or a tag with that name.
+// Microchipped has a second source: a chip number on file, read by the SDK adapter when `readInternalFields` is on. Either
+// source is enough (they are ORed), so a pet whose chip number was never typed in still shows when the Yes/No field is Yes.
 // The microchip number is never published: only true or unset leaves this function.
 const DEFAULTS = { microchipped: { field: "microchipped", tag: "Microchipped" }, vaccinated: { field: "vaccinated", tag: "Vaccinated" } };
 
