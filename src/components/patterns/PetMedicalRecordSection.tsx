@@ -61,10 +61,14 @@ const StickerTable = ({ rows }: { rows: number }) => (
   </table>
 );
 
-const DateGrid = ({ rows, columns = 3 }: { rows: number; columns?: number }) => (
-  <div className="med-date-grid" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
-    {Array.from({ length: rows * columns }).map((_, index) => (
-      <div key={index} className="med-date-cell">Date</div>
+/** One row per treatment: its own date and its own product, since the product can change from one date to the next. */
+const TreatmentLog = ({ rows }: { rows: number }) => (
+  <div className="med-treatment-log">
+    {Array.from({ length: rows }).map((_, index) => (
+      <div key={index} className="med-treatment-row">
+        <div className="med-date-cell">Date</div>
+        <div className="med-date-cell">Product</div>
+      </div>
     ))}
   </div>
 );
@@ -159,7 +163,7 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
         }
 
         .med-cover-title {
-          color: var(--doc-primary, hsl(10,42%,58%));
+          color: var(--doc-dark, hsl(212,30%,20%));
           font-size: 25pt;
           font-weight: 850;
           letter-spacing: 0;
@@ -175,8 +179,10 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
         }
 
         .med-panel-title {
-          background: var(--doc-primary, hsl(10,42%,58%));
+          -webkit-print-color-adjust: exact;
+          background: var(--doc-dark, hsl(212,30%,20%));
           color: #fff;
+          print-color-adjust: exact;
           font-size: 7.2pt;
           font-weight: 850;
           letter-spacing: 0.08em;
@@ -247,7 +253,7 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
         }
 
         .med-contact-card strong {
-          color: var(--doc-primary, hsl(10,42%,58%));
+          color: var(--doc-dark, hsl(212,30%,20%));
           display: block;
           font-size: 8.2pt;
           margin-bottom: 2px;
@@ -275,7 +281,7 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
         }
 
         .med-emergency-contact strong {
-          color: var(--doc-primary, hsl(10,42%,58%));
+          color: var(--doc-dark, hsl(212,30%,20%));
           display: block;
           font-size: 8.2pt;
         }
@@ -313,9 +319,13 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
           padding: 3px;
         }
 
-        .med-date-grid {
+        .med-treatment-log { display: grid; }
+
+        .med-treatment-row {
+          break-inside: avoid;
           display: grid;
           gap: 0 0.1in;
+          grid-template-columns: 0.95in minmax(0, 1fr);
         }
 
         .med-date-cell {
@@ -375,6 +385,11 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
             height: 7.94in;
             width: 10.44in;
           }
+
+          /* Double-sided landscape: printers flip the sheet on its long edge by default, which leaves the back side upside down. Turning page 2 half a turn makes the default come out upright, with each back panel still behind its intended front panel. */
+          .med-trifold-page:last-of-type {
+            transform: rotate(180deg);
+          }
         }
       `,
         }}
@@ -384,7 +399,7 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
         title="Pet Medical Record"
         description="A fold-out record where adopters keep their pet's vaccines and medical history."
         printLabel="Print Medical Record"
-        note="Print double-sided on Letter landscape, then fold into thirds."
+        note="Print double-sided on Letter landscape, flipping on the long edge (the usual default), then fold into thirds."
       />
 
       <Page>
@@ -455,15 +470,9 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
         </Panel>
 
         <Panel title="Flea & Tick Treatment">
-          <div className="med-field-grid-single">
-            <Field label="Product" />
-          </div>
-          <DateGrid rows={13} columns={2} />
+          <TreatmentLog rows={12} />
           <div className="med-panel-title" style={{ marginTop: "0.04in" }}>Deworming</div>
-          <div className="med-field-grid-single">
-            <Field label="Product" />
-          </div>
-          <DateGrid rows={3} columns={2} />
+          <TreatmentLog rows={5} />
         </Panel>
       </Page>
     </div>
