@@ -8,11 +8,16 @@ import ImpactStatsSection, {
 
 const renderWithRouter = (ui: React.ReactElement) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
-// recharts measures its ResponsiveContainer via getBoundingClientRect(), which jsdom always
-// reports as all-zero — without a real size, recharts renders no chart children at all.
+// recharts measures its ResponsiveContainer from the layout size (clientWidth/clientHeight since
+// 3.11, getBoundingClientRect() before), which jsdom always reports as all-zero — without a real
+// size, recharts renders no chart children at all.
 let getBoundingClientRectSpy: ReturnType<typeof vi.spyOn>;
+let clientWidthSpy: ReturnType<typeof vi.spyOn>;
+let clientHeightSpy: ReturnType<typeof vi.spyOn>;
 
 beforeAll(() => {
+  clientWidthSpy = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(500);
+  clientHeightSpy = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(300);
   getBoundingClientRectSpy = vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({
     width: 500,
     height: 300,
@@ -28,6 +33,8 @@ beforeAll(() => {
 
 afterAll(() => {
   getBoundingClientRectSpy.mockRestore();
+  clientWidthSpy.mockRestore();
+  clientHeightSpy.mockRestore();
 });
 
 const lifetimeStats: ImpactStat[] = [
