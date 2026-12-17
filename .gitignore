@@ -27,3 +27,7 @@ dist-ssr
 *.tsbuildinfo
 
 .claude/
+
+# Local secrets (API keys): never committed. Gate: tools/check-env-ignored.mjs
+.env.local
+.env.*.local
