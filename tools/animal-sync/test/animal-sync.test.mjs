@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { pawplacerApi } from "../adapters/pawplacer-api.mjs";
+import { pawplacerApi, addChipPresence } from "../adapters/pawplacer-api.mjs";
 import { manifest } from "../adapters/manifest.mjs";
 import { runPipeline } from "../core/pipeline.mjs";
 import { toPetCardItem } from "../core/petcard.mjs";
@@ -276,4 +276,46 @@ test("petcard mapping: isMicrochipped / isVaccinated only when set", () => {
   assert.deepEqual([set.isMicrochipped, set.isVaccinated], [true, true]);
   const none = toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], tags: [] }] }, cfg)[0]);
   assert.deepEqual([none.isMicrochipped, none.isVaccinated], [undefined, undefined]);
+});
+
+// readInternalFields: GET /api/pets/{id}?includeInternal=true per pet; only "a chip is on file" is kept.
+const chipFetch = (chips, status = 200) => async (url) => {
+  const m = String(url).match(/\/api\/pets\/([^/?]+)\?includeInternal=true$/);
+  if (!m) return { ok: true, status: 200, json: async () => ({ pets: fx.pets, hasMore: false }) };
+  if (status !== 200) return { ok: false, status, text: async () => "nope", json: async () => ({}) };
+  return { ok: true, status: 200, json: async () => ({ id: m[1], microchip_id: chips[m[1]] ?? null, location_found: "SECRET PLACE" }) };
+};
+
+test("pawplacerApi.fetch: readInternalFields keeps only whether a chip is on file", async () => {
+  process.env.TEST_KEY = "k";
+  const chipped = fx.pets[0].id;
+  const out = await pawplacerApi.fetch({ apiKeyEnv: "TEST_KEY", readInternalFields: true }, chipFetch({ [chipped]: "900263005055920" }));
+  assert.equal(out.pets.find((p) => p.id === chipped).microchip_id, "on file");
+  assert.equal(out.pets.find((p) => p.id !== chipped).microchip_id, null);
+  const dump = JSON.stringify(out);
+  assert.ok(!dump.includes("900263005055920") && !dump.includes("SECRET PLACE"));
+  assert.equal(pawplacerApi.normalize(out, cfg).find((p) => p.sourceId === chipped).microchipped, true);
+});
+
+test("pawplacerApi.fetch: readInternalFields is off by default (no per-pet reads)", async () => {
+  process.env.TEST_KEY = "k";
+  const urls = [];
+  const f = chipFetch({});
+  await pawplacerApi.fetch({ apiKeyEnv: "TEST_KEY" }, async (u, i) => { urls.push(String(u)); return f(u, i); });
+  assert.equal(urls.length, 1);
+});
+
+test("pawplacerApi.fetch: a 403 warns once and leaves microchip_id as listed", async () => {
+  process.env.TEST_KEY = "k";
+  const warned = [];
+  const orig = console.warn; console.warn = (m) => warned.push(m);
+  try {
+    const out = await pawplacerApi.fetch({ apiKeyEnv: "TEST_KEY", readInternalFields: true }, chipFetch({}, 403));
+    assert.equal(warned.filter((m) => /cannot read internal pet fields/.test(m)).length, 1);
+    assert.ok(out.pets.every((p) => p.microchip_id === fx.pets.find((q) => q.id === p.id).microchip_id));
+  } finally { console.warn = orig; }
+});
+
+test("pawplacerApi.fetch: another error status from the per-pet read is not swallowed", async () => {
+  await assert.rejects(addChipPresence({}, "k", [{ id: "x" }], async () => ({ ok: false, status: 500, text: async () => "boom" })), /HTTP 500/);
 });

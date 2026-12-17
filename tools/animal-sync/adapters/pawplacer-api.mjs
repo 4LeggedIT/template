@@ -2,7 +2,7 @@
 // Source: github.com/4LeggedIT/internal-tools
 //   4leggedit-websites/templates-sources/tools/animal-sync/
 // Change it there, then sync it to every site.
-// PawPlacer REST API v2 adapter. Config: { apiKeyEnv, baseUrl, imageBase, publicStatuses, fixture }
+// PawPlacer REST API v2 adapter. Config: { apiKeyEnv, baseUrl, imageBase, publicStatuses, readInternalFields, fixture }
 import { healthFlags } from "../core/health.mjs";
 const BASE = "https://www.pawplacer.com";
 // 2.1.0 returns weights as "45lbs" for imported and hand-entered pets alike (PawPlacer support, 2026-12-07).
@@ -35,6 +35,29 @@ const feeAmount = (v) => {
 const day = (iso) => (iso ? String(iso).slice(0, 10) : undefined);
 const IMAGE_BASE = "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/"; // undocumented; mirror at sync time
 
+/**
+ * Sets pet.microchip_id to "on file" or null from GET /api/pets/{id}?includeInternal=true, five pets at a time. The chip
+ * number is read here and dropped; no other internal field is copied. A key without "Read internal pet fields" is
+ * answered 403: the pass stops with one warning and the pets stay as listed (REST lists microchip_id as null).
+ */
+export async function addChipPresence(cfg, key, pets, fetchImpl) {
+  let denied = false;
+  for (let i = 0; i < pets.length && !denied; i += 5) {
+    await Promise.all(pets.slice(i, i + 5).map(async (p) => {
+      if (denied) return;
+      const res = await fetchImpl(`${cfg.baseUrl ?? BASE}/api/pets/${encodeURIComponent(p.id)}?includeInternal=true`, { headers: { "x-api-key": key, "X-Api-Version": API_VERSION } });
+      if (res.status === 403) { denied = true; return; }
+      if (!res.ok) throw new Error(`pawplacer: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`);
+      const full = await res.json();
+      p.microchip_id = (full.pet ?? full).microchip_id ? "on file" : null;
+    }));
+  }
+  if (denied) {
+    for (const p of pets) delete p.microchip_id;
+    console.warn('pawplacer: readInternalFields is on but this API key cannot read internal pet fields (create the key with "Read internal pet fields"); microchipped comes from the Pet form field or tag only');
+  }
+}
+
 export const pawplacerApi = {
   name: "pawplacer",
 
@@ -49,7 +72,10 @@ export const pawplacerApi = {
       if (!res.ok) throw new Error(`pawplacer: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`);
       const page = await res.json();
       out.push(...page.pets);
-      if (!page.hasMore) return { pets: out };
+      if (!page.hasMore) {
+        if (cfg.readInternalFields) await addChipPresence(cfg, key, out, fetchImpl);
+        return { pets: out };
+      }
     }
   },
 
