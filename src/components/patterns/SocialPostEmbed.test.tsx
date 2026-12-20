@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import SocialPostEmbed from "@/components/patterns/SocialPostEmbed";
+import { fireEvent } from "@testing-library/react";
+import SocialPostEmbed, { SocialPostWarningProvider } from "@/components/patterns/SocialPostEmbed";
 
 const memoryStorage = () => {
   const m = new Map<string, string>();
@@ -95,6 +96,33 @@ describe("SocialPostEmbed", () => {
     expect(onUnavailable).toHaveBeenCalledTimes(1);
   });
 
+  it("YouTube: a script-free privacy-enhanced iframe, 16:9 for videos and portrait for Shorts", async () => {
+    nearViewport();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({}) }));
+    const { unmount } = render(<SocialPostEmbed url="https://youtu.be/dQw4w9WgXcQ" />);
+    const frame = await vi.waitFor(() => {
+      const f = document.querySelector("iframe");
+      expect(f).not.toBeNull();
+      return f as HTMLIFrameElement;
+    });
+    expect(frame.src).toBe("https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ");
+    expect(frame.getAttribute("referrerpolicy")).toBe("strict-origin-when-cross-origin");
+    expect(frame.className).toContain("aspect-video");
+    expect(document.querySelector("script[src]")).toBeNull();
+    unmount();
+    render(<SocialPostEmbed url="https://www.youtube.com/shorts/dQw4w9WgXcQ" />);
+    await vi.waitFor(() => expect(document.querySelector("iframe")?.className).toContain("aspect-9/16"));
+  });
+
+  it("YouTube: a deleted video (404) drops the post", async () => {
+    nearViewport();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) }));
+    const onUnavailable = vi.fn();
+    render(<SocialPostEmbed url="https://youtu.be/dQw4w9WgXcQ" onUnavailable={onUnavailable} />);
+    await vi.waitFor(() => expect(onUnavailable).toHaveBeenCalledTimes(1));
+    expect(document.querySelector("iframe")).toBeNull();
+  });
+
   it("Facebook: re-rendering with the same url (even with a fresh onUnavailable) parses the SDK once, not per render", async () => {
     nearViewport();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ html: "<blockquote/>" }) }));
@@ -167,5 +195,52 @@ describe("SocialPostEmbed", () => {
       }, { timeout: 8000 });
       expect(frame.getAttribute("height")).toBe("711");
     }, 12000);
+  });
+});
+
+describe("SocialPostEmbed content warning", () => {
+  beforeEach(() => vi.stubGlobal("localStorage", memoryStorage()));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("covers a post whose URL is in the provider's set: no embed, the link stays, and the button reveals it", () => {
+    nearViewport();
+    const { container } = render(
+      <SocialPostWarningProvider graphicPosts={new Set([IG])} labels={{ title: "Graphic material", note: "A serious injury.", show: "Show post" }}>
+        <SocialPostEmbed url={IG} />
+      </SocialPostWarningProvider>,
+    );
+    expect(screen.getByText("Graphic material")).toBeInTheDocument();
+    expect(screen.getByText("A serious injury.")).toBeInTheDocument();
+    expect(container.querySelector("iframe")).toBeNull();
+    expect(screen.getByRole("link", { name: /View original post/ })).toHaveAttribute("href", IG);
+    fireEvent.click(screen.getByRole("button", { name: "Show post" }));
+    expect(screen.queryByText("Graphic material")).toBeNull();
+  });
+
+  it("does not cover a post that is not in the set, and uses English defaults when no labels are given", () => {
+    const { rerender } = render(
+      <SocialPostWarningProvider graphicPosts={new Set([IG])}>
+        <SocialPostEmbed url={TT} />
+      </SocialPostWarningProvider>,
+    );
+    expect(screen.queryByRole("button", { name: "Show post" })).toBeNull();
+    rerender(
+      <SocialPostWarningProvider graphicPosts={new Set([IG])}>
+        <SocialPostEmbed url={IG} />
+      </SocialPostWarningProvider>,
+    );
+    expect(screen.getByText("This post shows graphic material")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Show post" })).toBeInTheDocument();
+  });
+
+  it("the graphic prop forces or cancels the cover regardless of the set", () => {
+    const { rerender } = render(<SocialPostEmbed url={IG} graphic />);
+    expect(screen.getByRole("button", { name: "Show post" })).toBeInTheDocument();
+    rerender(
+      <SocialPostWarningProvider graphicPosts={new Set([IG])}>
+        <SocialPostEmbed url={IG} graphic={false} />
+      </SocialPostWarningProvider>,
+    );
+    expect(screen.queryByRole("button", { name: "Show post" })).toBeNull();
   });
 });

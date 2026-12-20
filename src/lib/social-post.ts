@@ -5,7 +5,7 @@
  * Change it there, then sync it to every site.
  */
 // Platform-neutral model of a public social post that a page can show as posted (Facebook, Instagram,
-// TikTok): URL parsing, the shared "should this item be dropped" verdict, and its 24 h cache.
+// TikTok, YouTube): URL parsing, the shared "should this item be dropped" verdict, and its 24 h cache.
 // Per-platform live checks live in social-post-checks.ts; rendering lives in SocialPostEmbed.tsx.
 //
 // A verdict is one of:
@@ -14,25 +14,27 @@
 //  - "blocked" the post exists but the platform refuses to embed it (Facebook's "Unavailable" box)
 import { useSyncExternalStore } from "react";
 
-export type SocialPlatform = "facebook" | "instagram" | "tiktok";
+export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "youtube";
 export type PostVerdict = "ok" | "gone" | "blocked";
 
 export type SocialPost = {
   platform: SocialPlatform;
   /** The URL exactly as written in the data file; also the cache and seed-list key. */
   url: string;
-  /** Platform post id: the shortcode (Instagram) or numeric id (TikTok). Facebook posts need none. */
+  /** Platform post id: the shortcode (Instagram), numeric id (TikTok) or 11-character video id (YouTube). Facebook posts need none. */
   id?: string;
   /** Instagram `/p/` and `/reel/` form without the account prefix, which Meta's endpoints expect. */
   canonicalUrl: string;
   /** A video-type post (Facebook reels and videos render the video plugin). */
   isVideo: boolean;
+  /** YouTube Shorts: shown in a portrait frame instead of 16:9. */
+  isShort?: boolean;
 };
 
 /**
  * Returns the post for a public post, reel or video URL, or null for anything that cannot be embedded:
  * Instagram stories and profiles, TikTok short links (`vm.tiktok.com`, which must be resolved to the long
- * form first), non-http(s) strings and every other host.
+ * form first), YouTube playlists, channels and bare `youtube.com` pages (only a single video embeds), non-http(s) strings and every other host.
  */
 export function parseSocialPost(url: string): SocialPost | null {
   let u: URL;
@@ -55,6 +57,13 @@ export function parseSocialPost(url: string): SocialPost | null {
     const m = path.match(/^\/@[A-Za-z0-9._-]+\/(video|photo)\/(\d+)\/?$/);
     if (!m) return null;
     return { platform: "tiktok", url, id: m[2], canonicalUrl: `https://www.tiktok.com/player/v1/${m[2]}`, isVideo: m[1] === "video" };
+  }
+  if (host === "youtube.com" || host === "youtube-nocookie.com" || host === "youtu.be") {
+    // `youtu.be/ID`, `/watch?v=ID`, `/shorts/ID`, `/embed/ID`, `/live/ID`. Ids are exactly 11 characters.
+    const m = host === "youtu.be" ? path.match(/^\/([A-Za-z0-9_-]{11})\/?$/) : path.match(/^\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{11})\/?$/);
+    const id = m?.[1] ?? (host !== "youtu.be" && path === "/watch" && /^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get("v") ?? "") ? u.searchParams.get("v") : null);
+    if (!id) return null;
+    return { platform: "youtube", url, id, canonicalUrl: `https://www.youtube-nocookie.com/embed/${id}`, isVideo: true, isShort: /^\/shorts\//.test(path) };
   }
   return null;
 }

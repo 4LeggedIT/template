@@ -14,6 +14,8 @@
 //    in a cross-origin iframe, so detectBlockedEmbed() recognises it by its fixed size.
 //  - Instagram: Meta's tokenless `instagram_oembed` answers HTTP 400 with error_subcode 2207045 (media not
 //    found) or 2207046 (private media; only public media can be embedded).
+//  - YouTube: its oEmbed (CORS-enabled) answers 404 for a deleted video, 400 for an id that never existed and
+//    401 for a private video or one whose owner disabled embedding.
 //  - TikTok: its oEmbed answers 200 even for an invented video id, so it cannot be used as a check. The
 //    player iframe reports a missing video itself (`onPlayerError`, code 1001), handled in SocialPostEmbed.
 import { rememberVerdict, type PostVerdict, type SocialPost } from "@/lib/social-post";
@@ -49,9 +51,25 @@ async function instagram(post: SocialPost): Promise<[PostVerdict, boolean]> {
   return ["ok", false];
 }
 
+async function youtube(post: SocialPost): Promise<[PostVerdict, boolean]> {
+  try {
+    const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${post.id}`)}&format=json`);
+    if (res.ok) return ["ok", true];
+    if (res.status === 400 || res.status === 404) return ["gone", true];
+    if (res.status === 401) return ["blocked", true];
+  } catch { /* network error: not a verdict */ }
+  return ["ok", false];
+}
+
 /** Asks the platform whether the post still exists. Platforms with no usable live check resolve "ok". */
 export function checkExists(post: SocialPost): Promise<PostVerdict> {
   if (post.platform === "tiktok") return Promise.resolve("ok");
+  if (post.platform === "youtube") {
+    return youtube(post).then(([verdict, definite]) => {
+      if (definite) rememberVerdict(post.url, verdict);
+      return verdict;
+    });
+  }
   const run = queue.then(async (): Promise<PostVerdict> => {
     const [verdict, definite] = await (post.platform === "facebook" ? facebook(post) : instagram(post));
     if (definite) rememberVerdict(post.url, verdict);

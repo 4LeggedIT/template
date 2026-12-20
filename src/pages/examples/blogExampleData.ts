@@ -85,10 +85,10 @@ Maple was adopted by a family who had been waiting for exactly her kind of quiet
     authorRole: "Example Rescue",
     category: "rescue-stories",
     emoji: "📸",
-    // Example only: swap in a real public Facebook, Instagram or TikTok post, reel or video URL.
+    // Example only: swap in a real public Facebook, Instagram, TikTok or YouTube post, reel or video URL.
     content: `Sometimes the best way to tell a story is to let the original post speak for itself.
 
-Put a public Facebook, Instagram or TikTok post URL on a line by itself and the blog shows it as posted, using the platform's own embed:
+Put a public Facebook, Instagram, TikTok or YouTube post URL on a line by itself and the blog shows it as posted, using the platform's own embed:
 
 https://www.instagram.com/p/CuE2WNQs6vH/
 

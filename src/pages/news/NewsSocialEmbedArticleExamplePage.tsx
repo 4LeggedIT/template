@@ -17,12 +17,12 @@ const NewsSocialEmbedArticleExamplePage = () => {
       <SEOHead
         title="Social Post Embed Example"
         canonicalPath={canonicalPath}
-        description="Example local news article page demonstrating the Events & News module's socialEmbed field, which shows a public Facebook, Instagram or TikTok post as posted."
+        description="Example news article demonstrating the Events & News socialEmbed field, which shows a public Facebook, Instagram, TikTok or YouTube post as posted."
       />
       <PageHero
         eyebrow="News"
         title="Social Post Embed Example"
-        description="This entry demonstrates socialEmbed: a public Facebook, Instagram or TikTok post renders inline below via the platform's official embed, with a plain link to the original underneath. If the post is deleted, private or un-embeddable the embed is dropped and the entry's image shows instead. Priority is videoSrc, then videoEmbed, then socialEmbed, then images."
+        description="This entry demonstrates socialEmbed: a public Facebook, Instagram, TikTok or YouTube post renders inline below via the platform's official embed, with a plain link to the original underneath. If the post is deleted, private or un-embeddable the embed is dropped and the entry's image shows instead. Priority is videoSrc, then videoEmbed, then socialEmbed, then images."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Standards", href: "/standards" },

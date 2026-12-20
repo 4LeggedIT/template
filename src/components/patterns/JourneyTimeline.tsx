@@ -28,7 +28,7 @@ export type JourneyTimelineStage = {
    * organizations named in the stage's text: these are follow-the-story actions, so an internal
    * href (starting with "/") renders as a client-side <Link> rather than a new tab. */
   relatedLinks?: { label: string; href: string }[];
-  /** Original public Facebook, Instagram or TikTok post; when set the stage shows the post instead of the stored copy, and the whole stage is dropped if the post is gone or the platform refuses to embed it (see lib/social-post-checks.ts). A URL that cannot be embedded (an Instagram story, a TikTok short link) is ignored and the stored copy is shown. */
+  /** Original public Facebook, Instagram, TikTok or YouTube post; when set the stage shows the post instead of the stored copy, and the whole stage is dropped if the post is gone or the platform refuses to embed it (see lib/social-post-checks.ts). A URL that cannot be embedded (an Instagram story, a TikTok short link) is ignored and the stored copy is shown. */
   embedUrl?: string;
 };
 

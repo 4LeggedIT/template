@@ -107,7 +107,7 @@ export type EventsNewsVideoEmbed = {
 };
 
 export type EventsNewsSocialEmbed = {
-  /** Public Facebook, Instagram or TikTok post/reel/video URL (see parseSocialPost() in lib/social-post.ts). */
+  /** Public Facebook, Instagram, TikTok or YouTube post/reel/video URL (see parseSocialPost() in lib/social-post.ts). */
   url: string;
   /** Localized "View original post" link label; defaults to English. */
   linkLabel?: string;
@@ -138,7 +138,7 @@ type EventsNewsBaseEntry = {
   /** Renders in place of imageSrc/images in full/detail views (card thumbnails still use imageSrc). Ignored when videoSrc is set. */
   videoEmbed?: EventsNewsVideoEmbed;
   /**
-   * Shows a public Facebook, Instagram or TikTok post as posted, via the platform's official embed
+   * Shows a public Facebook, Instagram, TikTok or YouTube post as posted, via the platform's official embed
    * (SocialPostEmbed), in full/detail views in place of imageSrc/images (card thumbnails still use imageSrc).
    * Ignored when videoSrc or videoEmbed is set. If the post is gone, private or un-embeddable the embed is
    * dropped and the entry falls back to its images, so keep imageSrc/images set.

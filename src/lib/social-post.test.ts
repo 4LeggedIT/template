@@ -25,8 +25,25 @@ describe("parseSocialPost", () => {
     expect(parseSocialPost("https://www.tiktok.com/@example.rescue/photo/7000000000000000001")).toMatchObject({ platform: "tiktok", isVideo: false });
   });
 
+  it("parses YouTube watch, short-link, Shorts, embed and live URLs to the privacy-enhanced embed", () => {
+    const embed = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ";
+    for (const url of [
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s",
+      "https://m.youtube.com/watch?v=dQw4w9WgXcQ",
+      "https://youtu.be/dQw4w9WgXcQ?si=abc",
+      "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
+      "https://www.youtube.com/live/dQw4w9WgXcQ",
+    ]) expect(parseSocialPost(url), url).toMatchObject({ platform: "youtube", id: "dQw4w9WgXcQ", canonicalUrl: embed, isVideo: true, isShort: false });
+    expect(parseSocialPost("https://www.youtube.com/shorts/dQw4w9WgXcQ")).toMatchObject({ platform: "youtube", isShort: true });
+  });
+
   it("rejects what cannot be embedded", () => {
     for (const url of [
+      "https://www.youtube.com/playlist?list=PL123",
+      "https://www.youtube.com/@examplerescue",
+      "https://www.youtube.com/watch?v=short",
+      "https://youtu.be/",
       "https://www.instagram.com/stories/examplerescue/1000000000000000001?reel_id=1234567890",
       "https://www.instagram.com/examplerescue/",
       "https://vm.tiktok.com/ZMabc123/",
@@ -101,6 +118,19 @@ describe("checkExists", () => {
     expect(await run("https://www.facebook.com/reel/1")).toBe("gone");
     vi.stubGlobal("fetch", reply(400, { error: { code: 1 } }));
     expect(await run("https://www.facebook.com/reel/2")).toBe("ok");
+  });
+
+  it("YouTube: 404 and 400 are gone, 401 (private or embedding off) is blocked, anything else is ok; no queue delay", async () => {
+    for (const [status, verdict] of [[404, "gone"], [400, "gone"], [401, "blocked"], [429, "ok"], [500, "ok"]] as const) {
+      vi.stubGlobal("fetch", reply(status, {}));
+      expect(await run(`https://www.youtube.com/watch?v=abcdefg${status}x`.slice(0, 43)), String(status)).toBe(verdict);
+    }
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    expect(await run("https://youtu.be/dQw4w9WgXcQ")).toBe("ok");
+    const f = reply(200, { title: "t" });
+    vi.stubGlobal("fetch", f);
+    expect(await run("https://youtu.be/dQw4w9WgXcQ")).toBe("ok");
+    expect(String(f.mock.calls[0][0])).toContain("youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ");
   });
 
   it("TikTok: makes no network call (its oEmbed answers 200 for any id)", async () => {

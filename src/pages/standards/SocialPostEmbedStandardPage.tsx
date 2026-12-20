@@ -1,6 +1,6 @@
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import SocialPostEmbed from "@/components/patterns/SocialPostEmbed";
+import SocialPostEmbed, { SocialPostWarningProvider } from "@/components/patterns/SocialPostEmbed";
 import StandardSnippet from "@/components/StandardSnippet";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
@@ -9,18 +9,20 @@ import StandardFiles from "@/components/standards/StandardFiles";
 import StandardLocalization from "@/components/standards/StandardLocalization";
 
 // Public posts used only as examples; swap for the site's own when copying this example.
-// Facebook: 4leggedIT's own post. Instagram and TikTok: public posts that pass the live checks
-// (TikTok's own documentation example). The pattern drops any of them if it later goes away.
+// Facebook: 4leggedIT's own post. Instagram, TikTok and YouTube: public posts that pass the live checks
+// (TikTok's own documentation example; YouTube is a public Google-owned video). The pattern drops any of them if it later goes away.
 const EXAMPLES = [
   { key: "facebook", url: "https://www.facebook.com/4leggedIT/posts/pfbid0ijdsw58B9RRFNyXkkdGksAvbuapsScqNETdiMCw1F5WjTGqNstbVVv53YVdoXyKRl" },
   { key: "instagram", url: "https://www.instagram.com/p/CuE2WNQs6vH/" },
   { key: "tiktok", url: "https://www.tiktok.com/@scout2015/video/6718335390845095173" },
+  { key: "youtube", url: "https://www.youtube.com/watch?v=jNQXAC9IVRw" },
+  { key: "warning", url: "https://www.youtube.com/watch?v=jNQXAC9IVRw", graphic: true },
 ] as const;
 
 const snippetExample = `import { useCallback, useState } from "react";
-import SocialPostEmbed from "@/components/patterns/SocialPostEmbed";
+import SocialPostEmbed, { SocialPostWarningProvider } from "@/components/patterns/SocialPostEmbed";
 
-// Any public Facebook, Instagram or TikTok post, photo, reel or video URL.
+// Any public Facebook, Instagram, TikTok or YouTube post, photo, reel, video or Short URL.
 const [shown, setShown] = useState(true);
 const hide = useCallback(() => setShown(false), []); // keep this stable
 
@@ -30,32 +32,43 @@ const hide = useCallback(() => setShown(false), []); // keep this stable
     linkLabel={t("viewOriginalPost")} // plain no-JS link under the embed; localize it
     onUnavailable={hide}              // post deleted, private, or the platform refuses to embed it
     knownGone={confirmedGoneUrls}     // optional ReadonlySet<string> seed list, no network call
+    graphic                           // optional: cover this one post behind a content warning
   />
 ) : null}
+
+// Content warning for many posts: wrap the app once (AppProviders); every SocialPostEmbed inherits it.
+<SocialPostWarningProvider graphicPosts={graphicSocialPosts} labels={{ title: t("warning.title"), note: t("warning.note"), show: t("warning.show") }}>
+  {children}
+</SocialPostWarningProvider>
 
 // In a JourneyTimeline stage: { label, description, embedUrl: "<any URL above>" }
 // and <JourneyTimeline stages={...} embedLinkLabel={t("viewOriginalPost")} />`;
 
-const Example = ({ url, title, linkLabel, dropped }: { url: string; title: string; linkLabel: string; dropped: string }) => {
+const Example = ({ url, title, linkLabel, dropped, graphic }: { url: string; title: string; linkLabel: string; dropped: string; graphic?: boolean }) => {
   const [gone, setGone] = useState(false);
   const onUnavailable = useCallback(() => setGone(true), []);
   return (
     <div className="space-y-3">
       <h2 className="text-lg font-semibold">{title}</h2>
-      {gone ? <p className="text-sm text-muted-foreground">{dropped}</p> : <SocialPostEmbed url={url} linkLabel={linkLabel} onUnavailable={onUnavailable} />}
+      {gone ? <p className="text-sm text-muted-foreground">{dropped}</p> : <SocialPostEmbed url={url} linkLabel={linkLabel} onUnavailable={onUnavailable} graphic={graphic} />}
     </div>
   );
 };
 
 const SocialPostEmbedStandardPage = () => {
   const { t } = useTranslation(["socialPostEmbed", "common"]);
+  // The wording of the cover card is given once for the whole app; here it is scoped to this page.
+  const warningLabels = useMemo(
+    () => ({ title: t("socialPostEmbed:warning.title"), note: t("socialPostEmbed:warning.note"), show: t("socialPostEmbed:warning.show") }),
+    [t],
+  );
 
   return (
     <>
       <SEOHead
         title="Social Post Embed Pattern"
         canonicalPath="/standards/social-post-embed"
-        description="Standardized pattern for showing a public Facebook, Instagram or TikTok post, reel or video, with live detection of deleted, private or un-embeddable posts."
+        description="Pattern for showing a public Facebook, Instagram, TikTok or YouTube post, reel or video, with live detection of deleted, private or un-embeddable posts."
       />
       <PageHero
         eyebrow={t("common:nav.standards")}
@@ -68,8 +81,9 @@ const SocialPostEmbedStandardPage = () => {
         ]}
       />
 
+      <SocialPostWarningProvider labels={warningLabels}>
       <section className="container space-y-10 px-4 py-10">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
           {EXAMPLES.map((example) => (
             <Example
               key={example.key}
@@ -77,6 +91,7 @@ const SocialPostEmbedStandardPage = () => {
               title={t(`socialPostEmbed:example.${example.key}Title`)}
               linkLabel={t("socialPostEmbed:example.linkLabel")}
               dropped={t("socialPostEmbed:example.dropped")}
+              graphic={"graphic" in example ? example.graphic : undefined}
             />
           ))}
         </div>
@@ -95,6 +110,7 @@ const SocialPostEmbedStandardPage = () => {
 
         <StandardLocalization ns="socialPostEmbed" />
       </section>
+      </SocialPostWarningProvider>
     </>
   );
 };

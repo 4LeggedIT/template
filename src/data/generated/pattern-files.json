@@ -631,13 +631,15 @@
         "https://connect.facebook.net"
       ],
       "connectSrc": [
-        "https://graph.facebook.com"
+        "https://graph.facebook.com",
+        "https://www.youtube.com"
       ],
       "frameSrc": [
         "https://web.facebook.com",
         "https://www.facebook.com",
         "https://www.instagram.com",
-        "https://www.tiktok.com"
+        "https://www.tiktok.com",
+        "https://www.youtube-nocookie.com"
       ]
     },
     "env": [],
@@ -903,13 +905,15 @@
         "https://www.instagram.com",
         "https://www.pawplacer.com",
         "https://www.tiktok.com",
+        "https://www.youtube-nocookie.com",
         "https://www.zeffy.com"
       ],
       "scriptSrc": [
         "https://connect.facebook.net"
       ],
       "connectSrc": [
-        "https://graph.facebook.com"
+        "https://graph.facebook.com",
+        "https://www.youtube.com"
       ]
     },
     "env": [],
@@ -1231,7 +1235,9 @@
         "src/components/patterns/JourneyTimeline.tsx",
         "src/components/patterns/SocialPostEmbed.tsx"
       ],
-      "ui": [],
+      "ui": [
+        "src/components/ui/button.tsx"
+      ],
       "lib": [
         "src/lib/safe-url.ts",
         "src/lib/social-post-checks.ts",
@@ -1243,6 +1249,8 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
       "clsx",
       "lucide-react",
       "react",
@@ -1254,13 +1262,15 @@
         "https://connect.facebook.net"
       ],
       "connectSrc": [
-        "https://graph.facebook.com"
+        "https://graph.facebook.com",
+        "https://www.youtube.com"
       ],
       "frameSrc": [
         "https://web.facebook.com",
         "https://www.facebook.com",
         "https://www.instagram.com",
-        "https://www.tiktok.com"
+        "https://www.tiktok.com",
+        "https://www.youtube-nocookie.com"
       ]
     },
     "env": [],
@@ -1552,13 +1562,15 @@
         "https://www.instagram.com",
         "https://www.pawplacer.com",
         "https://www.tiktok.com",
+        "https://www.youtube-nocookie.com",
         "https://www.zeffy.com"
       ],
       "scriptSrc": [
         "https://connect.facebook.net"
       ],
       "connectSrc": [
-        "https://graph.facebook.com"
+        "https://graph.facebook.com",
+        "https://www.youtube.com"
       ]
     },
     "env": [],
@@ -1859,32 +1871,41 @@
         "src/components/patterns/ContentLink.tsx",
         "src/components/patterns/SocialPostEmbed.tsx"
       ],
-      "ui": [],
+      "ui": [
+        "src/components/ui/button.tsx"
+      ],
       "lib": [
         "src/lib/safe-url.ts",
         "src/lib/social-post-checks.ts",
-        "src/lib/social-post.ts"
+        "src/lib/social-post.ts",
+        "src/lib/utils.ts"
       ],
       "types": [],
       "other": []
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
       "react",
-      "react-router-dom"
+      "react-router-dom",
+      "tailwind-merge"
     ],
     "csp": {
       "scriptSrc": [
         "https://connect.facebook.net"
       ],
       "connectSrc": [
-        "https://graph.facebook.com"
+        "https://graph.facebook.com",
+        "https://www.youtube.com"
       ],
       "frameSrc": [
         "https://web.facebook.com",
         "https://www.facebook.com",
         "https://www.instagram.com",
-        "https://www.tiktok.com"
+        "https://www.tiktok.com",
+        "https://www.youtube-nocookie.com"
       ]
     },
     "env": [],
