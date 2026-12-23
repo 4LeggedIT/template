@@ -6,8 +6,7 @@ import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
-
-const EXAMPLE_ORG_ID = "00000000-0000-4000-8000-000000000000";
+import { FPS_ADOPT_A_PET_URL, FPS_GETBUDDY_URL, FPS_PAWPLACER_ORG_ID, FPS_PETFINDER_URL } from "@/data/fps-example-org";
 
 const AdoptablePetsPawPlacerEmbedStandardPage = () => {
   const { t } = useTranslation(["adoptablePetsPawPlacerEmbed", "common"]);
@@ -17,10 +16,10 @@ const AdoptablePetsPawPlacerEmbedStandardPage = () => {
     props: {
       mode: "pawplacer-embed",
       pawPlacer: {
-        organizationId: EXAMPLE_ORG_ID,
-        petfinderUrl: "https://example.org/petfinder",
-        adoptAPetUrl: "https://example.org/adoptapet",
-        getbuddyUrl: "https://example.org/getbuddy",
+        organizationId: FPS_PAWPLACER_ORG_ID,
+        petfinderUrl: FPS_PETFINDER_URL,
+        adoptAPetUrl: FPS_ADOPT_A_PET_URL,
+        getbuddyUrl: FPS_GETBUDDY_URL,
       },
     },
   });
@@ -52,10 +51,10 @@ const AdoptablePetsPawPlacerEmbedStandardPage = () => {
           <AdoptablePetsSection
             mode="pawplacer-embed"
             pawPlacer={{
-              organizationId: EXAMPLE_ORG_ID,
-              petfinderUrl: "https://example.org/petfinder",
-              adoptAPetUrl: "https://example.org/adoptapet",
-              getbuddyUrl: "https://example.org/getbuddy",
+              organizationId: FPS_PAWPLACER_ORG_ID,
+              petfinderUrl: FPS_PETFINDER_URL,
+              adoptAPetUrl: FPS_ADOPT_A_PET_URL,
+              getbuddyUrl: FPS_GETBUDDY_URL,
             }}
             footerCta={{ label: t("adoptablePetsPawPlacerEmbed:footerCta.label"), href: "https://example.org/forms/adopt", external: true }}
           />

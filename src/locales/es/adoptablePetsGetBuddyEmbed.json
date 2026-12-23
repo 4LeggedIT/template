@@ -11,7 +11,7 @@
     "title": "Ejemplo",
     "description": "Mascotas que se muestran desde la página de GetBuddy del rescate. Si no puede cargarse, en la página queda un enlace sencillo a la lista completa."
   },
-  "disclosure": "Animal Friends of the Valleys (Wildomar, CA) es un rescate real cuyos listados públicos se usan a continuación para demostrar este adaptador con datos del mundo real. Esta plantilla y 4leggedIT no están afiliados con Animal Friends of the Valleys.",
+  "disclosure": "Feeding Perris Strays (Perris, CA) es un rescate real cuyos listados públicos se usan en esta página solo como ejemplo de este adaptador con datos del mundo real.",
   "getBuddy": {
     "title": "Listados de GetBuddy"
   },

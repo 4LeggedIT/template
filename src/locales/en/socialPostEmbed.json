@@ -10,6 +10,7 @@
     "tiktokTitle": "TikTok",
     "youtubeTitle": "YouTube",
     "warningTitle": "YouTube, with a content warning",
+    "disclosure": "Rovers Return Dog Rescue (Riverside County, CA) is a real rescue whose public posts are used on this page only as an example of this pattern with real-world data.",
     "linkLabel": "View original post",
     "dropped": "This post is unavailable, so the pattern dropped it (the parent is told through onUnavailable)."
   },

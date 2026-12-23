@@ -10,6 +10,7 @@
     "tiktokTitle": "TikTok",
     "youtubeTitle": "YouTube",
     "warningTitle": "YouTube, con aviso de contenido",
+    "disclosure": "Rovers Return Dog Rescue (condado de Riverside, CA) es un rescate real cuyas publicaciones públicas se usan en esta página solo como ejemplo de este patrón con datos del mundo real.",
     "linkLabel": "Ver publicación original",
     "dropped": "Esta publicación no está disponible, así que el patrón la descartó (el componente padre lo sabe mediante onUnavailable)."
   },

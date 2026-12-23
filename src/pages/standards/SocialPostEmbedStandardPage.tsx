@@ -8,15 +8,15 @@ import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
 import StandardLocalization from "@/components/standards/StandardLocalization";
 
-// Public posts used only as examples; swap for the site's own when copying this example.
-// Facebook: 4leggedIT's own post. Instagram, TikTok and YouTube: public posts that pass the live checks
-// (TikTok's own documentation example; YouTube is a public Google-owned video). The pattern drops any of them if it later goes away.
+// Public posts from one real rescue (Rovers Return Dog Rescue), used only as examples; swap for the site's own
+// when copying this example. Each is an evergreen, non-graphic post that passes the live checks. The pattern drops
+// any of them if it later goes away.
 const EXAMPLES = [
-  { key: "facebook", url: "https://www.facebook.com/4leggedIT/posts/pfbid0ijdsw58B9RRFNyXkkdGksAvbuapsScqNETdiMCw1F5WjTGqNstbVVv53YVdoXyKRl" },
-  { key: "instagram", url: "https://www.instagram.com/p/CuE2WNQs6vH/" },
-  { key: "tiktok", url: "https://www.tiktok.com/@scout2015/video/6718335390845095173" },
-  { key: "youtube", url: "https://www.youtube.com/watch?v=jNQXAC9IVRw" },
-  { key: "warning", url: "https://www.youtube.com/watch?v=jNQXAC9IVRw", graphic: true },
+  { key: "facebook", url: "https://www.facebook.com/Roversreturndogrescue/posts/pfbid032fZNmcmcYVGBhniaVwLWXTY88Xs6pVXShS3MPmmy6hf3offGa3MxXRLhtks1tERRl" },
+  { key: "instagram", url: "https://www.instagram.com/roversreturndogrescue/p/DfxJmHmti3u/" },
+  { key: "tiktok", url: "https://www.tiktok.com/@rovers.return2/video/7707420017977085197" },
+  { key: "youtube", url: "https://www.youtube.com/watch?v=mK8wrjqIoBk" },
+  { key: "warning", url: "https://www.youtube.com/watch?v=mK8wrjqIoBk", graphic: true },
 ] as const;
 
 const snippetExample = `import { useCallback, useState } from "react";
@@ -28,7 +28,7 @@ const hide = useCallback(() => setShown(false), []); // keep this stable
 
 {shown ? (
   <SocialPostEmbed
-    url="https://www.instagram.com/reel/DfpV7lVqnfz/"
+    url="https://www.instagram.com/roversreturndogrescue/p/DfxJmHmti3u/"
     linkLabel={t("viewOriginalPost")} // plain no-JS link under the embed; localize it
     onUnavailable={hide}              // post deleted, private, or the platform refuses to embed it
     knownGone={confirmedGoneUrls}     // optional ReadonlySet<string> seed list, no network call
@@ -83,6 +83,7 @@ const SocialPostEmbedStandardPage = () => {
 
       <SocialPostWarningProvider labels={warningLabels}>
       <section className="container space-y-10 px-4 py-10">
+        <p className="text-sm text-muted-foreground">{t("socialPostEmbed:example.disclosure")}</p>
         <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
           {EXAMPLES.map((example) => (
             <Example

@@ -90,7 +90,7 @@ Maple was adopted by a family who had been waiting for exactly her kind of quiet
 
 Put a public Facebook, Instagram, TikTok or YouTube post URL on a line by itself and the blog shows it as posted, using the platform's own embed:
 
-https://www.instagram.com/p/CuE2WNQs6vH/
+https://www.instagram.com/roversreturndogrescue/p/DfxJmHmti3u/
 
 ## What Happens If It Disappears
 

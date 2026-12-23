@@ -11,7 +11,7 @@
     "title": "Example",
     "description": "Pets shown from the rescue's PawPlacer page. If it can't load, a plain link to the full list stays on the page."
   },
-  "disclosure": "This example uses a placeholder PawPlacer organization ID, so the widget below shows PawPlacer's \"not found\" message; replace it with your own organization's ID to see your animals. This template and 4leggedIT are not affiliated with PawPlacer.",
+  "disclosure": "Feeding Perris Strays (Perris, CA) is a real rescue whose public listings are used on this page only as an example of this adapter with real-world data.",
   "footerCta": {
     "label": "Apply to Adopt"
   },

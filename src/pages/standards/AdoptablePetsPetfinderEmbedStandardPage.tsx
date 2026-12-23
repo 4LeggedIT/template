@@ -5,11 +5,11 @@ import StandardFiles from "@/components/standards/StandardFiles";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import {
-  AFV_ADOPT_A_PET_URL,
-  AFV_GETBUDDY_URL,
-  AFV_PETFINDER_ORG_ID,
-  AFV_PETFINDER_URL,
-} from "@/data/afv-example-org";
+  FPS_ADOPT_A_PET_URL,
+  FPS_GETBUDDY_URL,
+  FPS_PETFINDER_ORG_ID,
+  FPS_PETFINDER_URL,
+} from "@/data/fps-example-org";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 
@@ -20,7 +20,7 @@ const AdoptablePetsPetfinderEmbedStandardPage = () => {
     component: "AdoptablePetsSection",
     props: {
       mode: "petfinder-embed",
-      petfinder: { organizationIds: [AFV_PETFINDER_ORG_ID], petfinderUrl: AFV_PETFINDER_URL, adoptAPetUrl: AFV_ADOPT_A_PET_URL, getbuddyUrl: AFV_GETBUDDY_URL },
+      petfinder: { organizationIds: [FPS_PETFINDER_ORG_ID], petfinderUrl: FPS_PETFINDER_URL, adoptAPetUrl: FPS_ADOPT_A_PET_URL, getbuddyUrl: FPS_GETBUDDY_URL },
     },
   });
 
@@ -51,10 +51,10 @@ const AdoptablePetsPetfinderEmbedStandardPage = () => {
           <AdoptablePetsSection
             mode="petfinder-embed"
             petfinder={{
-              organizationIds: [AFV_PETFINDER_ORG_ID],
-              petfinderUrl: AFV_PETFINDER_URL,
-              adoptAPetUrl: AFV_ADOPT_A_PET_URL,
-              getbuddyUrl: AFV_GETBUDDY_URL,
+              organizationIds: [FPS_PETFINDER_ORG_ID],
+              petfinderUrl: FPS_PETFINDER_URL,
+              adoptAPetUrl: FPS_ADOPT_A_PET_URL,
+              getbuddyUrl: FPS_GETBUDDY_URL,
             }}
             footerCta={{ label: t("adoptablePetsPetfinderEmbed:footerCta.label"), href: "https://example.org/forms/adopt", external: true }}
           />

@@ -6,7 +6,7 @@ import StandardLocalization from "@/components/standards/StandardLocalization";
 import PageHero from "@/components/patterns/PageHero";
 import SEOHead from "@/components/patterns/SEOHead";
 import { resolveLocalPets } from "@/data/adoptable-pets";
-import { AFV_PETFINDER_ORG_ID, AFV_PETFINDER_URL } from "@/data/afv-example-org";
+import { FPS_PETFINDER_ORG_ID, FPS_PETFINDER_URL } from "@/data/fps-example-org";
 import { toContentLocale } from "@/lib/localized-content";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
@@ -20,7 +20,7 @@ const AdoptablePetsHybridStandardPage = () => {
     props: {
       mode: "hybrid",
       localPets,
-      petfinder: { organizationIds: [AFV_PETFINDER_ORG_ID], limit: 15, petfinderUrl: AFV_PETFINDER_URL },
+      petfinder: { organizationIds: [FPS_PETFINDER_ORG_ID], limit: 15, petfinderUrl: FPS_PETFINDER_URL },
     },
   });
 
@@ -52,9 +52,9 @@ const AdoptablePetsHybridStandardPage = () => {
             mode="hybrid"
             localPets={localPets}
             petfinder={{
-              organizationIds: [AFV_PETFINDER_ORG_ID],
+              organizationIds: [FPS_PETFINDER_ORG_ID],
               limit: 15,
-              petfinderUrl: AFV_PETFINDER_URL,
+              petfinderUrl: FPS_PETFINDER_URL,
             }}
             footerCta={{ label: t("adoptablePetsHybrid:footerCta.label"), href: "https://example.org/forms/adopt", external: true }}
           />
