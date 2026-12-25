@@ -26,6 +26,7 @@ export type PetSheetLabels = {
   size?: string;
   coatLength?: string;
   color?: string;
+  houseTrained?: string;
   neutered?: string;
   vaccinated?: string;
   microchipped?: string;
@@ -157,6 +158,7 @@ const PetSheet = ({ pet, variant, orgName, orgLogoSrc, qrUrl, showAdoptionFee = 
     size = "Size",
     coatLength = "Coat length",
     color = "Color",
+    houseTrained = "House trained",
     neutered = "Spayed / neutered",
     vaccinated = "Vaccinated",
     microchipped = "Microchipped",
@@ -192,6 +194,7 @@ const PetSheet = ({ pet, variant, orgName, orgLogoSrc, qrUrl, showAdoptionFee = 
     [dob, formatDob(pet.birthDate)],
     [size, pet.size],
     [coatLength, pet.coatLength],
+    [houseTrained, yn(pet.isHouseTrained)],
     [neutered, yn(pet.isSpayedNeutered)],
     [vaccinated, yn(pet.isVaccinated)],
     [microchipped, yn(pet.isMicrochipped)],

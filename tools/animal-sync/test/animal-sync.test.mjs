@@ -246,7 +246,8 @@ test("good with / bad with: every PawPlacer value beyond dogs, kids and cats rea
   const item = (gw, bw) => toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], good_with: gw, bad_with: bw }] }, cfg)[0]);
   const a = item(["dogs", "houseTrained", "firstTimeOwners", "smallApartments"], ["otherPets", "some_new_value"]);
   assert.equal(a.goodWithDogs, true);
-  assert.equal(a.goodWithOther, "House trained, First-time owners, Small apartments");
+  assert.equal(a.goodWithOther, "First-time owners, Small apartments");
+  assert.equal(a.isHouseTrained, true);
   assert.equal(a.badWithOther, "Other pets, Some new value");
   const sn = toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], special_needs: ["needsMedication"], tags: ["bonded_pair"] }] }, cfg)[0]);
   assert.equal(sn.specialNeeds, "Needs medication");
@@ -257,18 +258,18 @@ test("good with / bad with: every PawPlacer value beyond dogs, kids and cats rea
 });
 
 test("output.locale es: vocabulary labels come out in Spanish, unknown values stay in English, default is unchanged", () => {
-  const raw = { ...fx.pets[0], sex: "female", size: "medium", coat_length: "long", temperaments: ["affectionate", "brand_new"], good_with: ["houseTrained", "mysteryValue"] };
+  const raw = { ...fx.pets[0], sex: "female", size: "medium", coat_length: "long", temperaments: ["affectionate", "brand_new"], good_with: ["families", "mysteryValue"] };
   const pet = pawplacerApi.normalize({ pets: [raw] }, cfg)[0];
   const es = toPetCardItem(pet, { locale: "es" });
   assert.equal(es.gender, "Hembra");
   assert.equal(es.size, "Mediano");
   assert.equal(es.coatLength, "Pelo largo");
   assert.equal(es.temperament, "cariñoso, brand_new");
-  assert.equal(es.goodWithOther, "Entrenado para la casa, Mystery value");
+  assert.equal(es.goodWithOther, "Familias, Mystery value");
   const en = toPetCardItem(pet);
   assert.equal(en.gender, "Female");
   assert.equal(en.coatLength, "Long coat");
-  assert.equal(en.goodWithOther, "House trained, Mystery value");
+  assert.equal(en.goodWithOther, "Families, Mystery value");
 });
 
 test("petcard mapping: isMicrochipped / isVaccinated only when set", () => {

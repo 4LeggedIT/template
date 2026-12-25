@@ -3,6 +3,7 @@
 //   4leggedit-websites/templates-sources/tools/animal-sync/
 // Change it there, then sync it to every site.
 // PawPlacer REST API v2 adapter. Config: { apiKeyEnv, baseUrl, imageBase, publicStatuses, readInternalFields, fixture }
+import { compatibility } from "../core/compat.mjs";
 import { healthFlags } from "../core/health.mjs";
 const BASE = "https://www.pawplacer.com";
 // 2.1.0 returns weights as "45lbs" for imported and hand-entered pets alike (PawPlacer support, 2026-12-07).
@@ -85,9 +86,6 @@ export const pawplacerApi = {
     return payload.pets.map((r) => {
       const images = (r.image_urls?.length ? r.image_urls : r.image_url ? [r.image_url] : []).map((u) => (/^https?:/.test(u) ? u : imgBase + u));
       const gw = new Set(r.good_with ?? []), bw = new Set(r.bad_with ?? []);
-      const BASIC = new Set(["dogs", "kids", "cats"]);
-      const other = (set) => [...set].filter((k) => !BASIC.has(k));
-      const tri = (k) => (gw.has(k) ? true : bw.has(k) ? false : undefined);
       let reason;
       if (r.is_sample) reason = "sample";
       else if (!r.show_public) reason = "show_public:false";
@@ -103,8 +101,8 @@ export const pawplacerApi = {
         images, breed: r.breed ?? [], color: r.color ?? [],
         ageCategory: r.age_category || undefined, sex: r.sex || undefined, size: r.size || undefined, coatLength: r.coat_length || undefined,
         weight: weightLabel(r.weight), adoptionFee: feeAmount(r.adoption_fee), description: r.description || undefined,
-        temperament: r.temperaments ?? [], goodWith: { dogs: tri("dogs"), kids: tri("kids"), cats: tri("cats") },
-        goodWithOther: other(gw), badWithOther: other(bw),
+        temperament: r.temperaments ?? [],
+        ...compatibility(gw, bw),
         specialNeeds: r.special_needs ?? [], tags: r.tags ?? [],
         spayed: r.spayed,
         ...healthFlags({ tags: r.tags, custom: r.custom_field_data, chip: r.microchip_id }, cfg),

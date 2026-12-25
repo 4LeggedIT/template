@@ -2,7 +2,7 @@
 // Source: github.com/4LeggedIT/internal-tools
 //   4leggedit-websites/templates-sources/tools/animal-sync/
 // Change it there, then sync it to every site.
-// PawPlacer SDK 3.0 adapter: same output as the REST adapter, plus the v3-only behaviours (form-hidden fields, status keys,
+// PawPlacer SDK 3.x adapter: same output as the REST adapter, plus the v3-only behaviours (form-hidden fields, status keys,
 // snake_case compatibility keys, video photos). Fixtures only; node tools/animal-sync/parity.mjs checks a live workspace.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -70,12 +70,39 @@ test("sdk: snake_case Good with / Bad with keys come out as the camelCase keys t
   assert.deepEqual(raw.good_with, ["dogs", "kids", "active_lifestyle", "disabled_mental", "other_pets"]);
 });
 
-test("sdk: videos in photos are not images; relative paths resolve to the bucket; an all-video pet has no image", () => {
+test("sdk: videos in photos are not images; a relative path needs imageBase; an all-video pet has no image", () => {
   const pet = { ...toSdkPet(base()), photos: ["images/o/p/a.webp", "images/o/p/clip.MP4", "https://cdn.example.org/b.jpg"] };
-  const [p] = pawplacerSdk.normalize({ pets: [pet], statusLabels: { available: "Available" } }, cfg);
-  assert.deepEqual(p.images, ["https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/images/o/p/a.webp", "https://cdn.example.org/b.jpg"]);
-  const [v] = pawplacerSdk.normalize({ pets: [{ ...pet, photos: ["images/o/p/clip.mov"] }], statusLabels: {} }, cfg);
+  const labels = { available: "Available" };
+  const [p] = pawplacerSdk.normalize({ pets: [pet], statusLabels: labels }, cfg);
+  assert.deepEqual(p.images, ["https://cdn.example.org/b.jpg"]);
+  const [based] = pawplacerSdk.normalize({ pets: [pet], statusLabels: labels }, { ...cfg, imageBase: "https://img.example.org/" });
+  assert.deepEqual(based.images, ["https://img.example.org/images/o/p/a.webp", "https://cdn.example.org/b.jpg"]);
+  const [v] = pawplacerSdk.normalize({ pets: [{ ...pet, photos: ["https://cdn.example.org/clip.mov"] }], statusLabels: {} }, cfg);
   assert.equal(v.ineligibleReason, "no-image");
+});
+
+test("sdk: a listing answer wins over the list; Unknown falls back to the list", () => {
+  const one = (o) => pawplacerSdk.normalize({ pets: [{ ...toSdkPet(base({ good_with: ["dogs", "houseTrained", "families"], bad_with: ["cats"] })), ...o }], statusLabels: {} }, cfg)[0];
+  const answered = one({ good_with_dogs: false, good_with_cats: true, good_with_children: true, housetrained: false });
+  assert.deepEqual(answered.goodWith, { dogs: false, kids: true, cats: true });
+  assert.equal(answered.houseTrained, false);
+  assert.deepEqual(answered.goodWithOther, ["families"]);
+  assert.deepEqual(answered.badWithOther, []);
+  const unknown = one({ good_with_dogs: null, good_with_cats: null, good_with_children: null, housetrained: null });
+  assert.deepEqual(unknown.goodWith, { dogs: true, kids: undefined, cats: false });
+  assert.equal(unknown.houseTrained, true);
+});
+
+test("both adapters: house trained is its own value, not a Good with / Bad with entry", () => {
+  for (const [list, expected] of [["good_with", true], ["bad_with", false]]) {
+    const { rest: [a], sdk: [b] } = run([base({ good_with: [], bad_with: [], [list]: ["houseTrained"] })]);
+    for (const p of [a, b]) {
+      assert.equal(p.houseTrained, expected);
+      assert.deepEqual([p.goodWithOther, p.badWithOther], [[], []]);
+    }
+  }
+  const { rest: [none] } = run([base({ good_with: [], bad_with: [] })]);
+  assert.equal("houseTrained" in none, false);
 });
 
 test("sdk: not visible to adopters and sample pets are ineligible", () => {

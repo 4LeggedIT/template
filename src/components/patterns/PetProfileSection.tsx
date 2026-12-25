@@ -5,7 +5,7 @@
  * Change it there, then sync it to every site.
  */
 import { useEffect, useState } from "react";
-import { ArrowLeft, Calendar, Check, CircleDollarSign, Link2, Mail, Palette, PawPrint, Ruler, Scale, Scissors } from "lucide-react";
+import { ArrowLeft, Calendar, Check, CircleDollarSign, Home, Link2, Mail, Palette, PawPrint, Ruler, Scale, Scissors } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ContentLink from "@/components/patterns/ContentLink";
 import type { PetCardItem } from "@/components/patterns/PetCard";
@@ -33,6 +33,7 @@ export type PetProfileLabels = {
   dogs?: string;
   cats?: string;
   health?: string;
+  houseTrained?: string;
   spayNeuter?: string;
   vaccinated?: string;
   microchipped?: string;
@@ -98,6 +99,7 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
     dogs = "Dogs",
     cats = "Cats",
     health = "Health",
+    houseTrained = "House trained",
     spayNeuter = "Spayed or neutered",
     vaccinated = "Vaccinated",
     microchipped = "Microchipped",
@@ -146,6 +148,7 @@ const PetProfileSection = ({ pet, backHref, className, emailTo, labels = {}, onA
     { icon: Scissors, label: coatLabelText, value: pet.coatLength },
     { icon: CircleDollarSign, label: adoptionFeeLabelText, value: showAdoptionFee ? pet.adoptionFeeLabel : undefined },
     { icon: Palette, label: colorLabelText, value: pet.color },
+    { icon: Home, label: houseTrained, value: typeof pet.isHouseTrained === "boolean" ? (pet.isHouseTrained ? yes : no) : undefined },
   ].filter((stat): stat is typeof stat & { value: string } => Boolean(stat.value));
   const goodWithItems = [
     pet.goodWithKids ? kids : null,

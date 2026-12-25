@@ -165,6 +165,11 @@ describe("PetProfileSection", () => {
     expect(screen.queryByRole("link", { name: "Apply to adopt" })).toBeNull();
   });
 
+  it("shows House trained with the other facts when the pet has an answer", () => {
+    renderProfile({ isHouseTrained: true });
+    expect(screen.getByText("House trained")).toBeInTheDocument();
+  });
+
   it("finds a pet by slug and splits paragraphs", () => {
     expect(findPetBySlug([pet], "nora-abc123")?.name).toBe("Nora");
     expect(findPetBySlug([pet], "nope")).toBeUndefined();

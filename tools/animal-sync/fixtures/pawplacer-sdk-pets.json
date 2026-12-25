@@ -23,7 +23,7 @@
       ],
       "coat_length": null,
       "photos": [
-        "images/00000000-0000-4000-8000-000000000000/p/willow.webp"
+        "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/images/00000000-0000-4000-8000-000000000000/p/willow.webp"
       ],
       "status": "available",
       "status_change_notes": null,
@@ -34,6 +34,10 @@
       "temperaments": [],
       "good_with": [],
       "bad_with": [],
+      "good_with_dogs": null,
+      "good_with_cats": null,
+      "good_with_children": null,
+      "housetrained": null,
       "description": "Quick learner who loves a puzzle toy.",
       "adoption_fee": "350",
       "custom_id": null,
@@ -66,7 +70,7 @@
       ],
       "coat_length": null,
       "photos": [
-        "images/00000000-0000-4000-8000-000000000000/p/maple.webp"
+        "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/images/00000000-0000-4000-8000-000000000000/p/maple.webp"
       ],
       "status": "hold",
       "status_change_notes": null,
@@ -77,6 +81,10 @@
       "temperaments": [],
       "good_with": [],
       "bad_with": [],
+      "good_with_dogs": null,
+      "good_with_cats": null,
+      "good_with_children": null,
+      "housetrained": null,
       "description": "",
       "adoption_fee": null,
       "custom_id": null,
@@ -111,7 +119,7 @@
       ],
       "coat_length": null,
       "photos": [
-        "images/00000000-0000-4000-8000-000000000000/p/buster.webp"
+        "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/images/00000000-0000-4000-8000-000000000000/p/buster.webp"
       ],
       "status": "available",
       "status_change_notes": null,
@@ -122,6 +130,10 @@
       "temperaments": [],
       "good_with": [],
       "bad_with": [],
+      "good_with_dogs": null,
+      "good_with_cats": null,
+      "good_with_children": null,
+      "housetrained": null,
       "description": "Goofy, loyal, and always up for a walk.",
       "adoption_fee": null,
       "custom_id": null,
@@ -155,7 +167,7 @@
       ],
       "coat_length": null,
       "photos": [
-        "images/00000000-0000-4000-8000-000000000000/p/juniper.webp"
+        "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/images/00000000-0000-4000-8000-000000000000/p/juniper.webp"
       ],
       "status": "available",
       "status_change_notes": null,
@@ -166,6 +178,10 @@
       "temperaments": [],
       "good_with": [],
       "bad_with": [],
+      "good_with_dogs": null,
+      "good_with_cats": null,
+      "good_with_children": null,
+      "housetrained": null,
       "description": "",
       "adoption_fee": null,
       "custom_id": null,
@@ -199,7 +215,7 @@
       ],
       "coat_length": "long",
       "photos": [
-        "images/00000000-0000-4000-8000-000000000000/p/atlas.webp"
+        "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/images/00000000-0000-4000-8000-000000000000/p/atlas.webp"
       ],
       "status": "available",
       "status_change_notes": null,
@@ -210,6 +226,10 @@
       "temperaments": [],
       "good_with": [],
       "bad_with": [],
+      "good_with_dogs": null,
+      "good_with_cats": null,
+      "good_with_children": null,
+      "housetrained": null,
       "description": "A gentle giant who loves quiet evenings.",
       "adoption_fee": null,
       "custom_id": null,

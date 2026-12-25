@@ -17,6 +17,15 @@ const pet = {
 };
 
 describe("PetCard adoptable variant", () => {
+  it("shows House trained as its own line on both variants, and nothing when unknown", () => {
+    const { rerender } = render(<PetCard pet={{ ...pet, isHouseTrained: true }} variant="adoptable" />);
+    expect(screen.getByText("House trained: Yes")).toBeInTheDocument();
+    rerender(<PetCard pet={{ ...pet, isHouseTrained: false }} variant="placement" />);
+    expect(screen.getByText("House trained: No")).toBeInTheDocument();
+    rerender(<PetCard pet={pet} variant="adoptable" />);
+    expect(screen.queryByText(/House trained/)).not.toBeInTheDocument();
+  });
+
   it("shows the status pill and the name in the card body", () => {
     render(<PetCard pet={pet} variant="adoptable" />);
     expect(screen.getByText("Available")).toHaveClass("bg-primary");

@@ -2,7 +2,7 @@
 // Source: github.com/4LeggedIT/internal-tools
 //   4leggedit-websites/templates-sources/tools/animal-sync/
 // Change it there, then sync it to every site.
-// PawPlacer SDK 3.0 adapter (npm "pawplacer-sdk"). Same contract and the same normalized output as adapters/pawplacer-api.mjs
+// PawPlacer SDK 3.x adapter (npm "pawplacer-sdk"). Same contract and the same normalized output as adapters/pawplacer-api.mjs
 // (REST API v2), so a site switches by setting `"adapter": "pawplacer-sdk"` on its pawplacer source; ids stay
 // "pawplacer:<id>", so slugs and profile URLs do not change.
 // Config: { adapter: "pawplacer-sdk", apiKeyEnv, baseUrl, imageBase, publicStatuses, organizationId, strictForm, readInternalFields, fixture }
@@ -12,7 +12,10 @@
 //     new workspace's form; the REST API returned them regardless. fetch() reads the form and warns (strictForm: throws).
 //   - status is a lowercase key ("hold"); publicStatuses may list labels ("Hold") or keys, and `status` stays the label.
 //   - good_with / bad_with use snake_case keys; they are mapped to the camelCase keys the vocabulary tables use.
-//   - photos can include videos; only images are kept. Paths are still relative to the storage bucket.
+//   - good_with_dogs / good_with_cats / good_with_children / housetrained answers win over the deprecated list entries
+//     (core/compat.mjs).
+//   - photos can include videos; only images are kept. API 3 returns complete URLs; a relative path is used only when
+//     `imageBase` is set, and dropped otherwise.
 //   - adoption_fee is the fee PawPlacer shows adopters: the pet's own fee, or the org's fee-rule fee when the pet has none
 //     (the REST adapter read only the pet's own fee, and 3.0 removed global_adoption_fee, so the two cannot be told apart).
 //     Pets with no fee of their own can therefore gain a fee; run parity.mjs per org, or set output.adoptionFee false.
@@ -24,9 +27,9 @@
 //     insufficient_scope: fetch() warns once and carries on, so the Yes/No field or tag in core/health.mjs still decides.
 // The SDK is server-only and needs Node 22.12+. It is imported on first use, so a site that never selects this adapter
 // does not need it installed.
+import { compatibility } from "../core/compat.mjs";
 import { healthFlags } from "../core/health.mjs";
 const BASE = "https://www.pawplacer.com";
-const IMAGE_BASE = "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/"; // undocumented; mirror at sync time
 const VIDEO = /\.(mp4|mov|m4v|webm|avi|mkv)(\?|#|$)/i;
 // Fields the site's cards and profiles show that the Pet form can hide; v3 leaves a hidden field out of the record.
 const FORM_FIELDS = { temperaments: "Temperaments", good_with: "Good with", bad_with: "Bad with", coat_length: "Coat length", adoption_fee: "Adoption fee" };
@@ -139,16 +142,12 @@ export const pawplacerSdk = {
   normalize(payload, cfg) {
     // publicStatuses may be labels ("Hold") or 3.0 keys ("hold"), in any case.
     const allowed = new Set((cfg.publicStatuses ?? ["Available"]).map((s) => String(s).toLowerCase()));
-    const imgBase = cfg.imageBase ?? IMAGE_BASE;
     const labels = payload.statusLabels ?? {};
     return payload.pets.map((r) => {
       const statusKey = r.status ?? "";
       const statusLabel = labels[statusKey] ?? titleCase(statusKey);
-      const images = (r.photos ?? []).filter((u) => !VIDEO.test(u)).map((u) => (/^https?:/.test(u) ? u : imgBase + u));
+      const images = (r.photos ?? []).filter((u) => !VIDEO.test(u) && (cfg.imageBase || /^https?:/.test(u))).map((u) => (/^https?:/.test(u) ? u : cfg.imageBase + u));
       const gw = new Set((r.good_with ?? []).map(camel)), bw = new Set((r.bad_with ?? []).map(camel));
-      const BASIC = new Set(["dogs", "kids", "cats"]);
-      const other = (set) => [...set].filter((k) => !BASIC.has(k));
-      const tri = (k) => (gw.has(k) ? true : bw.has(k) ? false : undefined);
       let reason;
       if (r.is_sample) reason = "sample";
       else if (!r.visible_to_adopters) reason = "visible_to_adopters:false";
@@ -164,8 +163,8 @@ export const pawplacerSdk = {
         images, breed: r.breed ?? [], color: r.color ?? [],
         ageCategory: r.age_category || undefined, sex: r.sex || undefined, size: r.size || undefined, coatLength: r.coat_length || undefined,
         weight: weightLabel(r.weight), adoptionFee: feeAmount(r.adoption_fee), description: r.description || undefined,
-        temperament: r.temperaments ?? [], goodWith: { dogs: tri("dogs"), kids: tri("kids"), cats: tri("cats") },
-        goodWithOther: other(gw), badWithOther: other(bw),
+        temperament: r.temperaments ?? [],
+        ...compatibility(gw, bw, { dogs: r.good_with_dogs, cats: r.good_with_cats, kids: r.good_with_children, houseTrained: r.housetrained }),
         specialNeeds: r.special_needs ?? [], tags: r.tags ?? [],
         // null = not recorded. The REST API reported false for that, which cards showed as "Spayed/neutered: No".
         spayed: typeof r.spayed === "boolean" ? r.spayed : undefined,

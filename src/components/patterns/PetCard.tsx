@@ -58,6 +58,7 @@ export type PetCardItem = {
   urgency?: "low" | "high" | "critical";
   postedAt?: string;
   expiresAt?: string;
+  isHouseTrained?: boolean;
   isSpayedNeutered?: boolean;
   isVaccinated?: boolean;
   isMicrochipped?: boolean;
@@ -88,6 +89,7 @@ export type PetCardLabels = {
   urgencyPrefix?: string;
   statusPrefix?: string;
   expiredLabel?: string;
+  houseTrainedLabel?: string;
   spayNeuterLabel?: string;
   vaccinatedLabel?: string;
   microchippedLabel?: string;
@@ -163,6 +165,7 @@ const PetCard = ({
     urgencyPrefix = "Urgency:",
     statusPrefix = "Status:",
     expiredLabel = "Expired",
+    houseTrainedLabel = "House trained",
     spayNeuterLabel = "Spay/Neuter",
     vaccinatedLabel = "Vaccinated",
     microchippedLabel = "Microchipped",
@@ -240,6 +243,10 @@ const PetCard = ({
     </ul>
   ) : null;
 
+  // Behaviour, not health: shown on every card variant.
+  const houseTrainedText = toBooleanLabel(houseTrainedLabel, pet.isHouseTrained, yesLabel, noLabel);
+  const houseTrainedLine = houseTrainedText ? <p className="text-xs text-muted-foreground">{houseTrainedText}</p> : null;
+
   const descriptionBlock = pet.description ? (
     <details className="group rounded-lg border border-border px-3 py-2">
       <summary className="cursor-pointer list-none text-sm font-medium text-foreground">
@@ -300,6 +307,7 @@ const PetCard = ({
       pet.temperament ||
       pet.postedAt ||
       pet.expiresAt ||
+      typeof pet.isHouseTrained === "boolean" ||
       (showHealth && hasHealthData(pet)),
   );
 
@@ -397,6 +405,7 @@ const PetCard = ({
                 </ContentLink>
               ) : null}
               {healthLine}
+              {houseTrainedLine}
               {pillRows.some(([, items]) => items.length) ? (
                 <div className="space-y-1.5">
                   {pillRows.map(([label, items]) =>
@@ -509,6 +518,7 @@ const PetCard = ({
                   {[pet.gender, pet.size, pet.color, pet.weightLabel, pet.coatLength].filter(Boolean).join(" • ")}
                 </p>
                 {healthLine}
+                {houseTrainedLine}
                 {pet.temperament ? <p className="line-clamp-2 text-xs text-muted-foreground">{pet.temperament}</p> : null}
                 {(pet.postedAt || pet.expiresAt) ? (
                   <p className="text-[11px] text-muted-foreground">

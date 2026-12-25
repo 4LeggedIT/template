@@ -47,6 +47,7 @@ export function toPetCardItem(p, opts = {}) {
     specialNeeds: list(p.specialNeeds, compatLabel),
     tags: list(p.tags, compatLabel),
     badWithOther: list(p.badWithOther, compatLabel),
+    isHouseTrained: p.houseTrained,
     isSpayedNeutered: p.sex === "unknown" ? undefined : p.spayed,
     isMicrochipped: p.microchipped,
     isVaccinated: p.vaccinated,

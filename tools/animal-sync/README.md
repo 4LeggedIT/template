@@ -17,7 +17,7 @@ node --test tools/animal-sync/test/
 
 ## PawPlacer SDK adapter (`pawplacer-sdk`), not in use yet
 
-`adapters/pawplacer-sdk.mjs` is the same adapter on PawPlacer's supported SDK 3.0 (npm `pawplacer-sdk`) instead of the REST API v2. It produces the same normalized pets with the same ids (`pawplacer:<id>`), so slugs, profile URLs, cards and the spotlight do not change. Nothing selects it by default. To switch a site, set `"adapter": "pawplacer-sdk"` on its `pawplacer` source.
+`adapters/pawplacer-sdk.mjs` is the same adapter on PawPlacer's supported SDK 3.x (npm `pawplacer-sdk`) instead of the REST API v2. It produces the same normalized pets with the same ids (`pawplacer:<id>`), so slugs, profile URLs, cards and the spotlight do not change. Nothing selects it by default. To switch a site, set `"adapter": "pawplacer-sdk"` on its `pawplacer` source.
 
 Before switching a site, in this order:
 
@@ -27,7 +27,7 @@ Before switching a site, in this order:
 4. **Install the package where the sync runs.** `npm install -D pawplacer-sdk` (Node 22.12 or newer; it has no dependencies). The adapter imports it on first use, so sites that stay on REST never need it. The carried `.github/workflows/animal-sync.yml` installs it (`npm ci --ignore-scripts`) before the sync only when the config selects this adapter; the site build installs packages already.
 5. **The key does not change.** The `PAWPLACER_API_KEY` secret (a `ppk_live_` Read only key) works for both.
 
-Other differences the adapter already handles: status keys are lowercase (`publicStatuses` accepts labels such as `"Hold"` or keys such as `"hold"`); Good with / Bad with use snake_case keys, mapped back to the camelCase keys the vocabulary uses (so `output.locale` translations still apply); photos can include videos, which are dropped; photo paths are still relative to the storage bucket; an age-only pet gets a fixed estimated birthday. `public-only` from the SDK is not used: it follows PawPlacer's own public statuses, which can differ from `publicStatuses` (Hold is not public in a default workspace).
+Other differences the adapter already handles: status keys are lowercase (`publicStatuses` accepts labels such as `"Hold"` or keys such as `"hold"`); Good with / Bad with use snake_case keys, mapped back to the camelCase keys the vocabulary uses (so `output.locale` translations still apply); photos can include videos, which are dropped; photos arrive as complete URLs (a relative path is used only when `imageBase` is set); `good_with_dogs`, `good_with_cats`, `good_with_children` and `housetrained` answers win over the deprecated list entries, with the lists used when an answer is Unknown; an age-only pet gets a fixed estimated birthday. `public-only` from the SDK is not used: it follows PawPlacer's own public statuses, which can differ from `publicStatuses` (Hold is not public in a default workspace).
 
 Tests: `test/pawplacer-sdk.test.mjs` (fixtures only, no SDK install needed). Rebuild the fixture with `node fixtures/make-sdk-fixture.mjs`.
 
@@ -47,7 +47,7 @@ The PawPlacer adapter reads each pet's **Alternative Names** (API `alternative_n
 
 The adapter also reads each pet's **Coat length** (API `coat_length`: short, medium, long, wire, hairless, curly) into `coatLength` as a label ("Short coat", or "Hairless"); a pet with none gets no field. The card shows it as a chip and the profile as a "Coat" row. Petfinder requires a coat length for every dog, so a PawPlacer account that publishes there has it set on every pet.
 
-The adapter also carries every PawPlacer **Good with** and **Bad with** value beyond dogs, kids and cats (House Trained, Families, First-Time Owners, ...) as `goodWithOther` / `badWithOther`, plus **Special needs** and **Tags**, as comma-separated labels. Good with and Bad with values show on the card and the profile; Special needs and Tags on the profile only. An unknown value PawPlacer adds later is split into words and shown. Internal fields (adopter, microchip, vet, intake dates, notes, custom fields) are never written.
+The adapter also carries every PawPlacer **Good with** and **Bad with** value beyond dogs, kids and cats (Families, First-Time Owners, ...) as `goodWithOther` / `badWithOther`, plus **Special needs** and **Tags**, as comma-separated labels. Good with and Bad with values show on the card and the profile; Special needs and Tags on the profile only. An unknown value PawPlacer adds later is split into words and shown. **House trained** is not one of them: it is written as `isHouseTrained` (`core/compat.mjs`) and shown as its own Yes/No line on the card, profile and pet sheet; unknown shows nothing. Internal fields (adopter, microchip, vet, intake dates, notes, custom fields) are never written.
 
 ## Microchipped and Vaccinated
 
