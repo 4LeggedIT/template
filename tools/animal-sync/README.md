@@ -15,9 +15,9 @@ node --test tools/animal-sync/test/
 - **Tests** use recorded payloads in `fixtures/`; add one per adapter. `fixtures/make-fixture.mjs` documents how the PawPlacer one was built.
 - Not done yet: R2 image sink, Worker/KV sink (Phase 2), ShelterLuv adapter. See `docs/planning/pawplacer-api-listings-plan.md`.
 
-## PawPlacer SDK adapter (`pawplacer-sdk`), not in use yet
+## PawPlacer SDK adapter (`pawplacer-sdk`), recommended
 
-`adapters/pawplacer-sdk.mjs` is the same adapter on PawPlacer's supported SDK 3.x (npm `pawplacer-sdk`) instead of the REST API v2. It produces the same normalized pets with the same ids (`pawplacer:<id>`), so slugs, profile URLs, cards and the spotlight do not change. Nothing selects it by default. To switch a site, set `"adapter": "pawplacer-sdk"` on its `pawplacer` source.
+`adapters/pawplacer-sdk.mjs` is the same adapter on PawPlacer's supported SDK 3.x (npm `pawplacer-sdk`) instead of the REST API v2. It produces the same normalized pets with the same ids (`pawplacer:<id>`), so slugs, profile URLs, cards and the spotlight do not change. Use it for PawPlacer: the REST adapter is kept for sites that haven't switched and is planned for retirement on our side. Nothing selects the SDK adapter by default. To switch a site, set `"adapter": "pawplacer-sdk"` on its `pawplacer` source.
 
 Before switching a site, in this order:
 

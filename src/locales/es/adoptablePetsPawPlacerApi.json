@@ -18,6 +18,7 @@
   "standard": {
     "title": "Reglas de uso",
     "items": [
+      "Use el adaptador del SDK (`pawplacer-sdk`) para PawPlacer. El adaptador REST se mantiene para los sitios que aún no han cambiado y está previsto que lo retiremos nosotros. Antes de cambiar, ejecute la comprobación de paridad y resuelva las diferencias en las tarifas de adopción.",
       "Use `mode=\"local\"` y pase la lista generada a `localPets`; ningún script de PawPlacer se ejecuta en la página.",
       "Genere la lista en la compilación con `tools/animal-sync` (`node tools/animal-sync/cli.mjs --config animal-sync.config.json`) y guarde la clave de API de PawPlacer en el entorno de compilación (`PAWPLACER_API_KEY`), nunca en el código del sitio ni en un archivo que cargue el navegador.",
       "Use una clave de API de solo lectura.",

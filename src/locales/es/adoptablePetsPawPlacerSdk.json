@@ -14,6 +14,7 @@
   "standard": {
     "title": "Reglas de uso",
     "items": [
+      "Use el adaptador del SDK (`pawplacer-sdk`) para PawPlacer. El adaptador REST se mantiene para los sitios que aún no han cambiado y está previsto que lo retiremos nosotros. Antes de cambiar, ejecute la comprobación de paridad y resuelva las diferencias en las tarifas de adopción.",
       "El feed del SDK usa `AdoptablePetsSection` en `mode=\"local\"`, igual que el feed de la API: la herramienta lee PawPlacer durante la compilación, escribe la lista en `out/animals.json` y la página pasa esa lista como `localPets`. No se ejecuta ningún script de PawPlacer en la página y el navegador del visitante nunca consulta PawPlacer, sin importar qué adaptador produjo la lista.",
       "Seleccione el adaptador con `\"adapter\": \"pawplacer-sdk\"` en la fuente `pawplacer` de la configuración de animal-sync. Sin esa línea la fuente usa el adaptador REST, y la lista, los identificadores y las direcciones de perfil son los mismos en ambos casos.",
       "Instale `pawplacer-sdk` como dependencia de desarrollo (`npm install -D pawplacer-sdk`; Node 22.12 o superior). El paquete solo funciona del lado del servidor, nunca en el navegador. El flujo de trabajo `animal-sync` incluido lo instala únicamente cuando la configuración selecciona el adaptador.",
