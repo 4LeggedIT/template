@@ -93,7 +93,7 @@ const AdoptAPetEmbed = ({
     <section className={className}>
       <div className="space-y-4">
         {shelterId && /^\d+$/.test(shelterId) ? (
-          /* overflow-x-auto stays (TPL-068): on a 375px screen the wider widget scrolls sideways instead of being clipped. No border: the card around the section already frames it. */
+          /* overflow-x-auto stays: on a 375px screen the wider widget scrolls sideways instead of being clipped. No border: the card around the section already frames it. */
           <div className="max-w-full overflow-x-auto overflow-y-hidden" style={{ width: scrollerWidth + SCROLLBAR_ALLOWANCE }}>
             <iframe
               srcDoc={buildScrollerSrcDoc(shelterId, scrollerWidth, scrollerHeight)}
