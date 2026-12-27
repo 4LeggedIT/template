@@ -264,7 +264,7 @@ test("output.locale es: vocabulary labels come out in Spanish, unknown values st
   assert.equal(es.gender, "Hembra");
   assert.equal(es.size, "Mediano");
   assert.equal(es.coatLength, "Pelo largo");
-  assert.equal(es.temperament, "cariñoso, brand_new");
+  assert.equal(es.temperament, "cariñoso, brand new");
   assert.equal(es.goodWithOther, "Familias, Mystery value");
   const en = toPetCardItem(pet);
   assert.equal(en.gender, "Female");
@@ -319,4 +319,21 @@ test("pawplacerApi.fetch: a 403 warns once and leaves microchip_id as listed", a
 
 test("pawplacerApi.fetch: another error status from the per-pet read is not swallowed", async () => {
   await assert.rejects(addChipPresence({}, "k", [{ id: "x" }], async () => ({ ok: false, status: 500, text: async () => "boom" })), /HTTP 500/);
+});
+
+test("labels: extra sizes from both APIs, medical conditions and tags as written, camelCase temperaments split", () => {
+  const item = (extra, opts) => toPetCardItem(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], ...extra }] }, cfg)[0], opts);
+  for (const [size, en, es] of [["xSmall", "Extra small", "Extra pequeño"], ["x_small", "Extra small", "Extra pequeño"], ["xLarge", "Extra large", "Extra grande"], ["x_large", "Extra large", "Extra grande"], ["medium", "Medium", "Mediano"]]) {
+    assert.equal(item({ size }).size, en);
+    assert.equal(item({ size }, { locale: "es" }).size, es);
+  }
+  const a = item({
+    special_needs: ["Feline Leukemia Virus (FeLV+)", "Inflammatory Bowel Disease (IBD)"],
+    tags: ["TNR", "FIV+ friendly", "Senior for Senior", "urgent"],
+    temperaments: ["foodMotivated", "confident"],
+  });
+  assert.equal(a.specialNeeds, "Feline Leukemia Virus (FeLV+), Inflammatory Bowel Disease (IBD)");
+  assert.equal(a.tags, "TNR, FIV+ friendly, Senior for Senior, Urgent");
+  assert.equal(a.temperament, "food motivated, confident");
+  assert.equal(item({ temperaments: ["foodMotivated", "confident", "resilient"] }, { locale: "es" }).temperament, "motivado por la comida, seguro, resiliente");
 });
