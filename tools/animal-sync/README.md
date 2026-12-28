@@ -105,10 +105,9 @@ A pet that leaves the feed simply stops being listed, so its old profile URL is 
 
 ## Scheduled daily sync (GitHub Actions)
 
-Every site carries `.github/workflows/animal-sync.yml` (source: `template/.github/workflows/animal-sync.yml`, carried with `sync-build-workflow.mjs --file=animal-sync.yml`), but it does nothing unless the site opts in. Opt in by adding to `animal-sync.config.json`:
+Every site carries the same `.github/workflows/animal-sync.yml` (source: `template/.github/workflows/animal-sync.yml`, carried with `sync-build-workflow.mjs`). The schedule runs only where the repository variable `ENABLE_ANIMAL_SYNC` is `true`; elsewhere the job is skipped before a runner starts, so it uses no minutes. To opt a site in:
 
-```json
-"schedule": { "enabled": true }
-```
+1. Set the repository secret `PAWPLACER_API_KEY` (a Read only key).
+2. Add `ENABLE_ANIMAL_SYNC` to the site in `internal-tools/scripts/repo-maintenance/workflow-switches.json`, then run `apply-workflow-switches.mjs`.
 
-and setting the repository secret `PAWPLACER_API_KEY` (a Read only key). `schedule.mjs` is the gate: with no `schedule.enabled`, or nothing to write (`output` / `spotlight`), the run ends after a few seconds with "inactive". When enabled, it runs once a day (09:17 UTC) and on manual dispatch: `cli.mjs --mirror` (no `--soft`, so a bad key or provider failure fails the run), then commits only the files the config writes (`output.out`, `images.dir`, `spotlight.out`, `spotlight.images.dir`) to the default branch as "Sync animals from PawPlacer". That push is what rebuilds the site on Cloudflare Pages, so an unchanged feed means no commit and no build. GitHub pauses scheduled workflows after 60 days without repository activity; a changed feed commits, which keeps it alive, and a manual run re-enables it.
+A manual run works whether or not the schedule is on. `schedule.mjs` lists the files to commit; with nothing to write (`output` / `spotlight`) the run ends with "inactive". When enabled, it runs once a day (09:17 UTC) and on manual dispatch: `cli.mjs --mirror` (no `--soft`, so a bad key or provider failure fails the run), then commits only the files the config writes (`output.out`, `images.dir`, `spotlight.out`, `spotlight.images.dir`) to the default branch as "Sync animals from PawPlacer". That push is what rebuilds the site on Cloudflare Pages, so an unchanged feed means no commit and no build. GitHub pauses scheduled workflows after 60 days without repository activity; a changed feed commits, which keeps it alive, and a manual run re-enables it.

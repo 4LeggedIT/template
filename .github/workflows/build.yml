@@ -8,6 +8,8 @@ on:
 
 jobs:
   build:
+    # On unless the repository variable DISABLE_BUILD is "true" (internal-tools workflow-switches.json).
+    if: vars.DISABLE_BUILD != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (attempt 1)
