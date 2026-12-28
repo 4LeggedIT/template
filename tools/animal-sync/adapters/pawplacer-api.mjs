@@ -8,6 +8,9 @@ import { healthFlags } from "../core/health.mjs";
 const BASE = "https://www.pawplacer.com";
 // 2.1.0 returns weights as "45lbs" for imported and hand-entered pets alike (PawPlacer support, 2026-12-07).
 const API_VERSION = "2.1.0";
+// The per-pet internal read only: 2.1.0 answers it 200 with an empty microchip_id (tested 2026-12-27). Only the chip number is
+// read from that response, so the 2.1.0 pin above still decides every listed value.
+const INTERNAL_API_VERSION = "3.3.0";
 // PawPlacer stores weights as "85lbs" (shown "85 lbs"). Without the X-Api-Version header, pets loaded through the CSV
 // Data Uploader come back as a JSON string instead (kept handled as a fallback): {"weightPounds":45,"weightKilograms":20.41,"preferredUnit":"pounds"}.
 const weightLabel = (w) => {
@@ -37,24 +40,28 @@ const day = (iso) => (iso ? String(iso).slice(0, 10) : undefined);
 const IMAGE_BASE = "https://xefcizbjaiorvdsckjqf.supabase.co/storage/v1/object/public/"; // undocumented; mirror at sync time
 
 /**
- * Sets pet.microchip_id to "on file" or null from GET /api/pets/{id}?includeInternal=true, five pets at a time. The chip
+ * Sets pet.microchip_id to "on file" or null from GET /api/pets/{id}?include_internal=true, five pets at a time. The chip
  * number is read here and dropped; no other internal field is copied. A key without "Read internal pet fields" is
- * answered 403: the pass stops with one warning and the pets stay as listed (REST lists microchip_id as null).
+ * answered 403, and an answer with no microchip_id field at all means PawPlacer did not include it (parameter ignored, or
+ * the field is hidden in the Pet form): either way the pass stops with one warning and the pets stay as listed.
  */
 export async function addChipPresence(cfg, key, pets, fetchImpl) {
-  let denied = false;
-  for (let i = 0; i < pets.length && !denied; i += 5) {
+  let denied = false, missing = false;
+  for (let i = 0; i < pets.length && !denied && !missing; i += 5) {
     await Promise.all(pets.slice(i, i + 5).map(async (p) => {
-      if (denied) return;
-      const res = await fetchImpl(`${cfg.baseUrl ?? BASE}/api/pets/${encodeURIComponent(p.id)}?includeInternal=true`, { headers: { "x-api-key": key, "X-Api-Version": API_VERSION } });
+      if (denied || missing) return;
+      const res = await fetchImpl(`${cfg.baseUrl ?? BASE}/api/pets/${encodeURIComponent(p.id)}?include_internal=true`, { headers: { "x-api-key": key, "X-Api-Version": INTERNAL_API_VERSION } });
       if (res.status === 403) { denied = true; return; }
       if (!res.ok) throw new Error(`pawplacer: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`);
       const full = await res.json();
-      p.microchip_id = (full.pet ?? full).microchip_id ? "on file" : null;
+      const record = full.pet ?? full;
+      if (!("microchip_id" in record)) { missing = true; return; }
+      p.microchip_id = record.microchip_id ? "on file" : null;
     }));
   }
+  if (denied || missing) for (const p of pets) delete p.microchip_id;
+  if (missing) console.warn("pawplacer: readInternalFields is on but PawPlacer returned no microchip_id field (is Microchip ID hidden in the Pet form?); microchipped comes from the Pet form field or tag only");
   if (denied) {
-    for (const p of pets) delete p.microchip_id;
     console.warn('pawplacer: readInternalFields is on but this API key cannot read internal pet fields (create the key with "Read internal pet fields"); microchipped comes from the Pet form field or tag only');
   }
 }
@@ -96,7 +103,7 @@ export const pawplacerApi = {
       const org = cfg.organizationId;
       return {
         id: `pawplacer:${r.id}`, source: "pawplacer", sourceId: r.id,
-        name: String(r.name ?? "").trim(), alias: String(r.alternative_names ?? "").trim() || undefined, species: r.species, status: r.status,
+        name: String(r.name ?? "").trim(), alias: String(r.alternative_names ?? "").trim() || undefined, customId: String(r.custom_id ?? "").trim() || undefined, species: r.species, status: r.status,
         eligible: !reason, ...(reason && { ineligibleReason: reason }),
         images, breed: r.breed ?? [], color: r.color ?? [],
         ageCategory: r.age_category || undefined, sex: r.sex || undefined, size: r.size || undefined, coatLength: r.coat_length || undefined,

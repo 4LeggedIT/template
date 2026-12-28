@@ -158,7 +158,7 @@ export const pawplacerSdk = {
       const org = cfg.organizationId;
       return {
         id: `pawplacer:${r.id}`, source: "pawplacer", sourceId: r.id,
-        name: String(r.name ?? "").trim(), alias: String(r.alternative_names ?? "").trim() || undefined, species: r.species, status: statusLabel,
+        name: String(r.name ?? "").trim(), alias: String(r.alternative_names ?? "").trim() || undefined, customId: String(r.custom_id ?? "").trim() || undefined, species: r.species, status: statusLabel,
         eligible: !reason, ...(reason && { ineligibleReason: reason }),
         images, breed: r.breed ?? [], color: r.color ?? [],
         ageCategory: r.age_category || undefined, sex: r.sex || undefined, size: r.size || undefined, coatLength: r.coat_length || undefined,

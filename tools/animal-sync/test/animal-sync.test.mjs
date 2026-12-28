@@ -279,9 +279,9 @@ test("petcard mapping: isMicrochipped / isVaccinated only when set", () => {
   assert.deepEqual([none.isMicrochipped, none.isVaccinated], [undefined, undefined]);
 });
 
-// readInternalFields: GET /api/pets/{id}?includeInternal=true per pet; only "a chip is on file" is kept.
+// readInternalFields: GET /api/pets/{id}?include_internal=true per pet (API 3.3.0); only "a chip is on file" is kept.
 const chipFetch = (chips, status = 200) => async (url) => {
-  const m = String(url).match(/\/api\/pets\/([^/?]+)\?includeInternal=true$/);
+  const m = String(url).match(/\/api\/pets\/([^/?]+)\?include_internal=true$/);
   if (!m) return { ok: true, status: 200, json: async () => ({ pets: fx.pets, hasMore: false }) };
   if (status !== 200) return { ok: false, status, text: async () => "nope", json: async () => ({}) };
   return { ok: true, status: 200, json: async () => ({ id: m[1], microchip_id: chips[m[1]] ?? null, location_found: "SECRET PLACE" }) };
@@ -336,4 +336,32 @@ test("labels: extra sizes from both APIs, medical conditions and tags as written
   assert.equal(a.tags, "TNR, FIV+ friendly, Senior for Senior, Urgent");
   assert.equal(a.temperament, "food motivated, confident");
   assert.equal(item({ temperaments: ["foodMotivated", "confident", "resilient"] }, { locale: "es" }).temperament, "motivado por la comida, seguro, resiliente");
+});
+
+test("addChipPresence: asks API 3.3.0 with include_internal", async () => {
+  const seen = [];
+  await addChipPresence({}, "k", [{ id: "x" }], async (url, { headers }) => {
+    seen.push([String(url), headers["X-Api-Version"]]);
+    return { ok: true, status: 200, json: async () => ({ microchip_id: null }) };
+  });
+  assert.deepEqual(seen, [["https://www.pawplacer.com/api/pets/x?include_internal=true", "3.3.0"]]);
+});
+
+test("addChipPresence: an answer without a microchip_id field warns once instead of reading as no chip", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const pets = Array.from({ length: 7 }, (_, i) => ({ id: `p${i}`, microchip_id: null }));
+  await addChipPresence({}, "k", pets, async () => ({ ok: true, status: 200, json: async () => ({ id: "p" }) }));
+  assert.equal(warn.mock.callCount(), 1);
+  assert.match(warn.mock.calls[0].arguments[0], /no microchip_id field/);
+  assert.ok(pets.every((p) => !("microchip_id" in p)));
+});
+
+test("custom_id is carried to the card data as customId on both adapters; blank is left out", async () => {
+  const { pawplacerSdk } = await import("../adapters/pawplacer-sdk.mjs");
+  const sdk = JSON.parse(readFileSync(new URL("../fixtures/pawplacer-sdk-pets.json", import.meta.url), "utf8"));
+  for (const pets of [pawplacerApi.normalize(fx, {}), pawplacerSdk.normalize(sdk, {})]) {
+    const items = pets.map((p) => toPetCardItem(p));
+    assert.equal(items.find((i) => i.name === "Willow").customId, "26-0001");
+    assert.ok(!("customId" in items.find((i) => i.name === "Maple")));
+  }
 });

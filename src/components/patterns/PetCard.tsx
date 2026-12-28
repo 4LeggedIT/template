@@ -40,6 +40,8 @@ export type PetCardItem = {
   coatLength?: string;
   /** Adoption fee as text, for example "$475". Shown on the profile page (PetProfileSection `showAdoptionFee`), not on the card. */
   adoptionFeeLabel?: string;
+  /** The rescue's own ID for the pet (PawPlacer "Custom ID"). Data only: no component shows it. */
+  customId?: string;
   summary?: string;
   description?: string;
   statusLabel?: string;

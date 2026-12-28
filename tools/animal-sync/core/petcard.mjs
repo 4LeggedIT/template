@@ -22,6 +22,7 @@ export function toPetCardItem(p, opts = {}) {
     species: p.species,
     name: p.name,
     alias: p.alias,
+    customId: p.customId,
     imageSrc,
     images: p.images.length > 1 ? p.images : undefined,
     imageAlt: p.name,
