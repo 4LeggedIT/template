@@ -68,6 +68,7 @@ test("pawplacerApi.fetch paginates until hasMore is false and sends x-api-key", 
   const calls = [];
   const fetchImpl = async (url, init) => {
     calls.push([url, init.headers["x-api-key"], init.headers["X-Api-Version"]]);
+    if (init.headers["X-Api-Version"] === "3.3.0") return { ok: true, json: async () => ({ data: [], hasMore: false }) };
     const first = calls.length === 1;
     return { ok: true, json: async () => ({ pets: [fx.pets[first ? 0 : 1]], hasMore: first }) };
   };
@@ -282,7 +283,7 @@ test("petcard mapping: isMicrochipped / isVaccinated only when set", () => {
 // readInternalFields: GET /api/pets/{id}?include_internal=true per pet (API 3.3.0); only "a chip is on file" is kept.
 const chipFetch = (chips, status = 200) => async (url) => {
   const m = String(url).match(/\/api\/pets\/([^/?]+)\?include_internal=true$/);
-  if (!m) return { ok: true, status: 200, json: async () => ({ pets: fx.pets, hasMore: false }) };
+  if (!m) return { ok: true, status: 200, json: async () => ({ pets: fx.pets, data: [], hasMore: false }) };
   if (status !== 200) return { ok: false, status, text: async () => "nope", json: async () => ({}) };
   return { ok: true, status: 200, json: async () => ({ id: m[1], microchip_id: chips[m[1]] ?? null, location_found: "SECRET PLACE" }) };
 };
@@ -298,12 +299,38 @@ test("pawplacerApi.fetch: readInternalFields keeps only whether a chip is on fil
   assert.equal(pawplacerApi.normalize(out, cfg).find((p) => p.sourceId === chipped).microchipped, true);
 });
 
+test("pawplacerApi.fetch: custom_id comes from the 3.3.0 list, and nothing else does", async () => {
+  process.env.TEST_KEY = "k";
+  const [a, b] = [{ id: "a", name: "A", custom_id: null }, { id: "b", name: "B", custom_id: null }];
+  const offsets = [];
+  const out = await pawplacerApi.fetch({ apiKeyEnv: "TEST_KEY" }, async (url, { headers }) => {
+    if (headers["X-Api-Version"] === "2.1.0") return { ok: true, json: async () => ({ pets: [a, b], hasMore: false }) };
+    offsets.push(new URL(url).searchParams.get("offset"));
+    const first = offsets.length === 1;
+    return { ok: true, json: async () => ({ data: [first ? { id: "b", name: "Other", custom_id: "26-0002" } : { id: "a", custom_id: "" }], hasMore: first }) };
+  });
+  assert.deepEqual(offsets, ["0", "100"]);
+  assert.deepEqual(out.pets, [{ id: "a", name: "A", custom_id: null }, { id: "b", name: "B", custom_id: "26-0002" }]);
+});
+
+test("pawplacerApi.fetch: a failed 3.3.0 list warns and the pets are still returned", async (t) => {
+  process.env.TEST_KEY = "k";
+  const warn = t.mock.method(console, "warn", () => {});
+  const pet = { id: "a", custom_id: null };
+  for (const bad of [async () => ({ ok: false, status: 500 }), async () => ({ ok: true, json: async () => ({}) }), async () => { throw new Error("network"); }]) {
+    const out = await pawplacerApi.fetch({ apiKeyEnv: "TEST_KEY" }, async (url, init) =>
+      init.headers["X-Api-Version"] === "2.1.0" ? { ok: true, json: async () => ({ pets: [pet], hasMore: false }) } : bad());
+    assert.deepEqual(out.pets, [pet]);
+  }
+  assert.equal(warn.mock.callCount(), 3);
+});
+
 test("pawplacerApi.fetch: readInternalFields is off by default (no per-pet reads)", async () => {
   process.env.TEST_KEY = "k";
   const urls = [];
   const f = chipFetch({});
   await pawplacerApi.fetch({ apiKeyEnv: "TEST_KEY" }, async (u, i) => { urls.push(String(u)); return f(u, i); });
-  assert.equal(urls.length, 1);
+  assert.equal(urls.length, 2); // the 2.1.0 list and the 3.3.0 list
 });
 
 test("pawplacerApi.fetch: a 403 warns once and leaves microchip_id as listed", async () => {

@@ -8,9 +8,9 @@ import { healthFlags } from "../core/health.mjs";
 const BASE = "https://www.pawplacer.com";
 // 2.1.0 returns weights as "45lbs" for imported and hand-entered pets alike (PawPlacer support, 2026-12-07).
 const API_VERSION = "2.1.0";
-// The per-pet internal read only: 2.1.0 answers it 200 with an empty microchip_id (tested 2026-12-27). Only the chip number is
-// read from that response, so the 2.1.0 pin above still decides every listed value.
-const INTERNAL_API_VERSION = "3.3.0";
+// 2.1.0 answers custom_id and the per-pet microchip_id with 200 and an empty value (tested 2026-12-27). Those two fields are
+// read on 3.3.0 and nothing else is taken from that version, so the 2.1.0 pin above still decides every other value.
+const NEW_API_VERSION = "3.3.0";
 // PawPlacer stores weights as "85lbs" (shown "85 lbs"). Without the X-Api-Version header, pets loaded through the CSV
 // Data Uploader come back as a JSON string instead (kept handled as a fallback): {"weightPounds":45,"weightKilograms":20.41,"preferredUnit":"pounds"}.
 const weightLabel = (w) => {
@@ -50,7 +50,7 @@ export async function addChipPresence(cfg, key, pets, fetchImpl) {
   for (let i = 0; i < pets.length && !denied && !missing; i += 5) {
     await Promise.all(pets.slice(i, i + 5).map(async (p) => {
       if (denied || missing) return;
-      const res = await fetchImpl(`${cfg.baseUrl ?? BASE}/api/pets/${encodeURIComponent(p.id)}?include_internal=true`, { headers: { "x-api-key": key, "X-Api-Version": INTERNAL_API_VERSION } });
+      const res = await fetchImpl(`${cfg.baseUrl ?? BASE}/api/pets/${encodeURIComponent(p.id)}?include_internal=true`, { headers: { "x-api-key": key, "X-Api-Version": NEW_API_VERSION } });
       if (res.status === 403) { denied = true; return; }
       if (!res.ok) throw new Error(`pawplacer: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`);
       const full = await res.json();
@@ -63,6 +63,27 @@ export async function addChipPresence(cfg, key, pets, fetchImpl) {
   if (missing) console.warn("pawplacer: readInternalFields is on but PawPlacer returned no microchip_id field (is Microchip ID hidden in the Pet form?); microchipped comes from the Pet form field or tag only");
   if (denied) {
     console.warn('pawplacer: readInternalFields is on but this API key cannot read internal pet fields (create the key with "Read internal pet fields"); microchipped comes from the Pet form field or tag only');
+  }
+}
+
+/**
+ * Sets pet.custom_id from the 3.3.0 list (pets under `data`), one extra request per 100 pets. Nothing else is copied. The
+ * field is optional, so a failure here warns and leaves the pets as listed rather than stopping the sync.
+ */
+export async function addCustomIds(cfg, key, pets, fetchImpl) {
+  try {
+    const ids = new Map();
+    for (let offset = 0; ; offset += 100) {
+      const res = await fetchImpl(`${cfg.baseUrl ?? BASE}/api/pets?limit=100&offset=${offset}`, { headers: { "x-api-key": key, "X-Api-Version": NEW_API_VERSION } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const page = await res.json();
+      if (!Array.isArray(page.data)) throw new Error("the pet list has no data array");
+      for (const p of page.data) ids.set(p.id, p.custom_id);
+      if (!page.hasMore) break;
+    }
+    for (const p of pets) if (ids.get(p.id)) p.custom_id = ids.get(p.id);
+  } catch (e) {
+    console.warn(`pawplacer: Custom IDs not read (${e.message}); customId is left out`);
   }
 }
 
@@ -81,6 +102,7 @@ export const pawplacerApi = {
       const page = await res.json();
       out.push(...page.pets);
       if (!page.hasMore) {
+        await addCustomIds(cfg, key, out, fetchImpl);
         if (cfg.readInternalFields) await addChipPresence(cfg, key, out, fetchImpl);
         return { pets: out };
       }
