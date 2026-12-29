@@ -1996,11 +1996,14 @@
     ],
     "files": {
       "patterns": [
+        "src/components/patterns/MediaCarouselSection.tsx",
         "src/components/patterns/TestimonialsSection.helpers.ts",
         "src/components/patterns/TestimonialsSection.tsx"
       ],
       "ui": [
-        "src/components/ui/card.tsx"
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/carousel.tsx"
       ],
       "lib": [
         "src/lib/localized-content.ts",
@@ -2012,9 +2015,13 @@
     },
     "tools": [],
     "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
       "clsx",
+      "embla-carousel-react",
       "lucide-react",
       "react",
+      "react-router-dom",
       "tailwind-merge"
     ],
     "csp": {},

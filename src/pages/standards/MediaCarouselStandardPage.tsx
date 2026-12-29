@@ -7,6 +7,7 @@ import { exampleImages } from "@/data/examples/images";
 import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
+import ExampleBlock from "@/components/standards/ExampleBlock";
 
 const MediaCarouselStandardPage = () => {
   const { t } = useTranslation(["mediaCarousel", "common"]);
@@ -37,6 +38,9 @@ const MediaCarouselStandardPage = () => {
     description: t(`mediaCarousel:items.i${index + 1}.description`),
     href: index < 2 ? "#story-one" : "#story-two",
   }));
+
+  // One or two tiles already fit, so the carousel centers them and drops the arrows.
+  const shortItems = bareItems.slice(0, 2);
 
   const snippetExample = buildExampleSnippet({
     component: "MediaCarouselSection",
@@ -81,7 +85,11 @@ const MediaCarouselStandardPage = () => {
           </div>
         </div>
 
-        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("mediaCarousel:sections.bare.title") })} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("mediaCarousel:sections.linked.title") })} />
+
+        <ExampleBlock title={t("mediaCarousel:sections.short.title")} description={t("mediaCarousel:sections.short.description")}>
+          <MediaCarouselSection items={shortItems} />
+        </ExampleBlock>
 
         <StandardFiles id="media-carousel" />
 

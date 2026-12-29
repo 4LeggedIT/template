@@ -7,6 +7,7 @@ import { buildExampleSnippet } from "@/lib/example-snippet";
 import CollapsibleSection from "@/components/standards/CollapsibleSection";
 import StandardFiles from "@/components/standards/StandardFiles";
 import ExampleBlock from "@/components/standards/ExampleBlock";
+import { exampleImages } from "@/data/examples/images";
 import { isTranslatedFrom, toContentLocale } from "@/lib/localized-content";
 import StandardLocalization from "@/components/standards/StandardLocalization";
 
@@ -52,6 +53,17 @@ const TestimonialsStandardPage = () => {
     },
   ];
 
+  const photoSample: TestimonialItem[] = [
+    {
+      ...longformSample[0],
+      id: "t-photos",
+      media: [
+        { id: "willow", kind: "image", src: exampleImages.willow, alt: t("testimonials:photos.altWillow") },
+        { id: "pair", kind: "image", src: exampleImages.dogPair, alt: t("testimonials:photos.altPair") },
+      ],
+    },
+  ];
+
   // Written in Spanish: shown as our translation (with a note) in English, as the original (no note) in Spanish.
   const translatedSample: TestimonialItem[] = [
     {
@@ -67,10 +79,21 @@ const TestimonialsStandardPage = () => {
     },
   ];
 
-  const snippetExample = buildExampleSnippet({
-    component: "TestimonialsSection",
-    props: { title: t("testimonials:sections.featured.sectionTitle"), testimonials: sampleTestimonials, layout: "featured" },
-  });
+  // The fullest example, so the page's one snippet comes from it: photos, a translation note,
+  // collapsing and a random pick.
+  const randomProps = {
+    testimonials: [...photoSample, ...translatedSample],
+    layout: "longform" as const,
+    collapsible: true,
+    shuffleOnLoad: true,
+    labels: {
+      ratingLabel: t("testimonials:labels.ratingLabel"),
+      readMoreLabel: t("testimonials:labels.readMoreLabel"),
+      shuffleNote: t("testimonials:labels.shuffleNote"),
+    },
+  };
+
+  const snippetExample = buildExampleSnippet({ component: "TestimonialsSection", props: randomProps });
 
   return (
     <>
@@ -99,7 +122,7 @@ const TestimonialsStandardPage = () => {
             testimonials={sampleTestimonials}
             layout="featured"
             featuredStrategy="randomOnLoad"
-            labels={{ ratingLabel: t("testimonials:labels.ratingLabel") }}
+            labels={{ ratingLabel: t("testimonials:labels.ratingLabel"), shuffleNote: t("testimonials:labels.shuffleNote") }}
           />
         </div>
 
@@ -143,6 +166,23 @@ const TestimonialsStandardPage = () => {
           />
         </div>
 
+        <ExampleBlock title={t("testimonials:photos.title")} description={t("testimonials:photos.description")}>
+          <TestimonialsSection
+            title={t("testimonials:photos.sectionTitle")}
+            testimonials={photoSample}
+            layout="longform"
+            collapsible
+            labels={{
+              ratingLabel: t("testimonials:labels.ratingLabel"),
+              readMoreLabel: t("testimonials:labels.readMoreLabel"),
+            }}
+          />
+        </ExampleBlock>
+
+        <ExampleBlock title={t("testimonials:random.title")} description={t("testimonials:random.description")}>
+          <TestimonialsSection {...randomProps} />
+        </ExampleBlock>
+
         <ExampleBlock title={t("testimonials:translated.title")} description={t("testimonials:translated.description")}>
           <TestimonialsSection
             title={t("testimonials:translated.sectionTitle")}
@@ -152,7 +192,7 @@ const TestimonialsStandardPage = () => {
           />
         </ExampleBlock>
 
-        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("testimonials:sections.featured.title") })} />
+        <StandardSnippet code={snippetExample} description={t("common:snippet.forExample", { example: t("testimonials:random.title") })} />
 
         <StandardFiles id="testimonials" />
 

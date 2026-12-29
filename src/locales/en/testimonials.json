@@ -51,6 +51,17 @@
       "sectionTitle": "Collapsible longform testimonial"
     }
   },
+  "photos": {
+    "title": "Longform with photos",
+    "description": "A letter can carry the writer’s own photos. They sit inside the card below the name, are never cropped, and stay visible when the letter is folded.",
+    "sectionTitle": "Testimonial with photos",
+    "altWillow": "Willow, a young dog, looking at the camera",
+    "altPair": "Two dogs together"
+  },
+  "random": {
+    "title": "Random letter",
+    "description": "One letter is picked at random after the page loads, and a line under it says so."
+  },
   "standard": {
     "title": "Usage rules",
     "items": [
@@ -60,15 +71,18 @@
       "An empty `testimonials` array renders nothing.",
       "Keep testimonials in page/site data files, not inline component internals.",
       "Text content renders server-side without JS — preserve SSR rendering, testimonials must remain readable without JS.",
-      "Opt into `layout=\"longform\"` for letter-length testimonials — it renders real paragraphs and picks its single item from `featuredIndex`, never at random.",
+      "Opt into `layout=\"longform\"` for letter-length testimonials — it renders real paragraphs and shows the `featuredIndex` item, unless `shuffleOnLoad` asks for a random one after the page loads (the server-rendered page still holds only the `featuredIndex` item).",
       "Use `authorTitle` for the person's role or title — it renders between `author` and `authorMeta`, so a named partner reads as name / title / organization. `authorHref` stays on `authorMeta`: the link belongs to the organization, not the job title.",
       "Set `collapsible` on `layout=\"longform\"` when a letter is too long to show in full up front — it closes the body behind a native `<details>` toggle (default closed) while the `pullQuote` stays visible as the summary. Requires `pullQuote`; without one the item falls back to the always-expanded rendering. Pass `labels.readMoreLabel` for the toggle text on i18n sites.",
+      "Set `media` on a `layout=\"longform\"` testimonial for photos or clips that belong to it. They show inside the card, below the name, with `MediaCarouselSection`: never cropped, outside the `collapsible` toggle, with arrows only when there are more than two. `grid` and `featured` ignore it. Write real alt text for each one.",
+      "When one is picked at random from two or more, a line under it says so. Pass `labels.shuffleNote` in the visitor’s language on translated sites.",
       "Component: `template/src/components/patterns/TestimonialsSection.tsx`"
     ]
   },
   "labels": {
     "ratingLabel": "Rated {rating} out of 5 stars",
-    "readMoreLabel": "Read the full letter"
+    "readMoreLabel": "Read the full letter",
+    "shuffleNote": "We show one at random each time the page loads."
   },
   "localization": {
     "items": [

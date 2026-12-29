@@ -93,13 +93,17 @@ const TileLink = ({
 const MediaCarouselSection = ({ items, className, autoPlayDelayMs }: MediaCarouselSectionProps) => {
   if (!items.length) return null;
 
+  // One or two tiles always fit, so there is nothing to scroll: center them, drop the arrows,
+  // and give them more room than a third of the row.
+  const isShort = items.length <= 2;
+
   return (
     <Carousel
       opts={{ loop: true }}
       {...(autoPlayDelayMs ? { autoPlay: { delayMs: autoPlayDelayMs } } : {})}
       className={className}
     >
-      <CarouselContent>
+      <CarouselContent className={isShort ? "justify-center" : undefined}>
         {items.map((item) => {
           const caption =
             item.name || item.description ? (
@@ -142,15 +146,22 @@ const MediaCarouselSection = ({ items, className, autoPlayDelayMs }: MediaCarous
             );
 
           return (
-            <CarouselItem key={item.id} className="basis-1/2 sm:basis-1/3">
+            <CarouselItem
+              key={item.id}
+              className={items.length === 1 ? "basis-full sm:basis-2/3" : isShort ? "basis-1/2" : "basis-1/2 sm:basis-1/3"}
+            >
               <div className="overflow-hidden rounded-xl border border-border bg-background">{body}</div>
             </CarouselItem>
           );
         })}
       </CarouselContent>
       {/* The default arrows sit outside the track (-left-12/-right-12); pull them inside on phones so they do not push the page wider. */}
-      <CarouselPrevious className="max-sm:left-2" />
-      <CarouselNext className="max-sm:right-2" />
+      {isShort ? null : (
+        <>
+          <CarouselPrevious className="max-sm:left-2" />
+          <CarouselNext className="max-sm:right-2" />
+        </>
+      )}
     </Carousel>
   );
 };

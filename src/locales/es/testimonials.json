@@ -51,6 +51,17 @@
       "sectionTitle": "Testimonio en formato largo plegable"
     }
   },
+  "photos": {
+    "title": "Carta con fotos",
+    "description": "Una carta puede llevar las fotos de quien la escribió. Se muestran dentro de la tarjeta, debajo del nombre, nunca se recortan y siguen visibles cuando la carta está plegada.",
+    "sectionTitle": "Testimonio con fotos",
+    "altWillow": "Willow, una perrita joven, mirando a la cámara",
+    "altPair": "Dos perros juntos"
+  },
+  "random": {
+    "title": "Carta al azar",
+    "description": "Se elige una carta al azar después de cargar la página, y una línea debajo lo indica."
+  },
   "standard": {
     "title": "Reglas de uso",
     "items": [
@@ -60,15 +71,18 @@
       "Un arreglo `testimonials` vacío no muestra nada.",
       "Mantenga los testimonios en archivos de datos de la página/sitio, no dentro del componente.",
       "El contenido de texto se renderiza en el servidor sin JS — conserve el renderizado SSR, los testimonios deben permanecer legibles sin JS.",
-      "Use `layout=\"longform\"` para testimonios con extensión de carta: muestra párrafos reales y elige su único elemento con `featuredIndex`, nunca al azar.",
+      "Use `layout=\"longform\"` para testimonios extensos: muestra párrafos reales y el elemento de `featuredIndex`, salvo que `shuffleOnLoad` pida uno al azar después de cargar la página (la página generada en el servidor sigue conteniendo solo el de `featuredIndex`).",
       "Use `authorTitle` para el cargo o rol de la persona: se muestra entre `author` y `authorMeta`, de modo que un aliado con nombre se lee como nombre / cargo / organización. `authorHref` permanece en `authorMeta`: el enlace pertenece a la organización, no al cargo.",
       "Active `collapsible` en `layout=\"longform\"` cuando una carta es demasiado larga para mostrarla completa de entrada: oculta el cuerpo detrás de un interruptor nativo `<details>` (cerrado por defecto) mientras la `pullQuote` permanece visible como resumen. Requiere `pullQuote`; sin ella el elemento vuelve al renderizado siempre expandido. Pase `labels.readMoreLabel` para el texto del interruptor en sitios con i18n.",
+      "Use `media` en un testimonio con `layout=\"longform\"` para las fotos o videos que le pertenecen. Se muestran dentro de la tarjeta, debajo del nombre, con `MediaCarouselSection`: sin recortes, fuera del control `collapsible` y con flechas solo cuando hay más de dos. `grid` y `featured` lo ignoran. Escriba un texto alternativo real para cada uno.",
+      "Cuando se elige uno al azar entre dos o más, una línea debajo lo indica. En sitios traducidos, pase `labels.shuffleNote` en el idioma del visitante.",
       "Componente: `template/src/components/patterns/TestimonialsSection.tsx`"
     ]
   },
   "labels": {
     "ratingLabel": "Valorado con {rating} de 5 estrellas",
-    "readMoreLabel": "Leer la carta completa"
+    "readMoreLabel": "Leer la carta completa",
+    "shuffleNote": "Mostramos uno al azar cada vez que se carga la página."
   },
   "localization": {
     "items": [

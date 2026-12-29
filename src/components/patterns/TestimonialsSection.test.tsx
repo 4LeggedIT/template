@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import TestimonialsSection, { type TestimonialItem } from "@/components/patterns/TestimonialsSection";
 import { splitQuoteParagraphs } from "@/components/patterns/TestimonialsSection.helpers";
 
@@ -353,3 +353,64 @@ describe("excludeFromFeatured", () => {
     expect(screen.getByText(/Quote A/)).toBeInTheDocument();
   });
 });
+
+describe("TestimonialsSection media", () => {
+  const withPhoto: TestimonialItem = {
+    ...letter,
+    media: [{ id: "m1", kind: "image", src: "/dog.webp", alt: "A dog on a sofa" }],
+  };
+
+  it("shows a longform testimonial's photos, outside the collapsed letter", () => {
+    const { container } = render(<TestimonialsSection testimonials={[withPhoto]} layout="longform" collapsible />);
+    expect(screen.getByAltText("A dog on a sofa")).toBeInTheDocument();
+    expect(container.querySelector("details img")).toBeNull();
+  });
+
+  it.each(["grid", "featured"] as const)("ignores photos in the %s layout", (layout) => {
+    render(<TestimonialsSection testimonials={[withPhoto]} layout={layout} />);
+    expect(screen.queryByAltText("A dog on a sofa")).toBeNull();
+  });
+});
+
+describe("TestimonialsSection longform shuffleOnLoad", () => {
+  const two: TestimonialItem[] = [
+    { id: "a", quote: "First letter." },
+    { id: "b", quote: "Second letter." },
+  ];
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it("shows one random letter when asked", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0.9);
+    render(<TestimonialsSection testimonials={two} layout="longform" shuffleOnLoad />);
+    expect(screen.getByText("Second letter.")).toBeInTheDocument();
+    expect(screen.queryByText("First letter.")).toBeNull();
+  });
+
+  it("keeps featuredIndex without it", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0.9);
+    render(<TestimonialsSection testimonials={two} layout="longform" />);
+    expect(screen.getByText("First letter.")).toBeInTheDocument();
+  });
+});
+
+describe("TestimonialsSection random note", () => {
+  const two: TestimonialItem[] = [
+    { id: "a", quote: "First letter." },
+    { id: "b", quote: "Second letter." },
+  ];
+  const note = "We show one at random each time the page loads.";
+
+  it.each(["featured", "longform"] as const)("says so when the %s item is picked at random", (layout) => {
+    render(<TestimonialsSection testimonials={two} layout={layout} shuffleOnLoad={layout === "longform"} />);
+    expect(screen.getByText(note)).toBeInTheDocument();
+  });
+
+  it("stays quiet with nothing to pick from, or without a random pick", () => {
+    render(<TestimonialsSection testimonials={[two[0]]} />);
+    render(<TestimonialsSection testimonials={two} layout="longform" />);
+    render(<TestimonialsSection testimonials={two} featuredStrategy="first" />);
+    expect(screen.queryByText(note)).toBeNull();
+  });
+});
+

@@ -104,4 +104,14 @@ describe("MediaCarouselSection", () => {
     expect(container.querySelector("video")).not.toBeNull();
     expect(link).toHaveTextContent("Stormy");
   });
+
+  it("shows no arrows when one or two tiles already fit", () => {
+    renderCarousel([photo(), photo({ id: "p2" })]);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("shows arrows once there are more tiles than fit", () => {
+    renderCarousel([photo(), photo({ id: "p2" }), photo({ id: "p3" })]);
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+  });
 });

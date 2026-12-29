@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { safeContentUrl } from "@/lib/safe-url";
 import type { ContentLocale } from "@/lib/localized-content";
 import { splitQuoteParagraphs } from "./TestimonialsSection.helpers";
+import MediaCarouselSection, { type MediaCarouselItem } from "./MediaCarouselSection";
 
 export type TestimonialItem = {
   id: string;
@@ -67,6 +68,12 @@ export type TestimonialItem = {
    */
   pullQuote?: string;
   /**
+   * `longform` only. Photos or clips that belong to this testimonial, shown inside its card, below the attribution,
+   * with `MediaCarouselSection` (never cropped, and outside the `collapsible` toggle so they
+   * stay visible). `grid` and `featured` ignore it. Optional and additive.
+   */
+  media?: MediaCarouselItem[];
+  /**
    * `longform` only. Optional link on the attribution (e.g. the author's
    * organization). Passed through `safeContentUrl`; a value with a scheme outside
    * http/https/mailto/tel renders as plain text instead of a link.
@@ -104,6 +111,12 @@ type TestimonialsSectionProps = {
   testimonials: TestimonialItem[];
   layout?: TestimonialsLayout;
   columns?: 1 | 2 | 3;
+  /**
+   * `longform` only. After the page loads, show one testimonial picked at random instead of
+   * `featuredIndex`. The server-rendered HTML (and a visitor without JavaScript) still gets
+   * `featuredIndex`. Off by default.
+   */
+  shuffleOnLoad?: boolean;
   /** `featured` only. Ignored by `grid` and `longform`. */
   featuredStrategy?: "first" | "randomOnLoad";
   /** Which single item `featured`/`longform` render. Clamped into range. */
@@ -136,6 +149,12 @@ type TestimonialsSectionProps = {
      * site must pass this from its own `t()`.
      */
     readMoreLabel?: string;
+    /**
+     * Line under a testimonial that was picked at random, shown only when there is more than
+     * one to pick from (and never without JavaScript, where nothing is random). The English
+     * default is for monolingual sites only. Pass an empty string to show no line.
+     */
+    shuffleNote?: string;
   };
 };
 
@@ -143,6 +162,7 @@ const MAX_RATING = 5;
 
 const DEFAULT_RATING_LABEL = "Rated {rating} out of 5 stars";
 const DEFAULT_READ_MORE_LABEL = "Read the full letter";
+const DEFAULT_SHUFFLE_NOTE = "We show one at random each time the page loads.";
 
 
 /**
@@ -196,12 +216,15 @@ const TestimonialsSection = ({
   featuredStrategy = "randomOnLoad",
   featuredIndex = 0,
   collapsible = false,
+  shuffleOnLoad = false,
   className,
   labels,
 }: TestimonialsSectionProps) => {
   const ratingLabel = labels?.ratingLabel ?? DEFAULT_RATING_LABEL;
   const readMoreLabel = labels?.readMoreLabel ?? DEFAULT_READ_MORE_LABEL;
+  const shuffleNote = labels?.shuffleNote ?? DEFAULT_SHUFFLE_NOTE;
   const [clientFeaturedIndex, setClientFeaturedIndex] = useState(featuredIndex);
+  const [hasPickedAtRandom, setHasPickedAtRandom] = useState(false);
 
   // `featured` picks from the non-excluded items (a pure function of props, so SSR and the
   // first client render agree); the other layouts always see the full list.
@@ -211,10 +234,13 @@ const TestimonialsSection = ({
     return eligible.length ? eligible : testimonials;
   }, [layout, testimonials]);
 
+  const picksAtRandom =
+    (layout === "featured" && featuredStrategy === "randomOnLoad") || (layout === "longform" && shuffleOnLoad);
+
   useEffect(() => {
     // Deliberately client-only randomization, post-hydration: picking Math.random()
     // during render would desync the server-rendered and first client-rendered testimonial.
-    if (layout !== "featured" || featuredStrategy !== "randomOnLoad" || candidates.length <= 1) {
+    if (!picksAtRandom || candidates.length <= 1) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setClientFeaturedIndex(featuredIndex);
       return;
@@ -222,13 +248,12 @@ const TestimonialsSection = ({
 
     const randomIndex = Math.floor(Math.random() * candidates.length);
     setClientFeaturedIndex(randomIndex);
-  }, [featuredIndex, featuredStrategy, layout, candidates.length]);
+    setHasPickedAtRandom(true);
+  }, [featuredIndex, picksAtRandom, candidates.length]);
 
-  // `longform` and `grid` never read the randomized state at all — their selected
-  // item is a pure function of props, so the prerendered HTML, the first client
-  // render, and the JS-disabled render are provably the same node. `featured` keeps
-  // its existing post-hydration behavior unchanged.
-  const resolvedIndex = layout === "featured" ? clientFeaturedIndex : featuredIndex;
+  // Without a random pick the selected item is a pure function of props, so the prerendered
+  // HTML, the first client render and the JS-disabled render are the same node.
+  const resolvedIndex = picksAtRandom ? clientFeaturedIndex : featuredIndex;
 
   const featuredItem = useMemo(() => {
     if (!candidates.length) return null;
@@ -254,6 +279,11 @@ const TestimonialsSection = ({
 
   if (!testimonials.length) return null;
 
+  const randomNote =
+    picksAtRandom && hasPickedAtRandom && candidates.length > 1 && shuffleNote ? (
+      <p className="mt-3 text-center text-xs text-muted-foreground">{shuffleNote}</p>
+    ) : null;
+
   return (
     <section className={cn("my-8 rounded-2xl border border-border bg-card/40 p-6", className)}>
       {title || description ? (
@@ -264,7 +294,8 @@ const TestimonialsSection = ({
       ) : null}
 
       {layout === "longform" && featuredItem ? (
-        <figure className="mx-auto max-w-3xl">
+        // Keyed so a swapped-in item starts with its letter closed and its own first photo.
+        <figure key={featuredItem.id} className="mx-auto max-w-3xl">
           <Card className="relative overflow-hidden border-border/80 shadow-xs">
             <CardContent className="p-6 md:p-10 lg:p-12">
               <Quote
@@ -366,8 +397,16 @@ const TestimonialsSection = ({
                 note={featuredItem.translationNote}
                 className="relative z-10 mt-6 max-w-[68ch]"
               />
+
+              {featuredItem.media?.length ? (
+                // Inside the card, padded so the carousel arrows stay within it.
+                <div className="relative z-10 mt-6 sm:px-12">
+                  <MediaCarouselSection items={featuredItem.media} />
+                </div>
+              ) : null}
             </CardContent>
           </Card>
+          {randomNote}
         </figure>
       ) : layout === "featured" && featuredItem ? (
         <div className="max-w-3xl">
@@ -397,6 +436,7 @@ const TestimonialsSection = ({
               </div>
             </CardContent>
           </Card>
+          {randomNote}
         </div>
       ) : (
         <div className={cn("grid gap-4", gridColumnsClass)}>

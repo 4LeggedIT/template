@@ -27,6 +27,7 @@
     }
   },
   "sections": {
+    "short": {"title": "Una o dos fotos", "description": "Ya caben, así que se muestran centradas, más grandes y sin flechas."},
     "bare": {
       "title": "Solo fotos",
       "description": "Solo fotos: sin nombre, descripción ni enlace. Esto es lo que muestra un sitio cuando no puede nombrar a los animales de sus fotos."
@@ -52,6 +53,7 @@
       "Los destinos de ancla necesitan un `scroll-mt-*` acorde al encabezado fijo del sitio, o quedarán ocultos debajo.",
       "Deje `autoPlayDelayMs` sin definir cuando las tarjetas sean enlaces: un carrusel que avanza solo mueve el enlace bajo el puntero.",
       "Una tarjeta de video enlaza solo desde su pie; envolver `<video controls>` en un enlace navegaría al pulsar reproducir.",
+      "Con una o dos fotos no hay nada que desplazar: se muestran centradas, más grandes y sin flechas.",
       "Componente: `template/src/components/patterns/MediaCarouselSection.tsx`"
     ]
   }

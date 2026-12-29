@@ -27,6 +27,7 @@
     }
   },
   "sections": {
+    "short": {"title": "One or two photos", "description": "They already fit, so they are centered, shown larger and have no arrows."},
     "bare": {
       "title": "Photos only",
       "description": "Photos only: no name, description or link. This is what a site shows when it can't name the animals in its photos."
@@ -52,6 +53,7 @@
       "Anchor targets need a `scroll-mt-*` matching the site's sticky header, or the target lands underneath it.",
       "Leave `autoPlayDelayMs` unset once tiles are links -- an auto-advancing carousel slides the link out from under the pointer.",
       "A video tile links from its caption only; wrapping `<video controls>` in an anchor would navigate on play.",
+      "With one or two tiles nothing needs scrolling: they are centered, shown larger and have no arrows.",
       "Component: `template/src/components/patterns/MediaCarouselSection.tsx`"
     ]
   }
