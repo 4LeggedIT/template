@@ -22,7 +22,16 @@ const DogSpotlightStandardPage = () => {
     age: t(`dogSpotlight:dogs.${key}.age`),
   });
 
-  const dogs: DogSpotlightItem[] = [spotlight("juniper"), spotlight("buster"), spotlight("willow"), spotlight("atlas")];
+  // A second, quieter link under the button. Atlas has none, to show the buttons stay in line.
+  const withStory = (key: "juniper" | "buster" | "willow"): DogSpotlightItem => ({
+    ...spotlight(key),
+    secondaryAction: {
+      label: t("dogSpotlight:storyLink", { name: exampleCast[key].name }),
+      href: `https://www.getbuddy.com/pet/example-${key}#story`,
+    },
+  });
+
+  const dogs: DogSpotlightItem[] = [withStory("juniper"), withStory("buster"), withStory("willow"), spotlight("atlas")];
 
   const snippetExample = buildExampleSnippet({ component: "DogSpotlightSection", props: { dogs } });
 
@@ -95,6 +104,7 @@ const DogSpotlightStandardPage = () => {
               {"}"}
               {t("dogSpotlight:standard.ctaButton.after")}
             </p>
+            <p>- {t("dogSpotlight:standard.secondLink")}</p>
             <p>- {t("dogSpotlight:standard.emptyState")}</p>
             <p>- {t("dogSpotlight:standard.distinctFromAdoptablePets")}</p>
             <p>- {t("dogSpotlight:standard.sharedType")}</p>

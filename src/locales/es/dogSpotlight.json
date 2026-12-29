@@ -4,6 +4,7 @@
     "description": "Destaque un conjunto seleccionado de perros — por ejemplo, los residentes que llevan más tiempo esperando — en una cuadrícula de cuatro por fila, cada uno con enlace a su ficha."
   },
   "breadcrumb": "Patrón de Perros Destacados",
+  "storyLink": "Lea la historia de {{name}}",
   "dogs": {
     "juniper": { "breed": "Labrador Retriever, Raza Mixta", "gender": "Hembra", "age": "2 años" },
     "buster": { "breed": "Bóxer, Raza Mixta", "gender": "Macho", "age": "4 años" },
@@ -13,7 +14,7 @@
   "sections": {
     "example": {
       "title": "Ejemplo",
-      "description": "Una fila de hasta cuatro perros, cada uno con foto, nombre, raza, edad y un botón para saber más. El componente solo muestra la lista que recibe. De dónde viene esa lista se explica en Reglas de uso."
+      "description": "Una fila de hasta cuatro perros, cada uno con foto, nombre, raza, edad, un botón para saber más y, si se quiere, un segundo enlace de texto debajo. El componente solo muestra la lista que recibe. De dónde viene esa lista se explica en Reglas de uso."
     },
     "variant": {
       "title": "Encabezado opcional, texto del botón y un perro sin página de detalles",
@@ -46,6 +47,7 @@
       "middle": "\", mediante `labels.ctaPrefix`) se muestra solo cuando `detailsUrl` está presente — un perro sin ese dato igual muestra su tarjeta, solo que sin botón. `ctaPrefix` es una palabra o frase simple (por ejemplo, \"Meet\", \"Adopt\"), nunca una cadena de plantilla estilo",
       "after": "— así puede pasarse directamente a través de la función `t()` de i18next sin chocar con su propia sintaxis de interpolación."
     },
+    "secondLink": "Un perro puede llevar `secondaryAction` (`{ label, href, external? }`): un enlace de texto debajo del botón, por ejemplo a la historia del perro. El botón sigue siendo la acción principal. Las tarjetas de la misma fila sin enlace conservan su espacio, para que los botones queden alineados.",
     "emptyState": "Si `dogs` está vacío, el componente no muestra nada — no hay estado vacío de reemplazo.",
     "distinctFromAdoptablePets": "Es distinto de `AdoptablePetsSection` (la estructura completa de listado de mascotas adoptables con modos de proveedor Petfinder/Adopt-a-Pet/GetBuddy/manifiesto local) — este es un destacado curado pequeño y separado, no un proveedor de listado.",
     "sharedType": "Tipo compartido: `LocalAdoptableManifestItem` en `adoptable-local-manifest.ts`",

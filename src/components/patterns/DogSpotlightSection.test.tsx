@@ -28,6 +28,19 @@ const dogs: DogSpotlightItem[] = [
 ];
 
 describe("DogSpotlightSection", () => {
+  it("adds a second link only where given, and keeps its space on the other cards", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <DogSpotlightSection
+          dogs={[{ ...dogs[0], secondaryAction: { label: "Read Molly's story", href: "/stories#molly" } }, dogs[1]]}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("link", { name: "Read Molly's story" })).toHaveAttribute("href", "/stories#molly");
+    expect(container.querySelectorAll('span[aria-hidden="true"]')).toHaveLength(1);
+  });
+
   it("renders nothing when there are no dogs", () => {
     const { container } = render(<DogSpotlightSection dogs={[]} />);
 

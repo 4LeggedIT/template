@@ -88,6 +88,14 @@ describe("shared patterns do not render unsafe URL props as links", () => {
     expectNoUnsafeHref(container);
   });
 
+  it("DogSpotlightSection (secondaryAction)", () => {
+    const { container } = renderIn(
+      <DogSpotlightSection dogs={[{ id: "d", name: "Rex", secondaryAction: { label: "Story", href: BAD } } as never]} />,
+    );
+    expect(container.querySelector("a")).toBeNull();
+    expectNoUnsafeHref(container);
+  });
+
   it("SuccessStoriesSection (storyHref, ctaLinks)", () => {
     const { container } = renderIn(
       <SuccessStoriesSection

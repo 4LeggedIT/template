@@ -10,7 +10,10 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import ContentLink from "./ContentLink";
 
-export type DogSpotlightItem = LocalAdoptableManifestItem;
+export type DogSpotlightItem = LocalAdoptableManifestItem & {
+  /** Optional quiet text link under the button, e.g. to the dog's story page. */
+  secondaryAction?: { label: string; href: string; external?: boolean };
+};
 
 export type DogSpotlightSectionLabels = {
   ctaPrefix?: string; // rendered as "{ctaPrefix} {dog.name}", e.g. "Meet Molly"
@@ -34,6 +37,9 @@ const DogSpotlightSection = ({
   const { ctaPrefix = "Meet" } = labels;
 
   if (!dogs.length) return null;
+
+  // Cards without a second link keep its space, so the buttons stay in line across the row.
+  const hasSecondary = dogs.some((dog) => dog.secondaryAction);
 
   return (
     <section className={cn("rounded-2xl border border-border bg-card/40 p-6", className)}>
@@ -75,6 +81,19 @@ const DogSpotlightSection = ({
                       {ctaPrefix} {dog.name}
                     </ContentLink>
                   </Button>
+                ) : null}
+                {dog.secondaryAction ? (
+                  <ContentLink
+                    href={dog.secondaryAction.href}
+                    external={Boolean(dog.secondaryAction.external)}
+                    className="mt-2 block text-center text-sm font-medium text-primary hover:underline"
+                  >
+                    {dog.secondaryAction.label}
+                  </ContentLink>
+                ) : hasSecondary ? (
+                  <span aria-hidden="true" className="mt-2 block text-sm">
+                    &nbsp;
+                  </span>
                 ) : null}
               </div>
             </div>
