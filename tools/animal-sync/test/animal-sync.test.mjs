@@ -182,6 +182,21 @@ test("pruneImages removes only files nothing references", async () => {
   assert.deepEqual(await readdir(dir), ["a.webp"]);
 });
 
+test("mirrorImages publishes only raster extensions, never active content (.svg/.html/.js -> .webp)", async () => {
+  const { mkdtemp, readdir } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { extname } = await import("node:path");
+  const { mirrorImages } = await import("../sinks/images-local.mjs");
+  const dir = await mkdtemp(join(tmpdir(), "mirror-"));
+  // Distinct bytes per URL so each mirrors to its own file; the bytes are never served anywhere.
+  const fetchImpl = async (url) => ({ ok: true, arrayBuffer: async () => new TextEncoder().encode(url).buffer });
+  const pets = [{ id: "x:1", images: ["https://h/a.jpg", "https://h/b.SVG", "https://h/c.js", "https://h/d.html", "https://h/e", "https://h/f.webp?x=.svg"] }];
+  const [out] = await mirrorImages(pets, { dir, publicPrefix: "/images/animals", fetchImpl });
+  assert.deepEqual(out.images.map((p) => extname(p)), [".jpg", ".webp", ".webp", ".webp", ".webp", ".webp"]);
+  for (const f of await readdir(dir)) assert.ok(/\.(png|jpe?g|gif|webp|avif)$/.test(f), `non-raster file published: ${f}`);
+});
+
 test("pawplacer: names are trimmed (a stray trailing space from the provider never reaches the page)", () => {
   assert.equal(pawplacerApi.normalize({ pets: [{ ...fx.pets[0], name: "Jiyan " }] }, cfg)[0].name, "Jiyan");
 });
