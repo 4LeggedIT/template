@@ -78,7 +78,12 @@ function readBraced(src, open) {
 function isSafeExpr(expr, safeIdents) {
   const e = expr.trim();
   if (/^(["'])[^"']*\1$/.test(e)) return true;
-  if (e.startsWith("`")) return !/^`\$\{[^}]*\}`$/.test(e);
+  if (e.startsWith("`")) {
+    // Safe only when literal text anchors the placeholders (e.g. `${base}/${slug}`).
+    // A template made only of placeholders (`${x}`, `${a}${b}`) constrains the value
+    // no more than a bare identifier does, so treat it as unsafe.
+    return e.slice(1, -1).replace(/\$\{[^}]*\}/g, "").trim().length > 0;
+  }
   if (SAFE_CALL_RE.test(e)) return true;
   return /^[\w.]+$/.test(e) && safeIdents.has(e);
 }
