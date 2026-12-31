@@ -77,7 +77,7 @@ const KennelCardFlyerSection = ({
           .kf-root { background: #fff !important; min-height: 0 !important; }
           .kf-controls { display: none !important; }
           .kf-pages { padding: 0 !important; }
-          .kf-page { margin: 0 !important; box-shadow: none !important; break-after: page; page-break-after: always; }
+          .kf-page { margin: 0.25in auto 0 !important; box-shadow: none !important; break-after: page; page-break-after: always; }
           .kf-page:last-child { break-after: auto; page-break-after: auto; }
           .kf-page .ps-box { border: 0 !important; }
           .kf-page .ps-box { height: 10.5in !important; }

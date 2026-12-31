@@ -159,6 +159,8 @@ const AdoptableSlideshowSection = ({
       }}
     >
       <PetSheetStyles />
+      {/* Previous and next are screen controls; they never belong on paper. */}
+      <style>{`@media print { .ss-pager { display: none !important; } }`}</style>
       {!isFullscreen ? (
         <DocumentToolbar
           title={pageTitle}
@@ -201,7 +203,7 @@ const AdoptableSlideshowSection = ({
                 labels={{ noPhoto: noPhotoLabel, ...sheet }}
               />
               {!isFullscreen ? (
-                <div style={{ marginTop: 12, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                <div className="ss-pager" style={{ marginTop: 12, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                   <button type="button" style={btnStyle} onClick={goPrev}>
                     <ChevronLeft style={{ width: 16, height: 16 }} />
                     {previousLabel}

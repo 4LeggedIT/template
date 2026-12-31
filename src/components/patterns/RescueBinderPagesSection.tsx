@@ -86,7 +86,7 @@ const RescueBinderPagesSection = ({
           body, html { margin: 0; padding: 0; }
           .binder-root { min-height: 0 !important; background: #fff !important; }
           .binder-section { padding: 0 !important; }
-          .kb-page { margin: 0 !important; box-shadow: none !important; break-after: page; page-break-after: always; }
+          .kb-page { margin: 0.25in auto 0 !important; box-shadow: none !important; break-after: page; page-break-after: always; }
           .kb-page:last-child { break-after: auto; page-break-after: auto; }
           .kb-page .ps-box { border: 0 !important; }
         }

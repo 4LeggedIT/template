@@ -987,3 +987,11 @@
   .no-print { display: none !important; }
   .section, .clause, .callout, .sig-section, .two-col, .checklist-item { page-break-inside: avoid; }
 }
+
+/* The site's own page background (a tint or gradient) must not print behind a document. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+}

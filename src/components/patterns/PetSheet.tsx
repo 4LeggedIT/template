@@ -94,6 +94,9 @@ const PET_SHEET_CSS = `
 .ps-has-actions.ps-flyer .ps-photo{flex:0 0 31%}
 .ps-has-actions .ps-desc{font-size:.9em;line-height:1.4;gap:.6em}
 .ps-has-actions .ps-qr img{height:4.6em;width:4.6em}
+.ps-flyer .ps-desc{display:block;flex:1 1 0;column-count:1;column-gap:4em;column-fill:auto}
+.ps-flyer .ps-desc p+p{margin-top:.8em}
+.ps-has-actions.ps-flyer .ps-desc p+p{margin-top:.6em}
 .ps-card .ps-photo{flex:0 0 40%}
 .ps-slide .ps-photo{flex:0 0 46%}
 .ps-photo-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);filter:blur(1.6em);opacity:.5}
@@ -140,6 +143,7 @@ const PET_SHEET_CSS = `
 .ps-qr img{height:5.6em;width:5.6em;display:block;margin:0 auto;border:1px solid #e5e7eb;border-radius:.3em;padding:.25em;background:#fff}
 .ps-card .ps-qr img{height:4.4em;width:4.4em}
 .ps-qr-label{font-size:.7em;line-height:1.3;margin-top:.3em;color:#334155}
+@media print{html,body{background:#fff!important}}
 `;
 
 /** Render once per page that shows sheets; the sheets themselves only carry class names. */
