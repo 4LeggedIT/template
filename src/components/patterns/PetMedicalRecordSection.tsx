@@ -116,9 +116,9 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
           box-sizing: border-box;
           height: 8in;
           max-width: 11in;
-          padding: 0.24in;
+          padding: 0.24in 0.28in;
           position: relative;
-          width: 10.44in;
+          width: 11in;
         }
 
         .med-trifold-page {
@@ -134,7 +134,8 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
         .med-trifold-grid {
           display: grid;
           gap: 0;
-          grid-template-columns: repeat(3, 1fr);
+          /* Folds are thirds of the 11in sheet, not of the printable area: the outer columns give up the 0.28in page margin so each dashed line lands exactly on a fold. */
+          grid-template-columns: calc(11in / 3 - 0.28in) calc(11in / 3) calc(11in / 3 - 0.28in);
           height: 100%;
         }
 
@@ -143,11 +144,14 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
           display: flex;
           flex-direction: column;
           gap: 0.08in;
-          padding: 0.12in 0.16in 0.08in;
+          min-width: 0;
+          padding: 0.12in 0.28in 0.08in;
           position: relative;
         }
 
-        .med-panel:first-child { border-left: 0; }
+        /* The page margin already supplies the outer edge, so all three panels keep the same content width. */
+        .med-panel:first-child { border-left: 0; padding-left: 0; }
+        .med-panel:last-child { padding-right: 0; }
 
         .med-cover-panel {
           align-items: center;
@@ -337,21 +341,21 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
           line-height: 0.2in;
         }
 
-        .med-note-lined {
-          background-image: repeating-linear-gradient(
-            to bottom,
-            transparent 0,
-            transparent calc(0.32in - 1px),
-            var(--doc-border, hsl(30,20%,84%)) calc(0.32in - 1px),
-            var(--doc-border, hsl(30,20%,84%)) 0.32in
-          );
-        }
-
         .med-note-box {
           border: 1px solid var(--doc-border, hsl(30,20%,84%));
           border-radius: 4px;
           flex: 1;
+          /* Size containment keeps the surplus rules from stretching the panel. */
+          contain: size;
           min-height: 0.48in;
+          overflow: hidden;
+        }
+
+        /* Real borders, not a repeating gradient: Chrome's PDF output drops a band of gradient lines. */
+        .med-note-rule {
+          border-bottom: 1px solid var(--doc-border, hsl(30,20%,84%));
+          box-sizing: border-box;
+          height: 0.32in;
         }
 
         .med-small-copy {
@@ -383,6 +387,8 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
 
           .med-trifold-page {
             height: 7.94in;
+            padding-left: 0;
+            padding-right: 0;
             width: 10.44in;
           }
 
@@ -434,7 +440,9 @@ const PetMedicalRecordSection = ({ config, revisionDate }: PetMedicalRecordSecti
         </Panel>
 
         <Panel title="Notes">
-          <div className="med-note-box med-note-lined"></div>
+          <div className="med-note-box">
+            {Array.from({ length: 24 }).map((_, index) => <div key={index} className="med-note-rule"></div>)}
+          </div>
           <p className="med-small-copy">
             Keep this record with adoption paperwork, vaccine receipts, and medication instructions.
           </p>
