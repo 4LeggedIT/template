@@ -13,7 +13,22 @@ const EXAMPLE_FORM_URL =
 
 const snippetExample = `import FormEmbedModal from "@/components/patterns/FormEmbedModal";
 
-<FormEmbedModal formUrl="https://docs.google.com/forms/d/e/EXAMPLE/viewform?embedded=true" title="Volunteer Application">
+// Pop-up, with the "Having trouble?" link under the button.
+<FormEmbedModal
+  formUrl="https://docs.google.com/forms/d/e/EXAMPLE/viewform?embedded=true"
+  title="Volunteer Application"
+  labels={{ fallbackLink: "Having trouble? Open the application in a new tab" }}
+>
+  Apply to Volunteer
+</FormEmbedModal>
+
+// New tab: no second link.
+<FormEmbedModal formUrl="https://example.org/apply" title="Volunteer Application" newTabOnly>
+  Apply to Volunteer
+</FormEmbedModal>
+
+// Pop-up without the link.
+<FormEmbedModal formUrl="https://example.org/apply" title="Volunteer Application" hideFallbackLink>
   Apply to Volunteer
 </FormEmbedModal>`;
 
@@ -43,27 +58,25 @@ const FormEmbedModalStandardPage = () => {
         <div className="space-y-3">
           <h2 className="text-lg font-semibold">{t("formEmbedModal:example.title")}</h2>
           <p className="text-sm text-muted-foreground">{t("formEmbedModal:example.description")}</p>
-          <div className="flex flex-col items-start gap-2">
-            <FormEmbedModal
-              formUrl={EXAMPLE_FORM_URL}
-              title={t("formEmbedModal:example.modalTitle")}
-              triggerClassName="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90"
-            >
-              {t("formEmbedModal:example.openApplication")}
+          <FormEmbedModal
+            formUrl={EXAMPLE_FORM_URL}
+            title={t("formEmbedModal:example.modalTitle")}
+            labels={{ fallbackLink: t("formEmbedModal:example.helperLink") }}
+          >
+            {t("formEmbedModal:example.openApplication")}
+          </FormEmbedModal>
+        </div>
+
+        <div className="space-y-3">
+          <h2 className="text-lg font-semibold">{t("formEmbedModal:noLink.title")}</h2>
+          <p className="text-sm text-muted-foreground">{t("formEmbedModal:noLink.description")}</p>
+          <div className="flex flex-wrap gap-3">
+            <FormEmbedModal formUrl={EXAMPLE_FORM_URL} title={t("formEmbedModal:example.modalTitle")} newTabOnly>
+              {t("formEmbedModal:noLink.newTab")}
             </FormEmbedModal>
-            <a
-              href={EXAMPLE_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="js-only text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
-            >
-              {t("formEmbedModal:example.helperLink")}
-            </a>
-            <noscript>
-              <a href={EXAMPLE_FORM_URL} target="_blank" rel="noopener noreferrer">
-                {t("formEmbedModal:example.openApplication")}
-              </a>
-            </noscript>
+            <FormEmbedModal formUrl={EXAMPLE_FORM_URL} title={t("formEmbedModal:example.modalTitle")} hideFallbackLink>
+              {t("formEmbedModal:noLink.hidden")}
+            </FormEmbedModal>
           </div>
         </div>
 

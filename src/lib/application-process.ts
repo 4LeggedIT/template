@@ -48,6 +48,8 @@ export type JourneyForm = {
   requiresGoogleAccount?: boolean;
   /** true to skip the pop-up for any form: the button is a plain link that opens `url` in a new tab. */
   newTabOnly?: boolean;
+  /** true to leave the "Having trouble?" link off this form's pop-up buttons. New-tab forms never show it. */
+  hideFallbackLink?: boolean;
 };
 
 export type JourneyConfirmation = {

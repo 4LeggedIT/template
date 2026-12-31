@@ -43,6 +43,9 @@ type FormEmbedModalProps = {
   requiresGoogleAccount?: boolean;
   /** true to skip the modal: the trigger is a plain new-tab link to the provider's full page. */
   newTabOnly?: boolean;
+  /** `fallbackLink` shows only under a trigger that opens the pop-up, never with `newTabOnly` or `requiresGoogleAccount`. */
+  /** true to leave out the fallback link under a pop-up trigger. */
+  hideFallbackLink?: boolean;
   labels?: {
     openInNewTab?: string;
     fallbackLink?: string;
@@ -69,6 +72,7 @@ const FormEmbedModal = ({
   onClose,
   requiresGoogleAccount = false,
   newTabOnly = false,
+  hideFallbackLink = false,
   labels = {},
 }: FormEmbedModalProps) => {
   const {
@@ -129,11 +133,14 @@ const FormEmbedModal = ({
       </a>
     )) : null;
 
+  // When the trigger itself opens a new tab, a fallback link to the same page adds nothing.
+  const showFallback = !!fallbackLink && !hideFallbackLink && !newTabOnly && !requiresGoogleAccount;
+
   const triggerWithFallback = trigger ? (
-    fallbackLink || requiresGoogleAccount ? (
+    showFallback || requiresGoogleAccount || wrapperClassName ? (
       <div className={cn("inline-flex flex-col items-start gap-1.5", wrapperClassName)}>
         {trigger}
-        {fallbackLink && (
+        {showFallback && (
           <a
             href={linkUrl}
             target="_blank"

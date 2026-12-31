@@ -17,16 +17,17 @@
     "buttonLabel": "Open modal from external trigger",
     "modalTitle": "Controlled Form Example"
   },
+  "noLink": {"title": "Without the helper link", "description": "A button that opens a new tab never shows it. A pop-up button can leave it off.", "newTab": "Opens in a new tab", "hidden": "Pop-up, link hidden"},
   "standard": {
     "title": "Usage rules",
     "items": [
       "In-modal direct link (\"Open in new tab\") is required.",
-      "On-page helper link is required and must use `js-only`.",
-      "`<noscript>` direct-link fallback is required.",
+      "A pop-up trigger carries the helper link (`labels.fallbackLink`), for a frame that does not load.",
+      "A trigger that opens a new tab (`newTabOnly`, `requiresGoogleAccount`) shows no helper link, since it would repeat the button. `hideFallbackLink` leaves it off a pop-up; on a journey form, set it once in the journeys file.",
       "Modal trigger anchors must use `target=\"_blank\"` + `rel=\"noopener noreferrer\"`.",
       "Modifier-key trigger clicks (Cmd/Ctrl/Shift/Alt) must preserve direct new-tab navigation.",
       "Controlled mode (`open` + `onOpenChange`) is required for external trigger use cases.",
-      "No duplicate fallback links in no-JS mode.",
+      "Do not hand-write a second link to the form in a page. The trigger is a real link, so the form opens without JavaScript.",
       "`asButton` (default `true`) renders the trigger as a styled button; pass `false` with custom `children` to use your own trigger element.",
       "`triggerVariant`/`triggerSize` (both default `\"default\"`) control button styling when `asButton` is used.",
       "Standard helper text: `Having trouble? Open the application in a new tab`",

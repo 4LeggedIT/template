@@ -17,16 +17,17 @@
     "buttonLabel": "Abrir modal desde un disparador externo",
     "modalTitle": "Ejemplo de formulario controlado"
   },
+  "noLink": {"title": "Sin el enlace auxiliar", "description": "Un botón que abre una pestaña nueva nunca lo muestra. Un botón de ventana emergente puede omitirlo.", "newTab": "Se abre en una pestaña nueva", "hidden": "Ventana emergente, enlace oculto"},
   "standard": {
     "title": "Reglas de uso",
     "items": [
       "Se requiere un enlace directo dentro del modal (\"Abrir en pestaña nueva\").",
-      "Se requiere un enlace auxiliar en la página y debe usar `js-only`.",
-      "Se requiere un enlace de respaldo directo con `<noscript>`.",
+      "Un disparador de ventana emergente lleva el enlace auxiliar (`labels.fallbackLink`), por si el marco no carga.",
+      "Un disparador que abre una pestaña nueva (`newTabOnly`, `requiresGoogleAccount`) no muestra enlace auxiliar, porque repetiría el botón. `hideFallbackLink` lo omite en una ventana emergente; en un formulario de proceso, configúrelo una sola vez en el archivo de procesos.",
       "Los enlaces disparadores del modal deben usar `target=\"_blank\"` + `rel=\"noopener noreferrer\"`.",
       "Los clics con tecla modificadora (Cmd/Ctrl/Shift/Alt) en el disparador deben preservar la navegación directa en pestaña nueva.",
       "Se requiere el modo controlado (`open` + `onOpenChange`) para casos de uso con disparadores externos.",
-      "No debe haber enlaces de respaldo duplicados en modo sin JS.",
+      "No escriba a mano en una página un segundo enlace al formulario. El disparador es un enlace real, así que el formulario se abre sin JavaScript.",
       "`asButton` (predeterminado `true`) renderiza el disparador como un botón con estilo; pase `false` con `children` personalizados para usar su propio elemento disparador.",
       "`triggerVariant`/`triggerSize` (ambos predeterminados a `\"default\"`) controlan el estilo del botón cuando se usa `asButton`.",
       "Texto auxiliar estándar: `¿Tiene problemas? Abra la solicitud en una pestaña nueva`",

@@ -10,6 +10,14 @@ import { resolveText, type ContentLocale } from "@/lib/localized-content";
 import type { JourneyForm } from "@/lib/application-process";
 import { APPLICATION_CLOSE_MESSAGE } from "@/lib/application-messages";
 
+const LABELS = {
+  fallbackLink: {
+    en: "Having trouble? Open the application in a new tab",
+    es: "¿Tiene problemas? Abra la solicitud en una pestaña nueva",
+  },
+  openInNewTab: { en: "Open in new tab", es: "Abrir en pestaña nueva" },
+};
+
 type ApplicationFormButtonProps = {
   /** The journey's form, from the site's journeys registry. */
   form: JourneyForm;
@@ -25,9 +33,14 @@ type ApplicationFormButtonProps = {
   /** Classes added to the fallback link (e.g. `self-center` to centre it under a full-width button). */
   fallbackClassName?: string;
   locale?: ContentLocale;
-  /** The "Having trouble?" link under the button. Pass the visitor's language; an empty string hides it. */
+  /**
+   * The "Having trouble?" link under a pop-up button, in `locale` by default; an empty string hides it.
+   * Forms that open in a new tab (`newTabOnly`, `requiresGoogleAccount`) never show it.
+   */
   fallbackLink?: string;
-  /** "Open in new tab" link text in the modal. */
+  /** true to leave the fallback link off this button only; set `form.hideFallbackLink` to leave it off every button of a form. */
+  hideFallbackLink?: boolean;
+  /** "Open in new tab" link text in the modal, in `locale` by default. */
   openInNewTab?: string;
 };
 
@@ -46,8 +59,9 @@ const ApplicationFormButton = ({
   wrapperClassName,
   fallbackClassName,
   locale = "en",
-  fallbackLink = "Having trouble? Open the application in a new tab",
+  fallbackLink,
   openInNewTab,
+  hideFallbackLink,
 }: ApplicationFormButtonProps) => {
   const [open, setOpen] = useState(false);
 
@@ -74,9 +88,13 @@ const ApplicationFormButton = ({
       asButton={asButton}
       requiresGoogleAccount={form.requiresGoogleAccount}
       newTabOnly={form.newTabOnly}
+      hideFallbackLink={hideFallbackLink ?? form.hideFallbackLink}
       wrapperClassName={wrapperClassName}
       fallbackClassName={fallbackClassName}
-      labels={{ fallbackLink, ...(openInNewTab ? { openInNewTab } : {}) }}
+      labels={{
+        fallbackLink: fallbackLink ?? resolveText(LABELS.fallbackLink, locale),
+        openInNewTab: openInNewTab || resolveText(LABELS.openInNewTab, locale),
+      }}
     >
       {children ?? resolveText(form.buttonLabel, locale)}
     </FormEmbedModal>
