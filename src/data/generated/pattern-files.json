@@ -634,9 +634,11 @@
       ],
       "connectSrc": [
         "https://graph.facebook.com",
+        "https://vimeo.com",
         "https://www.youtube.com"
       ],
       "frameSrc": [
+        "https://player.vimeo.com",
         "https://web.facebook.com",
         "https://www.facebook.com",
         "https://www.instagram.com",
@@ -903,6 +905,7 @@
       "frameSrc": [
         "https://docs.google.com",
         "https://form.jotform.com",
+        "https://player.vimeo.com",
         "https://web.facebook.com",
         "https://www.facebook.com",
         "https://www.instagram.com",
@@ -916,6 +919,7 @@
       ],
       "connectSrc": [
         "https://graph.facebook.com",
+        "https://vimeo.com",
         "https://www.youtube.com"
       ]
     },
@@ -1266,9 +1270,11 @@
       ],
       "connectSrc": [
         "https://graph.facebook.com",
+        "https://vimeo.com",
         "https://www.youtube.com"
       ],
       "frameSrc": [
+        "https://player.vimeo.com",
         "https://web.facebook.com",
         "https://www.facebook.com",
         "https://www.instagram.com",
@@ -1560,6 +1566,7 @@
       "frameSrc": [
         "https://docs.google.com",
         "https://form.jotform.com",
+        "https://player.vimeo.com",
         "https://web.facebook.com",
         "https://www.facebook.com",
         "https://www.instagram.com",
@@ -1573,6 +1580,7 @@
       ],
       "connectSrc": [
         "https://graph.facebook.com",
+        "https://vimeo.com",
         "https://www.youtube.com"
       ]
     },
@@ -1901,9 +1909,11 @@
       ],
       "connectSrc": [
         "https://graph.facebook.com",
+        "https://vimeo.com",
         "https://www.youtube.com"
       ],
       "frameSrc": [
+        "https://player.vimeo.com",
         "https://web.facebook.com",
         "https://www.facebook.com",
         "https://www.instagram.com",
@@ -1915,7 +1925,7 @@
     "config": [],
     "scripts": [],
     "data": [
-      "The public post URLs to show (Facebook, Instagram, TikTok or YouTube)"
+      "The public post URLs to show (Facebook, Instagram, TikTok, YouTube or Vimeo)"
     ]
   },
   "spend-breakdown": {

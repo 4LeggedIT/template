@@ -123,6 +123,34 @@ describe("SocialPostEmbed", () => {
     expect(document.querySelector("iframe")).toBeNull();
   });
 
+  it("Vimeo: a script-free do-not-track player iframe, keeping an unlisted video's hash", async () => {
+    nearViewport();
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({}) });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<SocialPostEmbed url="https://vimeo.com/76979871/abc123def0" />);
+    const frame = await vi.waitFor(() => {
+      const f = document.querySelector("iframe");
+      expect(f).not.toBeNull();
+      return f as HTMLIFrameElement;
+    });
+    expect(frame.src).toBe("https://player.vimeo.com/video/76979871?h=abc123def0&dnt=1");
+    expect(fetchMock).toHaveBeenCalledWith(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent("https://vimeo.com/76979871/abc123def0")}`);
+    expect(document.querySelector("script[src]")).toBeNull();
+  });
+
+  it.each([
+    ["deleted (404)", { ok: false, status: 404, json: async () => ({}) }],
+    ["refused (403)", { ok: false, status: 403, json: async () => ({}) }],
+    ["not allowed on this domain", { ok: true, status: 200, json: async () => ({ domain_status_code: 403 }) }],
+  ])("Vimeo: a video that is %s drops the post", async (_, reply) => {
+    nearViewport();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply));
+    const onUnavailable = vi.fn();
+    render(<SocialPostEmbed url="https://vimeo.com/76979871" onUnavailable={onUnavailable} />);
+    await vi.waitFor(() => expect(onUnavailable).toHaveBeenCalledTimes(1));
+    expect(document.querySelector("iframe")).toBeNull();
+  });
+
   it("Facebook: re-rendering with the same url (even with a fresh onUnavailable) parses the SDK once, not per render", async () => {
     nearViewport();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ html: "<blockquote/>" }) }));

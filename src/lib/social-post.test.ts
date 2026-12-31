@@ -38,6 +38,20 @@ describe("parseSocialPost", () => {
     expect(parseSocialPost("https://www.youtube.com/shorts/dQw4w9WgXcQ")).toMatchObject({ platform: "youtube", isShort: true });
   });
 
+  it("parses Vimeo page, unlisted, channel, group and player URLs to the do-not-track player", () => {
+    const player = "https://player.vimeo.com/video/76979871?dnt=1";
+    for (const url of [
+      "https://vimeo.com/76979871",
+      "https://www.vimeo.com/76979871?share=copy",
+      "https://vimeo.com/channels/staffpicks/76979871",
+      "https://vimeo.com/groups/shortfilms/videos/76979871",
+      "https://player.vimeo.com/video/76979871",
+    ]) expect(parseSocialPost(url), url).toMatchObject({ platform: "vimeo", id: "76979871", canonicalUrl: player, isVideo: true });
+    for (const url of ["https://vimeo.com/76979871/abc123def0", "https://player.vimeo.com/video/76979871?h=abc123def0"])
+      expect(parseSocialPost(url)?.canonicalUrl, url).toBe("https://player.vimeo.com/video/76979871?h=abc123def0&dnt=1");
+    expect(parseSocialPost("https://player.vimeo.com/video/76979871?h=a%26autoplay%3D1")?.canonicalUrl).toBe(player);
+  });
+
   it("rejects what cannot be embedded", () => {
     for (const url of [
       "https://www.youtube.com/playlist?list=PL123",
@@ -48,6 +62,9 @@ describe("parseSocialPost", () => {
       "https://www.instagram.com/examplerescue/",
       "https://vm.tiktok.com/ZMabc123/",
       "https://www.tiktok.com/@example.rescue",
+      "https://vimeo.com/examplerescue",
+      "https://vimeo.com/showcase/1234567",
+      "https://vimeo.com/",
       "https://example.org/p/abc",
       "javascript:alert(1)",
       "not a url",
@@ -131,6 +148,17 @@ describe("checkExists", () => {
     vi.stubGlobal("fetch", f);
     expect(await run("https://youtu.be/dQw4w9WgXcQ")).toBe("ok");
     expect(String(f.mock.calls[0][0])).toContain("youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ");
+  });
+
+  it("Vimeo: 404 is gone, 403 or a domain refusal is blocked, anything else is ok", async () => {
+    const cases = [[404, {}, "gone"], [403, {}, "blocked"], [200, { domain_status_code: 403 }, "blocked"], [200, { video_id: 1 }, "ok"], [429, {}, "ok"], [500, {}, "ok"]] as const;
+    for (const [i, [status, body, verdict]] of cases.entries()) {
+      vi.stubGlobal("fetch", reply(status, body));
+      expect(await run(`https://vimeo.com/10000000${i}`), `${status} ${i}`).toBe(verdict);
+    }
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    expect(await run("https://vimeo.com/76979871")).toBe("ok");
+    expect(cachedVerdict("https://vimeo.com/76979871")).toBeUndefined();
   });
 
   it("TikTok: makes no network call (its oEmbed answers 200 for any id)", async () => {

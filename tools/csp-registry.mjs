@@ -120,11 +120,11 @@ export const patternCspRequirements = {
     // www.tiktok.com/player/v1/<id> (no script). YouTube: a plain iframe on
     // www.youtube-nocookie.com/embed/<id> (no script). lib/social-post-checks.ts (outside the patterns scan) calls
     // graph.facebook.com's tokenless oEmbed endpoints (oembed_post, instagram_oembed) with fetch(), and www.youtube.com/oembed for YouTube; TikTok has
-    // no fetch. Any pattern that renders <SocialPostEmbed> (e.g. JourneyTimeline via embedUrl) picks this up
+    // no fetch. Vimeo: a plain iframe on player.vimeo.com/video/<id> (no script) and a vimeo.com/api/oembed.json fetch. Any pattern that renders <SocialPostEmbed> (e.g. JourneyTimeline via embedUrl) picks this up
     // through the composition scan.
     scriptSrc: ["https://connect.facebook.net"],
-    connectSrc: ["https://graph.facebook.com", "https://www.youtube.com"],
-    frameSrc: ["https://www.facebook.com", "https://web.facebook.com", "https://www.instagram.com", "https://www.tiktok.com", "https://www.youtube-nocookie.com"],
+    connectSrc: ["https://graph.facebook.com", "https://www.youtube.com", "https://vimeo.com"],
+    frameSrc: ["https://www.facebook.com", "https://web.facebook.com", "https://www.instagram.com", "https://www.tiktok.com", "https://www.youtube-nocookie.com", "https://player.vimeo.com"],
   },
   EventsNewsSection: {
     // getFacebookVideoEmbedSrc() -> facebook.com/plugins/video.php iframe

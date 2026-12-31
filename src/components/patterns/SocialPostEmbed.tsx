@@ -4,11 +4,11 @@
  *   4leggedit-websites/templates-sources/patterns/SocialPostEmbed.tsx
  * Change it there, then sync it to every site.
  */
-// Reusable pattern: shows any public Facebook, Instagram, TikTok or YouTube post, photo, reel or video as posted,
+// Reusable pattern: shows any public Facebook, Instagram, TikTok, YouTube or Vimeo post, photo, reel or video as posted,
 // using the platform's own official embed.
 // - Lazy: nothing loads until the block is near the viewport; the Facebook SDK loads once per page and only
 //   measures (see FacebookBody): the visible Facebook embed is a plain plugin iframe. Instagram,
-//   TikTok and YouTube are plain iframes with no script (Instagram's embed.js silently fails to initialise when the
+//   TikTok, YouTube and Vimeo are plain iframes with no script (Instagram's embed.js silently fails to initialise when the
 //   Facebook SDK was loaded first on the same page, so it is deliberately not used).
 // - No-JS safe: the "View original post" link is plain HTML under the embed.
 // - Self-policing: when the post is gone (deleted, private, never existed) or the platform refuses to embed
@@ -22,7 +22,8 @@
 // short links) renders only the plain link and never calls `onUnavailable`.
 // CSP: facebook = connect.facebook.net (script), graph.facebook.com (connect), www.facebook.com (frame);
 // instagram = www.instagram.com (frame) and graph.facebook.com (connect); tiktok = www.tiktok.com (frame);
-// youtube = www.youtube-nocookie.com (frame) and www.youtube.com (connect, oEmbed check).
+// youtube = www.youtube-nocookie.com (frame) and www.youtube.com (connect, oEmbed check);
+// vimeo = player.vimeo.com (frame) and vimeo.com (connect, oEmbed check).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cachedVerdict, parseSocialPost, rememberVerdict, type SocialPost } from "@/lib/social-post";
@@ -205,6 +206,19 @@ const YouTubeBody = ({ post }: BodyProps) => (
   />
 );
 
+const VimeoBody = ({ post }: BodyProps) => (
+  <iframe
+    title="Vimeo video"
+    // safe-url-ok: canonicalUrl is built by parseSocialPost() as a fixed player.vimeo.com/video/<digits> URL
+    src={post.canonicalUrl}
+    allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+    className="block aspect-video w-full max-w-[560px] rounded-xl border-0"
+  />
+);
+
 type Props = {
   url: string;
   /** Cover this post behind a content warning even if its URL is not in the provider's set (or `false` to never cover it). */
@@ -258,7 +272,7 @@ const SocialPostEmbed = ({ url, graphic, linkLabel, onUnavailable, knownGone, cl
     onUnavailable?.();
   }, [url, onUnavailable]);
 
-  const Body = post && show && (!covered || revealed) ? { facebook: FacebookBody, instagram: InstagramBody, tiktok: TikTokBody, youtube: YouTubeBody }[post.platform] : null;
+  const Body = post && show && (!covered || revealed) ? { facebook: FacebookBody, instagram: InstagramBody, tiktok: TikTokBody, youtube: YouTubeBody, vimeo: VimeoBody }[post.platform] : null;
   const label = linkLabel ?? "View original post";
 
   return (

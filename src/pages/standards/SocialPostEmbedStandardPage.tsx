@@ -22,7 +22,7 @@ const EXAMPLES = [
 const snippetExample = `import { useCallback, useState } from "react";
 import SocialPostEmbed, { SocialPostWarningProvider } from "@/components/patterns/SocialPostEmbed";
 
-// Any public Facebook, Instagram, TikTok or YouTube post, photo, reel, video or Short URL.
+// Any public Facebook, Instagram, TikTok, YouTube or Vimeo post, photo, reel, video or Short URL.
 const [shown, setShown] = useState(true);
 const hide = useCallback(() => setShown(false), []); // keep this stable
 
@@ -68,7 +68,7 @@ const SocialPostEmbedStandardPage = () => {
       <SEOHead
         title="Social Post Embed Pattern"
         canonicalPath="/standards/social-post-embed"
-        description="Pattern for showing a public Facebook, Instagram, TikTok or YouTube post, reel or video, with live detection of deleted, private or un-embeddable posts."
+        description="Pattern for showing a public Facebook, Instagram, TikTok, YouTube or Vimeo post, reel or video, with live detection of deleted, private or un-embeddable posts."
       />
       <PageHero
         eyebrow={t("common:nav.standards")}

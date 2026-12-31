@@ -5,7 +5,7 @@
  * Change it there, then sync it to every site.
  */
 // Platform-neutral model of a public social post that a page can show as posted (Facebook, Instagram,
-// TikTok, YouTube): URL parsing, the shared "should this item be dropped" verdict, and its 24 h cache.
+// TikTok, YouTube, Vimeo): URL parsing, the shared "should this item be dropped" verdict, and its 24 h cache.
 // Per-platform live checks live in social-post-checks.ts; rendering lives in SocialPostEmbed.tsx.
 //
 // A verdict is one of:
@@ -14,14 +14,14 @@
 //  - "blocked" the post exists but the platform refuses to embed it (Facebook's "Unavailable" box)
 import { useSyncExternalStore } from "react";
 
-export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "youtube";
+export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "youtube" | "vimeo";
 export type PostVerdict = "ok" | "gone" | "blocked";
 
 export type SocialPost = {
   platform: SocialPlatform;
   /** The URL exactly as written in the data file; also the cache and seed-list key. */
   url: string;
-  /** Platform post id: the shortcode (Instagram), numeric id (TikTok) or 11-character video id (YouTube). Facebook posts need none. */
+  /** Platform post id: the shortcode (Instagram), numeric id (TikTok, Vimeo) or 11-character video id (YouTube). Facebook posts need none. */
   id?: string;
   /** Instagram `/p/` and `/reel/` form without the account prefix, which Meta's endpoints expect. */
   canonicalUrl: string;
@@ -34,7 +34,7 @@ export type SocialPost = {
 /**
  * Returns the post for a public post, reel or video URL, or null for anything that cannot be embedded:
  * Instagram stories and profiles, TikTok short links (`vm.tiktok.com`, which must be resolved to the long
- * form first), YouTube playlists, channels and bare `youtube.com` pages (only a single video embeds), non-http(s) strings and every other host.
+ * form first), YouTube playlists, channels and bare `youtube.com` pages (only a single video embeds), Vimeo profiles and showcases, non-http(s) strings and every other host.
  */
 export function parseSocialPost(url: string): SocialPost | null {
   let u: URL;
@@ -64,6 +64,17 @@ export function parseSocialPost(url: string): SocialPost | null {
     const id = m?.[1] ?? (host !== "youtu.be" && path === "/watch" && /^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get("v") ?? "") ? u.searchParams.get("v") : null);
     if (!id) return null;
     return { platform: "youtube", url, id, canonicalUrl: `https://www.youtube-nocookie.com/embed/${id}`, isVideo: true, isShort: /^\/shorts\//.test(path) };
+  }
+  if (host === "vimeo.com" || host === "player.vimeo.com") {
+    // `/ID`, `/ID/HASH` (unlisted), `/channels/x/ID`, `/groups/x/videos/ID`; player: `/video/ID?h=HASH`.
+    const m = host === "player.vimeo.com"
+      ? path.match(/^\/video\/(\d+)\/?$/)
+      : path.match(/^\/(?:channels\/[\w-]+\/|groups\/[\w-]+\/videos\/)?(\d+)(?:\/([A-Za-z0-9]+))?\/?$/);
+    if (!m) return null;
+    const hash = host === "player.vimeo.com" ? u.searchParams.get("h") : m[2];
+    const h = hash && /^[A-Za-z0-9]+$/.test(hash) ? hash : "";
+    // `dnt=1`: Vimeo's do-not-track, no session cookies.
+    return { platform: "vimeo", url, id: m[1], canonicalUrl: `https://player.vimeo.com/video/${m[1]}?${h ? `h=${h}&` : ""}dnt=1`, isVideo: true };
   }
   return null;
 }

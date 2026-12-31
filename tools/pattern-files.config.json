@@ -147,7 +147,7 @@
     },
     "social-post-embed": {
       "data": [
-        "The public post URLs to show (Facebook, Instagram, TikTok or YouTube)"
+        "The public post URLs to show (Facebook, Instagram, TikTok, YouTube or Vimeo)"
       ]
     },
     "documents": {
