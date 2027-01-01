@@ -18,6 +18,9 @@
     "listing": {
       "title": "News and Events page",
       "description": "The latest items first, with older ones moved to an archive. The upcoming-events banner is not shown here; it belongs on the home page only.",
+      "searchPlaceholder": "Search events & news…",
+      "searchClear": "Clear search",
+      "searchEmpty": "No events or news match your search.",
       "moduleDescription": "Latest entries are shown first in calendar order; older entries move into archive.",
       "socialCtaTitle": "Follow Us on Social Media",
       "socialCtaDescription": "Stay up to date with new arrivals, events, and rescue stories."
@@ -67,6 +70,7 @@
       "For a recurring event's detail page, resolve which occurrence to show via `resolveEventOccurrence(entry, now, requestedDateYmd?)` (exported from `EventsNewsSection.tsx`) — do not reimplement this occurrence-resolution math per site. Read a `?date=YYYY-MM-DD` query param from `useSearchParams()` and pass it through as `requestedDateYmd`; it resolves to that specific occurrence when it's a real generated one, otherwise falls back to the live next occurrence via `getNextOccurrence()`. `expandEventEntry()`/`toEventDetailsHref()` already stamp `?date=<occurrence>` onto every occurrence card's link, so each occurrence in a list/archive is individually addressable without further wiring.",
       "`EventsNewsDetail`'s event-action row (`Open in Maps`/`Add to Calendar`/share) is hidden once the event has passed — gated on `getEventStatus(entry) !== \"past\"` (exported from `EventsNewsSection.tsx`); an \"ongoing\" event (happening right now) still shows it. `moreInfoUrl` is the exception: it stays as the only button after the event.",
       "`registrationUrl` (optional `registrationLabel`, e.g. `\"Get tickets\"`) renders as the one filled, full-size button at the start of `EventActions` (ticket icon, opens `FormEmbedModal` with its \"Open in new tab\" fallback), followed by `Open in Maps`/`Add to Calendar`; share buttons sit on a second row headed \"Share this event\" (`labels.shareSection`, `\"\"` hides it). Never render registration as a small text link. It is hidden once the event is past. Zeffy ticketing works via its embed URL, `https://www.zeffy.com/embed/ticketing/<slug>`. Set `registrationNewTabOnly: true` on an event (or `registration.newTabOnly` on `EventActions`) to open its form in a new tab instead of the pop-up, for a form that does not work when framed.",
+      "`enableSearch` adds a search box over every entry. It ignores capitals and accents, finds the typed words in any order, matches the start of a word and keeps results in date order.",
       "`moreInfoUrl` (an external page about the event: organizer page, shop, details) renders as an outline `More info` button in the `EventActions` row, right after Register (optional `moreInfoLabel`, e.g. `\"Shop the fundraiser\"`, replaces the default text per event), and stays after the event is over. Use `registrationUrl` to act (tickets, sign-up) and `moreInfoUrl` to learn more; an event can have both. Never leave an info link buried in the body."
     ],
     "eventRoutesBefore": "Event detail route examples (for sitemap + prerender):",

@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import EventsNewsSection, { type EventsNewsEventEntry } from "@/components/patterns/EventsNewsSection";
-import { formatFallbackDateLabel, getAdjacentEntries, getMapsUrl } from "@/components/patterns/EventsNewsSection.helpers";
+import { formatFallbackDateLabel, getAdjacentEntries, getMapsUrl, matchesSearchQuery } from "@/components/patterns/EventsNewsSection.helpers";
 
 // Mirrors a past timezone bug: 6-8 PM Pacific on Oct 30, authored as UTC ISO instants.
 const halloweenEvent: EventsNewsEventEntry = {
@@ -176,5 +176,29 @@ describe("socialEmbed", () => {
     );
     const link = container.querySelector('a[href="https://www.instagram.com/p/ABC123/"]');
     expect(link).not.toBeNull();
+  });
+});
+
+describe("matchesSearchQuery", () => {
+  const entry = {
+    id: "clinic",
+    kind: "article",
+    title: "Jornada de adopción",
+    summary: "Meet the dogs at the feed store on Saturday.",
+    publishedAt: "2026-10-01",
+  } as unknown as Parameters<typeof matchesSearchQuery>[0];
+
+  it("ignores accents and capitals", () => {
+    expect(matchesSearchQuery(entry, "ADOPCION")).toBe(true);
+  });
+
+  it("finds the words in any order, across fields", () => {
+    expect(matchesSearchQuery(entry, "dogs jornada")).toBe(true);
+    expect(matchesSearchQuery(entry, "dogs raffle")).toBe(false);
+  });
+
+  it("does not match the middle of a word", () => {
+    expect(matchesSearchQuery(entry, "option")).toBe(false);
+    expect(matchesSearchQuery(entry, "tore")).toBe(false);
   });
 });

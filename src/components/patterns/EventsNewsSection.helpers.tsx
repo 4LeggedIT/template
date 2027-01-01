@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import type { EventBannerItem } from "@/components/patterns/EventBanner";
 import { cn } from "@/lib/utils";
 import { isInternalPath, safeContentUrl } from "@/lib/safe-url";
+import { matchesAllTerms, searchTerms } from "@/lib/text-search";
 import { buildRrule, getNextOccurrence, getOccurrenceDates, getOccurrenceOnDate, resolveOccurrence, resolveOccurrenceStartIso } from "@/lib/event-recurrence";
 import { type ReactNode } from "react";
 import type { EventsNewsHighlightItem, EventsNewsArticleType, EventsNewsCalloutTone, EventsNewsParagraphBlock, EventsNewsListBlock, EventsNewsQuoteBlock, EventsNewsContentBlock, EventsNewsImage, EventsNewsImageOverride, EventsNewsVideoEmbed, EventsNewsEventEntry, EventsNewsArticleEntry, EventsNewsEntry, EventsNewsRenderableEventEntry, EventsNewsRenderableEntry, EventsNewsAdjacentEntry } from "./EventsNewsSection";
@@ -454,20 +455,18 @@ export const getDefaultExpandedGroupCount = (groups: EventsNewsMonthGroup[], min
   return groups.length;
 };
 
-export const matchesSearchQuery = (entry: EventsNewsRenderableEntry, lowerCaseQuery: string) => {
-  const haystack = [
-    entry.title,
-    entry.kind === "event" ? entry.calendarTitle : undefined,
-    entry.summary,
-    entry.body,
-    entry.dateLabel,
-    entry.kind === "event" ? entry.locationLabel : undefined,
-  ]
-    .filter((value): value is string => Boolean(value))
-    .join(" ")
-    .toLowerCase();
-  return haystack.includes(lowerCaseQuery);
-};
+export const matchesSearchQuery = (entry: EventsNewsRenderableEntry, query: string) =>
+  matchesAllTerms(
+    [
+      entry.title,
+      entry.kind === "event" ? entry.calendarTitle : undefined,
+      entry.summary,
+      entry.body,
+      entry.dateLabel,
+      entry.kind === "event" ? entry.locationLabel : undefined,
+    ],
+    searchTerms(query),
+  );
 
 const bySoonestFirst = (left: EventsNewsRenderableEventEntry, right: EventsNewsRenderableEventEntry) =>
   getEventStartMs(left) - getEventStartMs(right);
