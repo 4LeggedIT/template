@@ -1589,6 +1589,40 @@
     "scripts": [],
     "data": []
   },
+  "page-search": {
+    "entries": [
+      "src/components/patterns/PageSearch.tsx"
+    ],
+    "files": {
+      "patterns": [
+        "src/components/patterns/PageSearch.tsx"
+      ],
+      "ui": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/input.tsx"
+      ],
+      "lib": [
+        "src/lib/text-search.ts",
+        "src/lib/utils.ts"
+      ],
+      "types": [],
+      "other": []
+    },
+    "tools": [],
+    "packages": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "react",
+      "tailwind-merge"
+    ],
+    "csp": {},
+    "env": [],
+    "config": [],
+    "scripts": [],
+    "data": []
+  },
   "partners": {
     "entries": [
       "src/components/patterns/PartnersSection.tsx"

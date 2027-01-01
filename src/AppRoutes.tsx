@@ -15,6 +15,7 @@ import DogSpotlightStandardPage from "@/pages/standards/DogSpotlightStandardPage
 import JourneyTimelineStandardPage from "@/pages/standards/JourneyTimelineStandardPage";
 import MemorialSectionStandardPage from "@/pages/standards/MemorialSectionStandardPage";
 import PromoModalStandardPage from "@/pages/standards/PromoModalStandardPage";
+import PageSearchStandardPage from "@/pages/standards/PageSearchStandardPage";
 import CuratedLinksStandardPage from "@/pages/standards/CuratedLinksStandardPage";
 import SocialPostEmbedStandardPage from "@/pages/standards/SocialPostEmbedStandardPage";
 import AdoptablePetsPawPlacerEmbedStandardPage from "@/pages/standards/AdoptablePetsPawPlacerEmbedStandardPage";
@@ -130,6 +131,7 @@ const AppRoutes = () => {
         <Route path="/standards/journey-timeline" element={<JourneyTimelineStandardPage />} />
         <Route path="/standards/memorial-section" element={<MemorialSectionStandardPage />} />
         <Route path="/standards/promo-modal" element={<PromoModalStandardPage />} />
+        <Route path="/standards/page-search" element={<PageSearchStandardPage />} />
         <Route path="/standards/curated-links" element={<CuratedLinksStandardPage />} />
         <Route path="/standards/social-post-embed" element={<SocialPostEmbedStandardPage />} />
         <Route path="/standards/adoptable-pets/pawplacer-embed" element={<AdoptablePetsPawPlacerEmbedStandardPage />} />

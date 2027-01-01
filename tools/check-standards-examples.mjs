@@ -21,7 +21,7 @@ const HAND_WRITTEN_SNIPPET_OK = new Set([
   "PayPalButtonsHostedStandardPage.tsx", "ZeffyDonatePatternPage.tsx", "GivebutterPatternPage.tsx",
   "FormEmbedModalStandardPage.tsx", "SocialPostEmbedStandardPage.tsx", "PlaceholderStandardPage.tsx",
   "KennelDisplayToolsStandardPage.tsx",
-  "DocumentsStandardPage.tsx", "FlyerBuilderStandardPage.tsx",
+  "DocumentsStandardPage.tsx", "FlyerBuilderStandardPage.tsx", "PageSearchStandardPage.tsx",
 ]);
 
 const BANNED_HOSTS = /images\.unsplash\.com|placehold\.co|www\.4leggedit\.com\/assets|interactive-examples\.mdn\.mozilla\.net|commondatastorage\.googleapis\.com|chewy\.com/i;

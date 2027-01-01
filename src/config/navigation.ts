@@ -37,6 +37,7 @@ export const templateNavItems: NavItem[] = [
       { label: "FAQ", href: "/standards/faq", group: "contentEngagement" },
       { label: "Placeholder Markers", href: "/standards/placeholder", group: "contentEngagement" },
       { label: "Promo Modal", href: "/standards/promo-modal", group: "contentEngagement" },
+      { label: "Page Search", href: "/standards/page-search", group: "contentEngagement" },
       { label: "Curated Links", href: "/standards/curated-links", group: "contentEngagement" },
       { label: "Social Post Embed", href: "/standards/social-post-embed", group: "contentEngagement" },
       { label: "Flyer Library", href: "/standards/flyer-library", group: "mediaLibraries" },

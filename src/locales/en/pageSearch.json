@@ -1,0 +1,61 @@
+{
+  "breadcrumb": "Page Search Pattern",
+  "hero": {
+    "title": "Page search pattern",
+    "description": "Use PageSearch to let visitors find something in a long list that is already on the page."
+  },
+  "example": {
+    "title": "Example",
+    "description": "The list narrows as the visitor types and the matching words are highlighted. The site supplies the list and chooses which words each entry is found by.",
+    "labels": {
+      "label": "Search guides",
+      "placeholder": "Try \"crate\" or \"vaccine\"",
+      "clear": "Clear search",
+      "results_one": "{{count}} guide found",
+      "results_other": "{{count}} guides found",
+      "noResultsTitle": "No guides match “{{query}}”",
+      "noResultsDescription": "Try a different word.",
+      "showAll": "Show all guides"
+    },
+    "items": [
+      {
+        "id": "crates",
+        "title": "Crate training",
+        "text": "Give your dog a quiet place of their own."
+      },
+      {
+        "id": "vaccines",
+        "title": "Vaccine schedule",
+        "text": "Which shots are due in the first year."
+      },
+      {
+        "id": "home",
+        "title": "First days at home",
+        "text": "Keep things calm while your new dog settles in."
+      },
+      {
+        "id": "walks",
+        "title": "Loose leash walking",
+        "text": "Short, frequent walks build good habits."
+      }
+    ]
+  },
+  "standard": {
+    "title": "Usage rules",
+    "items": [
+      "For a long list that is already on the page, such as guides or forms. The search box appears only when the list has 8 or more entries; `minItems` changes that number.",
+      "Search covers the words passed to `useTextSearch`. Include everything the visitor can read for an entry; the contents of linked files and videos are not searched.",
+      "A typed word matches the start of a word, capital letters and accents are ignored, a plural also finds the singular, and common filler words are skipped. Every other word typed has to be in the same entry.",
+      "Results are ordered by best match: words found in the title come first. Pass the title first and the summary second, and show results as one list.",
+      "A blank search shows the whole list, so the full page is what visitors without JavaScript and search engines see.",
+      "Show `SearchEmptyState` when nothing matches, and wrap visible text in `SearchHighlight` so visitors see why an entry matched.",
+      "Component: `template/src/components/patterns/PageSearch.tsx`; matching: `template/src/lib/text-search.ts`"
+    ]
+  },
+  "localization": {
+    "items": [
+      "Pass each entry's words to the search in the visitor's language, the same words shown on screen.",
+      "Pass the search box's own text, the result count and the no-results message in the visitor's language."
+    ]
+  }
+}

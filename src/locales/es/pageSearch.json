@@ -1,0 +1,61 @@
+{
+  "breadcrumb": "Patrón de Búsqueda en la Página",
+  "hero": {
+    "title": "Patrón de búsqueda en la página",
+    "description": "Use PageSearch para que los visitantes encuentren algo en una lista larga que ya está en la página."
+  },
+  "example": {
+    "title": "Ejemplo",
+    "description": "La lista se reduce mientras el visitante escribe y las palabras que coinciden se resaltan. El sitio proporciona la lista y elige las palabras con las que se encuentra cada entrada.",
+    "labels": {
+      "label": "Buscar guías",
+      "placeholder": "Pruebe «jaula» o «vacuna»",
+      "clear": "Borrar búsqueda",
+      "results_one": "{{count}} guía encontrada",
+      "results_other": "{{count}} guías encontradas",
+      "noResultsTitle": "Ninguna guía coincide con “{{query}}”",
+      "noResultsDescription": "Pruebe con otra palabra.",
+      "showAll": "Ver todas las guías"
+    },
+    "items": [
+      {
+        "id": "crates",
+        "title": "Entrenamiento con jaula",
+        "text": "Dele a su perro un lugar tranquilo propio."
+      },
+      {
+        "id": "vaccines",
+        "title": "Calendario de vacunación",
+        "text": "Qué vacunas corresponden durante el primer año."
+      },
+      {
+        "id": "home",
+        "title": "Primeros días en casa",
+        "text": "Mantenga la calma mientras su nuevo perro se adapta."
+      },
+      {
+        "id": "walks",
+        "title": "Paseos sin tirar de la correa",
+        "text": "Los paseos cortos y frecuentes crean buenos hábitos."
+      }
+    ]
+  },
+  "standard": {
+    "title": "Reglas de uso",
+    "items": [
+      "Para una lista larga que ya está en la página, como guías o formularios. El buscador aparece solo cuando la lista tiene 8 entradas o más; `minItems` cambia ese número.",
+      "La búsqueda abarca las palabras que se pasan a `useTextSearch`. Incluya todo lo que el visitante puede leer de una entrada; no se busca dentro de archivos ni videos enlazados.",
+      "Una palabra escrita coincide con el comienzo de una palabra, no se distinguen mayúsculas ni acentos, un plural también encuentra el singular y se omiten las palabras de relleno comunes. Las demás palabras escritas deben estar en la misma entrada.",
+      "Los resultados se ordenan por mejor coincidencia: primero las palabras halladas en el título. Pase el título primero y el resumen después, y muestre los resultados en una sola lista.",
+      "Una búsqueda vacía muestra toda la lista, así que los visitantes sin JavaScript y los buscadores ven la página completa.",
+      "Muestre `SearchEmptyState` cuando nada coincida y envuelva el texto visible en `SearchHighlight` para que se vea por qué coincidió cada entrada.",
+      "Componente: `template/src/components/patterns/PageSearch.tsx`; coincidencias: `template/src/lib/text-search.ts`"
+    ]
+  },
+  "localization": {
+    "items": [
+      "Pase a la búsqueda las palabras de cada entrada en el idioma del visitante, las mismas que se muestran en pantalla.",
+      "Pase el texto del buscador, el conteo de resultados y el mensaje sin resultados en el idioma del visitante."
+    ]
+  }
+}

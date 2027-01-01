@@ -19,6 +19,7 @@ import enEventsNews from "@/locales/en/eventsNews.json";
 import enJourneyTimeline from "@/locales/en/journeyTimeline.json";
 import enMemorialSection from "@/locales/en/memorialSection.json";
 import enPromoModal from "@/locales/en/promoModal.json";
+import enPageSearch from "@/locales/en/pageSearch.json";
 import enCuratedLinks from "@/locales/en/curatedLinks.json";
 import enSocialPostEmbed from "@/locales/en/socialPostEmbed.json";
 import enSuccessStories from "@/locales/en/successStories.json";
@@ -69,6 +70,7 @@ import esEventsNews from "@/locales/es/eventsNews.json";
 import esJourneyTimeline from "@/locales/es/journeyTimeline.json";
 import esMemorialSection from "@/locales/es/memorialSection.json";
 import esPromoModal from "@/locales/es/promoModal.json";
+import esPageSearch from "@/locales/es/pageSearch.json";
 import esCuratedLinks from "@/locales/es/curatedLinks.json";
 import esSocialPostEmbed from "@/locales/es/socialPostEmbed.json";
 import esSuccessStories from "@/locales/es/successStories.json";
@@ -126,6 +128,7 @@ i18n.use(initReactI18next).init({
       memorialSection: enMemorialSection,
       promoModal: enPromoModal,
       curatedLinks: enCuratedLinks,
+      pageSearch: enPageSearch,
       socialPostEmbed: enSocialPostEmbed,
       successStories: enSuccessStories,
       testimonials: enTestimonials,
@@ -177,6 +180,7 @@ i18n.use(initReactI18next).init({
       memorialSection: esMemorialSection,
       promoModal: esPromoModal,
       curatedLinks: esCuratedLinks,
+      pageSearch: esPageSearch,
       socialPostEmbed: esSocialPostEmbed,
       successStories: esSuccessStories,
       testimonials: esTestimonials,
@@ -231,6 +235,7 @@ i18n.use(initReactI18next).init({
     "memorialSection",
     "promoModal",
     "curatedLinks",
+    "pageSearch",
     "socialPostEmbed",
     "successStories",
     "testimonials",

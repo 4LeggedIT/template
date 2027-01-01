@@ -19,6 +19,7 @@
     "flyerLibrary": { "title": "Flyer Library Pattern", "description": "Timeless, undated awareness flyer library with category filtering — distinct from dated events/news." },
     "flyerBuilder": { "title": "Flyer Builder Pattern", "description": "Lets a visitor make a printable flyer or image from a photo, a few details and a phone number, in the browser. Nothing is uploaded." },
     "socialPostEmbed": { "title": "Social Post Embed Pattern", "description": "Shows a public Facebook, Instagram, TikTok, YouTube or Vimeo post, reel or video as posted, loaded lazily, and reports when the post is deleted, private or cannot be embedded." },
+    "pageSearch": {"title": "Page Search Pattern", "description": "A search box that narrows a list already on the page and highlights the matching words."},
     "curatedLinks": { "title": "Curated Links Pattern", "description": "A credited section of cards that link straight out to other people's work, with nothing copied onto the site." },
     "promoModal": { "title": "Promo Modal Pattern", "description": "A dismissible promo popup that opens on the home page for a time-limited offer — never a full events/news system, just one flyer image plus an optional headline, body and CTA." },
     "mediaCarousel": { "title": "Media Carousel Pattern", "description": "Photo carousel whose per-tile name, description and link are each optional." },
