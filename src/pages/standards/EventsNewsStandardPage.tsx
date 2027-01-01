@@ -55,7 +55,7 @@ const EventsNewsStandardPage = () => {
 
   const snippetExample = buildExampleSnippet({
     component: "EventsNewsSection",
-    props: { entries: eventsNewsExampleEntries, maxLatest: 3, showFeatured: true, featuredEntryId: "news-community-grant", enableSearch: true },
+    props: { entries: eventsNewsExampleEntries, maxLatest: 3, showFeatured: true, featuredEntryId: "news-community-grant", enableSearch: true, enableKindFilter: true },
   });
 
   return (
@@ -86,7 +86,12 @@ const EventsNewsStandardPage = () => {
             showFeatured
             featuredEntryId="news-community-grant"
             enableSearch
+            enableKindFilter
             labels={{
+              filterAriaLabel: t("eventsNews:sections.listing.filterLabel"),
+              filterAll: t("eventsNews:sections.listing.filterAll"),
+              filterNews: t("eventsNews:sections.listing.filterNews"),
+              filterEvents: t("eventsNews:sections.listing.filterEvents"),
               searchPlaceholder: t("eventsNews:sections.listing.searchPlaceholder"),
               searchClearAriaLabel: t("eventsNews:sections.listing.searchClear"),
               searchEmptyMessage: t("eventsNews:sections.listing.searchEmpty"),

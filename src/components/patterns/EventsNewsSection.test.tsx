@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import EventsNewsSection, { type EventsNewsEventEntry } from "@/components/patterns/EventsNewsSection";
@@ -200,5 +200,37 @@ describe("matchesSearchQuery", () => {
   it("does not match the middle of a word", () => {
     expect(matchesSearchQuery(entry, "option")).toBe(false);
     expect(matchesSearchQuery(entry, "tore")).toBe(false);
+  });
+});
+
+describe("EventsNewsSection kind filter", () => {
+  const entries = [
+    { id: "craft-night", kind: "event" as const, title: "Craft Night", startAt: "2099-01-01" },
+    { id: "grant", kind: "news" as const, title: "Grant Awarded", publishedAt: "2026-01-01" },
+  ];
+  const renderSection = (items: typeof entries) =>
+    render(
+      <MemoryRouter>
+        <EventsNewsSection entries={items} enableKindFilter />
+      </MemoryRouter>,
+    );
+
+  it("narrows the list to one kind and back", () => {
+    const view = renderSection(entries);
+    fireEvent.click(view.getByRole("button", { name: "News" }));
+    expect(view.queryByText("Craft Night")).toBeNull();
+    expect(view.getByText("Grant Awarded")).toBeTruthy();
+    fireEvent.click(view.getByRole("button", { name: "Events" }));
+    expect(view.getByText("Craft Night")).toBeTruthy();
+    expect(view.queryByText("Grant Awarded")).toBeNull();
+    fireEvent.click(view.getByRole("button", { name: "All" }));
+    expect(view.getByText("Grant Awarded")).toBeTruthy();
+    view.unmount();
+  });
+
+  it("shows no filter buttons when there is only one kind", () => {
+    const view = renderSection([entries[1]]);
+    expect(view.queryByRole("button", { name: "Events" })).toBeNull();
+    view.unmount();
   });
 });

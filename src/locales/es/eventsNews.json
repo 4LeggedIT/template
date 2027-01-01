@@ -21,6 +21,10 @@
       "searchPlaceholder": "Buscar eventos y noticias…",
       "searchClear": "Borrar búsqueda",
       "searchEmpty": "Ningún evento ni noticia coincide con su búsqueda.",
+      "filterLabel": "Mostrar",
+      "filterAll": "Todo",
+      "filterNews": "Noticias",
+      "filterEvents": "Eventos",
       "moduleDescription": "Las entradas más recientes se muestran primero en orden calendario; las entradas más antiguas pasan al archivo.",
       "socialCtaTitle": "Síguenos en Redes Sociales",
       "socialCtaDescription": "Mantente al día con nuevos ingresos, eventos e historias de rescate."
@@ -41,6 +45,7 @@
   "standard": {
     "title": "Reglas de uso",
     "items": [
+      "`enableKindFilter` agrega los botones Todo / Noticias / Eventos a una página de Noticias o Eventos. Aparecen solo cuando las entradas incluyen ambos tipos, y no cambian el banner de la página de inicio.",
       "Use `EventsNewsSection` con un contrato de entrada unificado `event | news`.",
       "Conserve siempre el historial completo en los datos; muestre las últimas entradas + archivo.",
       "Mantenga las entradas en orden calendario (más recientes primero para el feed combinado).",

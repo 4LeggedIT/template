@@ -249,7 +249,13 @@ export type EventsNewsSectionLabels = {
   searchPlaceholder?: string;
   searchClearAriaLabel?: string;
   searchEmptyMessage?: string;
+  filterAriaLabel?: string;
+  filterAll?: string;
+  filterNews?: string;
+  filterEvents?: string;
 };
+
+type EventsNewsKindFilter = "all" | EventsNewsEntryKind;
 
 type EventsNewsSectionProps = {
   title?: string;
@@ -313,6 +319,12 @@ type EventsNewsSectionProps = {
    * including anything folded into a collapsed month or the archive. Default `false`.
    */
   enableSearch?: boolean;
+  /**
+   * Adds All / News / Events buttons that narrow the list, archive, month groups and search to one
+   * kind of entry. The buttons render only when `entries` holds both kinds. The upcoming-events
+   * banner is not affected. Default `false`.
+   */
+  enableKindFilter?: boolean;
   labels?: EventsNewsSectionLabels;
   socialCta?: SocialFollowCtaProps;
 };
@@ -359,6 +371,10 @@ const renderEntryCard = (
     searchPlaceholder: "Search events & news…",
     searchClearAriaLabel: "Clear search",
     searchEmptyMessage: "No events or news match your search.",
+    filterAriaLabel: "Show",
+    filterAll: "All",
+    filterNews: "News",
+    filterEvents: "Events",
   },
   now: number = Date.now(),
   timeZone?: string,
@@ -587,6 +603,7 @@ const EventsNewsSection = ({
   groupByMonth = false,
   defaultExpandedGroupCount = 6,
   enableSearch = false,
+  enableKindFilter = false,
   labels = {},
   socialCta,
 }: EventsNewsSectionProps) => {
@@ -617,9 +634,14 @@ const EventsNewsSection = ({
     searchPlaceholder: labels.searchPlaceholder ?? "Search events & news…",
     searchClearAriaLabel: labels.searchClearAriaLabel ?? "Clear search",
     searchEmptyMessage: labels.searchEmptyMessage ?? "No events or news match your search.",
+    filterAriaLabel: labels.filterAriaLabel ?? "Show",
+    filterAll: labels.filterAll ?? "All",
+    filterNews: labels.filterNews ?? "News",
+    filterEvents: labels.filterEvents ?? "Events",
   };
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [kindFilter, setKindFilter] = useState<EventsNewsKindFilter>("all");
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     // Deliberately deferred to post-hydration: this page is statically
@@ -634,8 +656,15 @@ const EventsNewsSection = ({
   const safeNow = now ?? Number.NEGATIVE_INFINITY;
 
   const renderableEntries = getRenderableEntries(entries);
-  const { activeEvents, archivedEvents } = toEventDisplayBuckets(renderableEntries, safeNow);
-  const sortedNews = renderableEntries
+  const showKindFilter =
+    enableKindFilter &&
+    renderableEntries.some((entry) => entry.kind === "news") &&
+    renderableEntries.some((entry) => entry.kind === "event");
+  const activeKind = showKindFilter ? kindFilter : "all";
+  const visibleEntries =
+    activeKind === "all" ? renderableEntries : renderableEntries.filter((entry) => entry.kind === activeKind);
+  const { activeEvents, archivedEvents } = toEventDisplayBuckets(visibleEntries, safeNow);
+  const sortedNews = visibleEntries
     .filter((entry): entry is EventsNewsArticleEntry => entry.kind === "news")
     .sort(byNewestFirst);
   const sorted = [...activeEvents, ...sortedNews].sort(byNewestFirst);
@@ -687,6 +716,29 @@ const EventsNewsSection = ({
         <div className="mb-6">
           {title ? <h3 className="text-xl font-semibold tracking-tight">{title}</h3> : null}
           {description ? <p className="mt-2 text-sm text-muted-foreground">{description}</p> : null}
+        </div>
+      ) : null}
+
+      {showKindFilter ? (
+        <div role="group" aria-label={resolvedLabels.filterAriaLabel} className="mb-4 flex flex-wrap gap-2">
+          {(
+            [
+              ["all", resolvedLabels.filterAll],
+              ["news", resolvedLabels.filterNews],
+              ["event", resolvedLabels.filterEvents],
+            ] as const
+          ).map(([value, label]) => (
+            <Button
+              key={value}
+              type="button"
+              size="sm"
+              variant={activeKind === value ? "default" : "outline"}
+              aria-pressed={activeKind === value}
+              onClick={() => setKindFilter(value)}
+            >
+              {label}
+            </Button>
+          ))}
         </div>
       ) : null}
 

@@ -21,6 +21,10 @@
       "searchPlaceholder": "Search events & news…",
       "searchClear": "Clear search",
       "searchEmpty": "No events or news match your search.",
+      "filterLabel": "Show",
+      "filterAll": "All",
+      "filterNews": "News",
+      "filterEvents": "Events",
       "moduleDescription": "Latest entries are shown first in calendar order; older entries move into archive.",
       "socialCtaTitle": "Follow Us on Social Media",
       "socialCtaDescription": "Stay up to date with new arrivals, events, and rescue stories."
@@ -41,6 +45,7 @@
   "standard": {
     "title": "Usage rules",
     "items": [
+      "`enableKindFilter` adds All / News / Events buttons to a News or Events page. They appear only when the entries include both kinds, and they do not change the home page banner.",
       "Use `EventsNewsSection` with a unified `event | news` entry contract.",
       "Always keep full history in data; render latest entries + archive.",
       "Keep entries in calendar order (newest first for combined feed).",
