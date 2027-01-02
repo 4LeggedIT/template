@@ -147,7 +147,8 @@ const PET_SHEET_CSS = `
 `;
 
 /** Render once per page that shows sheets; the sheets themselves only carry class names. */
-export const PetSheetStyles = () => <style>{PET_SHEET_CSS}</style>;
+// Raw, not a text child: React escapes quotes in the built HTML, which breaks hydration.
+export const PetSheetStyles = () => <style dangerouslySetInnerHTML={{ __html: PET_SHEET_CSS }} />;
 
 const qrImageSrc = (url: string, size = 240) =>
   `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=0&data=${encodeURIComponent(url)}`;

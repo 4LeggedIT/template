@@ -78,7 +78,8 @@ export const ToolbarButton = ({
 
 const DocumentToolbar = ({ title, description, children, printLabel, onPrint = () => window.print(), printDisabled = false, actions, note }: DocumentToolbarProps) => (
   <header className="dt-root no-print">
-    <style>{TOOLBAR_CSS}</style>
+    {/* Raw, not a text child: React escapes quotes in the built HTML, which breaks hydration. */}
+    <style dangerouslySetInnerHTML={{ __html: TOOLBAR_CSS }} />
     <div className="dt-inner">
       {title ? <h1 className="dt-title">{title}</h1> : null}
       {description ? <p className="dt-desc">{description}</p> : null}

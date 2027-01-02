@@ -103,9 +103,6 @@ import esMissing from "@/locales/es/missing.json";
 import esPlacementHelp from "@/locales/es/placementHelp.json";
 import esBlog from "@/locales/es/blog.json";
 
-const isBrowser = typeof window !== "undefined";
-const savedLanguage = isBrowser ? (localStorage.getItem("language") ?? "en") : "en";
-
 i18n.use(initReactI18next).init({
   resources: {
     en: {
@@ -213,7 +210,9 @@ i18n.use(initReactI18next).init({
       blog: esBlog,
     },
   },
-  lng: savedLanguage,
+  // Always start in English, like the prerendered HTML. <LanguagePreferenceSync /> applies the
+  // saved language after hydration.
+  lng: "en",
   fallbackLng: "en",
   ns: [
     "common",
@@ -269,9 +268,5 @@ i18n.use(initReactI18next).init({
   defaultNS: "common",
   interpolation: { escapeValue: false },
 });
-
-if (isBrowser) {
-  document.documentElement.lang = savedLanguage;
-}
 
 export default i18n;
