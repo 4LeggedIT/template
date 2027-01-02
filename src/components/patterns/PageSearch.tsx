@@ -44,6 +44,8 @@ type PageSearchProps = {
   /** The box shows only when `itemCount` is at least this. Default 8. */
   minItems?: number;
   className?: string;
+  /** "inline" is the compact full-width box used inside a list section, with the count for screen readers only. */
+  variant?: "default" | "inline";
   labels?: PageSearchLabels;
 };
 
@@ -55,12 +57,47 @@ const PageSearch = ({
   itemCount,
   minItems = DEFAULT_MIN_ITEMS,
   className,
+  variant = "default",
   labels,
 }: PageSearchProps) => {
   if (itemCount < minItems) return null;
 
   const text = { ...DEFAULTS, ...labels };
   const isSearching = query.trim().length > 0;
+
+  if (variant === "inline") {
+    return (
+      <div className={className}>
+        <form role="search" className="relative" onSubmit={(event) => event.preventDefault()}>
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            type="search"
+            value={query}
+            onChange={(event) => onQueryChange(event.target.value)}
+            placeholder={text.placeholder}
+            aria-label={text.label}
+            className="pl-9 pr-9 [&::-webkit-search-cancel-button]:hidden"
+          />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => onQueryChange("")}
+              aria-label={text.clear}
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <X aria-hidden="true" className="h-4 w-4" />
+            </button>
+          ) : null}
+        </form>
+        <p aria-live="polite" className="sr-only">
+          {isSearching ? text.results(resultCount) : ""}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className={className}>

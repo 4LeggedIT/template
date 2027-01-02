@@ -209,6 +209,64 @@ describe("BlogSection", () => {
   });
 });
 
+describe("BlogSection search", () => {
+  const search = (value: string) => fireEvent.change(screen.getByRole("searchbox"), { target: { value } });
+  const titles = () => screen.queryAllByRole("heading", { level: 3 }).map((el) => el.textContent);
+
+  it("shows the box from eight posts, or from searchMinItems", () => {
+    const { unmount } = renderWithRouter(<BlogSection posts={posts} />);
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    unmount();
+
+    renderWithRouter(<BlogSection posts={posts} searchMinItems={2} />);
+    expect(screen.getByRole("searchbox")).toBeInTheDocument();
+  });
+
+  it("stays off when disabled or on a teaser", () => {
+    const { unmount } = renderWithRouter(<BlogSection posts={posts} searchMinItems={1} enableSearch={false} />);
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    unmount();
+    const second = renderWithRouter(<BlogSection posts={posts} searchMinItems={1} maxPosts={1} />);
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    second.unmount();
+    renderWithRouter(<BlogSection posts={posts} searchMinItems={1} categoryFilter="guides" />);
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+  });
+
+  it("finds a post, including the featured one, and restores the hero when cleared", () => {
+    renderWithRouter(<BlogSection posts={[{ ...posts[0], featured: true }, posts[1]]} searchMinItems={2} showFeatured />);
+
+    search("practical");
+    expect(titles()).toEqual(["A Practical Guide"]);
+    expect(screen.queryByText("Featured")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(screen.getByText("Featured")).toBeInTheDocument();
+    expect(titles()).toHaveLength(2);
+  });
+
+  it("searches the body but not link addresses", () => {
+    const linked = { ...posts[0], content: "Read about [harnesses](https://example.org/zebra)." };
+    renderWithRouter(<BlogSection posts={[linked, posts[1]]} searchMinItems={2} />);
+
+    search("harness");
+    expect(titles()).toEqual(["A Practical Guide"]);
+    search("zebra");
+    expect(titles()).toEqual([]);
+    expect(screen.getByText("No posts match your search.")).toBeInTheDocument();
+  });
+
+  it("searches within the selected category", () => {
+    renderWithRouter(<BlogSection posts={posts} searchMinItems={2} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Stories" }));
+    search("practical");
+    expect(titles()).toEqual([]);
+    fireEvent.click(screen.getByRole("button", { name: "All" }));
+    expect(titles()).toEqual(["A Practical Guide"]);
+  });
+});
+
 describe("estimateReadTime", () => {
   it("computes a minimum of 1 minute for short content", () => {
     expect(estimateReadTime("Just a few words.")).toBe("1 min read");

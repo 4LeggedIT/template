@@ -20,7 +20,7 @@ const BlogStandardPage = () => {
 
   const snippetExample = buildExampleSnippet({
     component: "BlogSection",
-    props: { posts: blogExamplePosts, categories: blogExampleCategories, showFeatured: true, postBasePath: "/examples/blog" },
+    props: { posts: blogExamplePosts, categories: blogExampleCategories, showFeatured: true, searchMinItems: 4, postBasePath: "/examples/blog" },
   });
 
   return (
@@ -49,6 +49,7 @@ const BlogStandardPage = () => {
             posts={blogExamplePosts}
             categories={blogExampleCategories}
             showFeatured
+            searchMinItems={4}
             postBasePath="/examples/blog"
             subscribeCta={{
               title: t("blog:sections.listing.subscribeCta.title"),

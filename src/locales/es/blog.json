@@ -40,6 +40,7 @@
       "Las tarjetas solo enlazan cuando se define `postBasePath` — omítalo para mostrar una vista previa sin enlace (por ejemplo, una vista previa en la página de inicio sin una sección de blog dedicada todavía).",
       "La gramática de contenido (`## encabezado`, `> cita`, `- lista`, una línea independiente `![alt](url)` de imagen, bloques de código con ```` ``` ````, `código` en línea, `[enlace](url)` y `**negrita**`) vive por completo dentro de `BlogPostDetail.tsx` — el mismo enfoque de renderizador autónomo que `EventsNewsDetail.tsx`, no una utilidad `lib/` compartida de markdown.",
     "Una línea `![alt](url)` sola se muestra como una imagen de ancho completo dentro del cuerpo — para una publicación que necesita más de una foto (la `imageSrc` principal más imágenes de apoyo más abajo), no un sustituto de `imageSrc`/`imageAlt`. La URL se valida con el mismo `safeContentUrl()` usado para `[enlace](url)`, así que no se muestra nada en lugar de un `src` inseguro cuando la URL no pasa la validación.",
+      "Un cuadro de búsqueda aparece debajo de las categorías, con el mismo estilo que el de Noticias y Eventos, cuando hay 8 publicaciones o más (`searchMinItems` cambia ese número; este ejemplo usa 4). Busca en el título, el resumen, la categoría, el autor y el contenido dentro de la categoría elegida, muestra primero las coincidencias en el título, las resalta y oculta la tarjeta principal durante la búsqueda. Desactívelo con `enableSearch={false}`; las vistas previas (`categoryFilter` o `maxPosts`) nunca lo muestran.",
       "`subscribeCta` (lista) y `cta` (detalle) son ambos llamados a la acción totalmente opcionales — un sitio sin boletín informativo o sin llamado comercial simplemente omite la propiedad.",
       "`getRelatedBlogPosts(posts, currentSlug, limit?)` elige las publicaciones más recientes, excluyendo el slug actual — pase su resultado como `relatedPosts` en lugar de reimplementar la lógica de selección en cada sitio.",
       "Para la navegación Anterior/Siguiente de una página de detalle de publicación, calcule ambos vecinos con `getAdjacentBlogPosts(posts, currentSlug, postBasePath)` (exportado desde `BlogSection.tsx`) y pase el resultado directamente a las propiedades `previous`/`next` de `BlogPostDetail` — no reimplemente la lógica de adyacencia cronológica por sitio. Cualquiera de los dos lados no muestra nada cuando no hay un vecino; es distinto de `relatedPosts` (selecciones temáticas de la misma categoría) y no un reemplazo de ese mecanismo — ambos pueden mostrarse juntos.",
@@ -52,7 +53,8 @@
     "items": [
       "Escriba cada artículo en un solo idioma. Mantenga un artículo por idioma y muestre solo el idioma del visitante, o escriba el título, el resumen y el contenido una vez por idioma en el mismo artículo.",
       "Dé a cada categoría una etiqueta en cada idioma; las etiquetas y los filtros muestran esa etiqueta.",
-      "Entregue los textos propios de la sección y de la página del artículo (el filtro \"todos\", \"leer más\", \"destacado\", \"por\" y el enlace de regreso) en el idioma del visitante."
+      "Entregue los textos propios de la sección y de la página del artículo (el filtro \"todos\", \"leer más\", \"destacado\", \"por\" y el enlace de regreso) en el idioma del visitante.",
+      "Entregue el texto guía, el nombre del botón para borrar, el mensaje sin coincidencias y el conteo de resultados de la búsqueda (`searchPlaceholder`, `searchClearAriaLabel`, `searchEmptyMessage`, `searchResults`) en el idioma del visitante."
     ]
   }
 }

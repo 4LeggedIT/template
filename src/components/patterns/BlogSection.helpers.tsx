@@ -44,6 +44,16 @@ export const getRelatedBlogPosts = (posts: BlogPostEntry[], currentSlug: string,
     .slice(0, limit);
 };
 
+/** What a post is searched by: title first, then excerpt, which `rankMatches` weighs above the rest. */
+export const getPostSearchTexts = (post: BlogPostEntry, categories?: BlogCategoryConfig[]) => [
+  post.title,
+  post.excerpt,
+  post.category ? resolveCategoryLabel(categories, post.category) : undefined,
+  post.author,
+  // Link and image addresses are not part of what a reader sees.
+  post.content.replace(/\]\([^)]*\)/g, "]"),
+];
+
 const getPostSortMs = (post: BlogPostEntry) => {
   const ms = Date.parse(post.publishedAt);
   return Number.isFinite(ms) ? ms : 0;

@@ -49,6 +49,7 @@
       "Los resultados se ordenan por mejor coincidencia: primero las palabras halladas en el título. Pase el título primero y el resumen después, y muestre los resultados en una sola lista.",
       "Una búsqueda vacía muestra toda la lista, así que los visitantes sin JavaScript y los buscadores ven la página completa.",
       "Muestre `SearchEmptyState` cuando nada coincida y envuelva el texto visible en `SearchHighlight` para que se vea por qué coincidió cada entrada.",
+      "`variant=\"inline\"` es el cuadro compacto para una lista dentro de una sección, como en la lista del Blog; el conteo de resultados solo lo anuncian los lectores de pantalla.",
       "Componente: `template/src/components/patterns/PageSearch.tsx`; coincidencias: `template/src/lib/text-search.ts`"
     ]
   },

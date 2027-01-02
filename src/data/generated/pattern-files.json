@@ -603,16 +603,19 @@
         "src/components/patterns/BlogSection.helpers.tsx",
         "src/components/patterns/BlogSection.tsx",
         "src/components/patterns/ContentLink.tsx",
+        "src/components/patterns/PageSearch.tsx",
         "src/components/patterns/SocialPostEmbed.tsx"
       ],
       "ui": [
         "src/components/ui/button.tsx",
-        "src/components/ui/card.tsx"
+        "src/components/ui/card.tsx",
+        "src/components/ui/input.tsx"
       ],
       "lib": [
         "src/lib/safe-url.ts",
         "src/lib/social-post-checks.ts",
         "src/lib/social-post.ts",
+        "src/lib/text-search.ts",
         "src/lib/utils.ts"
       ],
       "types": [],

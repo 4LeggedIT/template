@@ -49,6 +49,7 @@
       "Results are ordered by best match: words found in the title come first. Pass the title first and the summary second, and show results as one list.",
       "A blank search shows the whole list, so the full page is what visitors without JavaScript and search engines see.",
       "Show `SearchEmptyState` when nothing matches, and wrap visible text in `SearchHighlight` so visitors see why an entry matched.",
+      "`variant=\"inline\"` is the compact box for a list inside a section, as on the Blog list; its result count is read to screen readers only.",
       "Component: `template/src/components/patterns/PageSearch.tsx`; matching: `template/src/lib/text-search.ts`"
     ]
   },

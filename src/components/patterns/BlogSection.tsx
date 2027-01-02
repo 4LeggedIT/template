@@ -10,9 +10,11 @@ import { ArrowRight, Clock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTextSearch } from "@/lib/text-search";
 import type { ReactNode } from "react";
 import ContentLink from "./ContentLink";
-import { byNewestFirst, estimateReadTime, formatCategoryLabel, resolveCategoryColor, resolveCategoryLabel } from "./BlogSection.helpers";
+import PageSearch, { SearchHighlight } from "./PageSearch";
+import { byNewestFirst, estimateReadTime, formatCategoryLabel, getPostSearchTexts, resolveCategoryColor, resolveCategoryLabel } from "./BlogSection.helpers";
 
 // Structurally identical to HomeHighlightSection.tsx's `HomeHighlightItem` — declared locally
 // (rather than imported) so this module has no dependency on the highlight-card pattern.
@@ -87,6 +89,11 @@ export type BlogSectionLabels = {
   featuredLabel?: string;
   byLabel?: string;
   emptyMessage?: string;
+  searchPlaceholder?: string;
+  searchClearAriaLabel?: string;
+  searchEmptyMessage?: string;
+  /** Read to screen readers as the visitor types. */
+  searchResults?: (count: number) => string;
 };
 
 type BlogSectionProps = {
@@ -106,6 +113,13 @@ type BlogSectionProps = {
   postBasePath?: string;
   /** Optional "more posts coming / subscribe" block, rendered after the grid. */
   subscribeCta?: BlogSubscribeCta;
+  /**
+   * Search box under the filter pills, matching title, excerpt, category, author and body within
+   * the selected category. Default true. Never shown on a teaser (`categoryFilter` or `maxPosts`).
+   */
+  enableSearch?: boolean;
+  /** The box shows only when there are at least this many posts. Default 8. */
+  searchMinItems?: number;
   className?: string;
   labels?: BlogSectionLabels;
 };
@@ -162,6 +176,8 @@ const BlogSection = ({
   featuredPostId,
   postBasePath,
   subscribeCta,
+  enableSearch = true,
+  searchMinItems,
   className,
   labels = {},
 }: BlogSectionProps) => {
@@ -171,6 +187,10 @@ const BlogSection = ({
     featuredLabel = "Featured",
     byLabel = "By",
     emptyMessage = "New posts are on the way.",
+    searchPlaceholder = "Search posts…",
+    searchClearAriaLabel = "Clear search",
+    searchEmptyMessage = "No posts match your search.",
+    searchResults,
   } = labels;
 
   const distinctCategories = useMemo(
@@ -193,22 +213,25 @@ const BlogSection = ({
 
   const activeCategory = categoryFilter ?? (activeFilter === "all" ? undefined : activeFilter);
 
+  const searchable = enableSearch && !categoryFilter && typeof maxPosts !== "number";
+  const categoryPosts = activeCategory ? sortedPosts.filter((post) => post.category === activeCategory) : sortedPosts;
+  const { query, setQuery, terms, isSearching, matches } = useTextSearch(categoryPosts, (post) =>
+    getPostSearchTexts(post, categories),
+  );
+
   // The hero is a claim about the whole collection, not about any one category, so it renders only
-  // in the unfiltered view. As soon as the reader narrows — a filter pill, or a `categoryFilter`
-  // lock — it steps aside and its post rejoins the grid below, competing on recency like any other.
-  // Mirrors `EventsNewsSection`, which already hides its featured card while a search is active and
-  // folds the pinned entry back into the searched pool.
-  const featured = showFeatured && !activeCategory
+  // in the unfiltered view. As soon as the reader narrows — a filter pill, a search, or a
+  // `categoryFilter` lock — it steps aside and its post rejoins the grid below, competing like any
+  // other. Mirrors `EventsNewsSection`.
+  const featured = showFeatured && !activeCategory && !isSearching
     ? (featuredPostId
         ? sortedPosts.find((post) => post.id === featuredPostId)
         : (sortedPosts.find((post) => post.featured) ?? sortedPosts[0])) ?? null
     : null;
 
-  const filtered = useMemo(() => {
-    const pool = featured ? sortedPosts.filter((post) => post.id !== featured.id) : sortedPosts;
-    const base = activeCategory ? pool.filter((post) => post.category === activeCategory) : pool;
-    return typeof maxPosts === "number" ? base.slice(0, maxPosts) : base;
-  }, [sortedPosts, featured, activeCategory, maxPosts]);
+  const unfeatured = featured ? categoryPosts.filter((post) => post.id !== featured.id) : categoryPosts;
+  const listed = isSearching ? matches : unfeatured;
+  const filtered = typeof maxPosts === "number" ? listed.slice(0, maxPosts) : listed;
 
   const showPills = !categoryFilter && showFilters && categoryOptions.length > 1;
 
@@ -241,7 +264,7 @@ const BlogSection = ({
       ) : null}
 
       {showPills ? (
-        <div className="mb-6 flex flex-wrap gap-2">
+        <div className={cn("flex flex-wrap gap-2", searchable ? "mb-4" : "mb-6")}>
           <Button
             type="button"
             size="sm"
@@ -262,6 +285,24 @@ const BlogSection = ({
             </Button>
           ))}
         </div>
+      ) : null}
+
+      {searchable ? (
+        <PageSearch
+          variant="inline"
+          className="mb-6"
+          query={query}
+          onQueryChange={setQuery}
+          resultCount={matches.length}
+          itemCount={sortedPosts.length}
+          minItems={searchMinItems}
+          labels={{
+            label: searchPlaceholder,
+            placeholder: searchPlaceholder,
+            clear: searchClearAriaLabel,
+            ...(searchResults ? { results: searchResults } : {}),
+          }}
+        />
       ) : null}
 
       {featured ? (
@@ -332,13 +373,15 @@ const BlogSection = ({
                 <h3 className="text-lg font-semibold leading-snug tracking-tight">
                   {postBasePath ? (
                     <Link to={`${postBasePath}/${post.slug}`} className="hover:underline">
-                      {post.title}
+                      <SearchHighlight text={post.title} terms={terms} />
                     </Link>
                   ) : (
-                    post.title
+                    <SearchHighlight text={post.title} terms={terms} />
                   )}
                 </h3>
-                <p className="flex-1 text-sm text-muted-foreground">{post.excerpt}</p>
+                <p className="flex-1 text-sm text-muted-foreground">
+                  <SearchHighlight text={post.excerpt} terms={terms} />
+                </p>
                 {renderMeta(post)}
                 {postBasePath ? (
                   <Button asChild variant="link" className="w-fit px-0">
@@ -354,7 +397,9 @@ const BlogSection = ({
         </div>
       ) : (
         <Card className="border-dashed">
-          <CardContent className="py-6 text-sm text-muted-foreground">{emptyMessage}</CardContent>
+          <CardContent className="py-6 text-sm text-muted-foreground">
+            {isSearching ? searchEmptyMessage : emptyMessage}
+          </CardContent>
         </Card>
       )}
 

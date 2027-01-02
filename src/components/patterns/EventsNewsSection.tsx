@@ -318,9 +318,9 @@ type EventsNewsSectionProps = {
    */
   defaultExpandedGroupCount?: number;
   /**
-   * Renders a lightweight client-side text filter (title/summary/body/dateLabel/locationLabel,
-   * case-insensitive substring) above the list. A backstop for the rare case someone remembers
-   * exact wording but not roughly when something was posted — `groupByMonth`'s visible headers
+   * Renders a client-side search box above the list, matching title, summary, body, date and
+   * location with the shared `lib/text-search` rules. A backstop for the rare case someone remembers
+   * wording but not roughly when something was posted — `groupByMonth`'s visible headers
    * are what make content findable during normal browsing. Searches the full entry set,
    * including anything folded into a collapsed month or the archive. Default `false`.
    */
