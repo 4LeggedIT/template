@@ -880,6 +880,7 @@
       ],
       "lib": [
         "src/lib/event-recurrence.ts",
+        "src/lib/events-news-locale.ts",
         "src/lib/safe-url.ts",
         "src/lib/social-post-checks.ts",
         "src/lib/social-post.ts",
@@ -1542,6 +1543,7 @@
       ],
       "lib": [
         "src/lib/event-recurrence.ts",
+        "src/lib/events-news-locale.ts",
         "src/lib/safe-url.ts",
         "src/lib/social-post-checks.ts",
         "src/lib/social-post.ts",

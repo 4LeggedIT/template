@@ -18,13 +18,6 @@
     "listing": {
       "title": "Página de Noticias y Eventos",
       "description": "Primero lo más reciente, y lo más antiguo pasa a un archivo. El banner de próximos eventos no se muestra aquí; es exclusivo de la página de inicio.",
-      "searchPlaceholder": "Buscar eventos y noticias…",
-      "searchClear": "Borrar búsqueda",
-      "searchEmpty": "Ningún evento ni noticia coincide con su búsqueda.",
-      "filterLabel": "Mostrar",
-      "filterAll": "Todo",
-      "filterNews": "Noticias",
-      "filterEvents": "Eventos",
       "moduleDescription": "Las entradas más recientes se muestran primero en orden calendario; las entradas más antiguas pasan al archivo.",
       "socialCtaTitle": "Síguenos en Redes Sociales",
       "socialCtaDescription": "Mantente al día con nuevos ingresos, eventos e historias de rescate."
@@ -45,6 +38,7 @@
   "standard": {
     "title": "Reglas de uso",
     "items": [
+      "Pase `locale` a `EventsNewsSection`, `EventsNewsDetail` y `getAdjacentEntries()`. El módulo escribe sus textos, fechas, estados y la frase de repetición en inglés o español; las páginas no los construyen.",
       "`enableKindFilter` agrega los botones Todo / Noticias / Eventos a una página de Noticias o Eventos. Aparecen solo cuando las entradas incluyen ambos tipos, y no cambian el banner de la página de inicio.",
       "Use `EventsNewsSection` con un contrato de entrada unificado `event | news`.",
       "Conserve siempre el historial completo en los datos; muestre las últimas entradas + archivo.",

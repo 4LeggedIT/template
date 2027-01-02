@@ -13,6 +13,7 @@ import { EventsNewsSocialEmbed, type EventsNewsAdjacentEntry, type EventsNewsEnt
 import { formatFallbackDateLabel, getEntryContentBlocks, getEventStatus, getGoogleCalendarUrl, getMapsUrl, renderContentBlock, renderHostedVideo, renderNewsInlineText, renderVideoEmbed } from "@/components/patterns/EventsNewsSection.helpers";
 import { cn } from "@/lib/utils";
 import ContentLink from "./ContentLink";
+import { eventsNewsDetailText, eventsNewsFixedText, formatRecurrenceSummary, toEventsNewsLocale } from "@/lib/events-news-locale";
 
 export type EventsNewsDetailLabels = {
   backToIndex?: string;
@@ -61,6 +62,8 @@ type EventsNewsDetailProps = {
   timeZone?: string;
   className?: string;
   labels?: EventsNewsDetailLabels;
+  /** Page language. Sets the built-in words, date names and the recurrence sentence. Default "en". */
+  locale?: string;
 };
 
 const renderBody = (body?: string) => {
@@ -141,43 +144,28 @@ const EventsNewsDetail = ({
   timeZone,
   className,
   labels = {},
+  locale,
 }: EventsNewsDetailProps) => {
-  const resolvedLabels: Required<EventsNewsDetailLabels> = {
-    backToIndex: labels.backToIndex ?? "Back",
-    relatedNews: labels.relatedNews ?? "Read related news",
-    register: labels.register ?? "Register",
-    moreInfo: labels.moreInfo ?? "More info",
-    openInMaps: labels.openInMaps ?? "Open in Maps",
-    addToCalendar: labels.addToCalendar ?? "Add to Calendar",
-    whatsapp: labels.whatsapp ?? "WhatsApp",
-    facebook: labels.facebook ?? "Facebook",
-    x: labels.x ?? "X",
-    email: labels.email ?? "Email",
-    copyMessage: labels.copyMessage ?? "Copy event",
-    share: labels.share ?? "Share",
-    copied: labels.copied ?? "Copied",
-    shared: labels.shared ?? "Shared",
-    shareSection: labels.shareSection ?? "Share this event",
-    shareSectionNews: labels.shareSectionNews ?? "Share this post",
-    openInNewTab: labels.openInNewTab ?? "Open in new tab",
-    highlightsTitle: labels.highlightsTitle ?? "Highlights",
-    detailsComingSoon: labels.detailsComingSoon ?? "Full details coming soon.",
-    previousLabel: labels.previousLabel ?? "Previous",
-    nextLabel: labels.nextLabel ?? "Next",
-  };
+  const language = toEventsNewsLocale(locale);
+  const resolvedLabels: Required<EventsNewsDetailLabels> = { ...eventsNewsDetailText[language], ...labels };
 
   const isEvent = entry.kind === "event";
   // Once an event is over, "Open in Maps"/"Add to Calendar"/share are no longer actionable —
   // hide the whole action bar rather than showing controls for something that already happened.
   const isPastEvent = isEvent && getEventStatus(entry) === "past";
-  const dateLabel = entry.dateLabel ?? formatFallbackDateLabel(entry, timeZone);
+  // A recurring event shows the occurrence's own date and then how it repeats, never a date line
+  // authored for the series.
+  const dateLabel =
+    entry.kind === "event" && entry.recurrence && entry.startAtIso
+      ? `${formatFallbackDateLabel({ ...entry, dateLabel: undefined }, timeZone, locale)} · ${formatRecurrenceSummary(entry.recurrence, entry.startAtIso, locale)}`
+      : (entry.dateLabel ?? formatFallbackDateLabel(entry, timeZone, locale));
   const mapsUrl = isEvent ? mapsUrlOverride ?? getMapsUrl(entry) : null;
   const calendarUrl = isEvent ? calendarUrlOverride ?? getGoogleCalendarUrl(entry) : null;
   const registrationUrl = isEvent ? entry.registrationUrl?.trim() : null;
   // Signing up for an event that already happened makes no sense, so the button goes away with the rest.
   const registration =
     registrationUrl && !isPastEvent
-      ? { url: registrationUrl, label: entry.kind === "event" ? entry.registrationLabel : undefined, formTitle: `${entry.title} Registration`, newTabOnly: entry.kind === "event" ? entry.registrationNewTabOnly : undefined }
+      ? { url: registrationUrl, label: entry.kind === "event" ? entry.registrationLabel : undefined, formTitle: eventsNewsFixedText[language].registrationTitle(entry.title), newTabOnly: entry.kind === "event" ? entry.registrationNewTabOnly : undefined }
       : undefined;
   const moreInfoUrl = isEvent ? entry.moreInfoUrl?.trim() : null;
   const contentBlocks = entry.contentBlocks?.length

@@ -18,13 +18,6 @@
     "listing": {
       "title": "News and Events page",
       "description": "The latest items first, with older ones moved to an archive. The upcoming-events banner is not shown here; it belongs on the home page only.",
-      "searchPlaceholder": "Search events & news…",
-      "searchClear": "Clear search",
-      "searchEmpty": "No events or news match your search.",
-      "filterLabel": "Show",
-      "filterAll": "All",
-      "filterNews": "News",
-      "filterEvents": "Events",
       "moduleDescription": "Latest entries are shown first in calendar order; older entries move into archive.",
       "socialCtaTitle": "Follow Us on Social Media",
       "socialCtaDescription": "Stay up to date with new arrivals, events, and rescue stories."
@@ -45,6 +38,7 @@
   "standard": {
     "title": "Usage rules",
     "items": [
+      "Pass `locale` to `EventsNewsSection`, `EventsNewsDetail` and `getAdjacentEntries()`. The module writes its own words, dates, status and recurrence sentence in English or Spanish; pages do not build them.",
       "`enableKindFilter` adds All / News / Events buttons to a News or Events page. They appear only when the entries include both kinds, and they do not change the home page banner.",
       "Use `EventsNewsSection` with a unified `event | news` entry contract.",
       "Always keep full history in data; render latest entries + archive.",

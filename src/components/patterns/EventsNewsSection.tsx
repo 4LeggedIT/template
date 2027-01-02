@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import type { EventRecurrence } from "@/lib/event-recurrence";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import ContentLink from "./ContentLink";
+import { eventsNewsFixedText, eventsNewsSectionText, toEventsNewsLocale } from "@/lib/events-news-locale";
 import { byNewestFirst, formatFallbackDateLabel, getArticleType, getDefaultExpandedGroupCount, getDetailsHref, getEntryContentBlocks, getEventStatus, getGoogleCalendarUrl, getMapsUrl, getRenderableEntries, groupEntriesByMonth, matchesSearchQuery, renderContentBlock, renderHostedVideo, renderVideoEmbed, resolveThumbnailImage, toAbsoluteShareUrl, toBannerEvents, toEventDisplayBuckets } from "./EventsNewsSection.helpers";
 
 // Structurally identical to HomeHighlightSection.tsx's `HomeHighlightItem` — declared locally
@@ -258,6 +259,11 @@ export type EventsNewsSectionLabels = {
 type EventsNewsKindFilter = "all" | EventsNewsEntryKind;
 
 type EventsNewsSectionProps = {
+  /**
+   * Page language ("en", "es", "es-MX", ...). Sets every word the module writes, the date and month
+   * names, and the status and article labels. `labels` still overrides single words. Default "en".
+   */
+  locale?: string;
   title?: string;
   description?: string;
   entries: EventsNewsEntry[];
@@ -344,41 +350,12 @@ const renderEntryCard = (
   cardMode: EventsNewsCardMode = "index",
   imageLayout: EventsNewsImageLayout = "auto",
   renderIndex = 0,
-  labels: Required<EventsNewsSectionLabels> = {
-    eventBadge: "Event",
-    newsBadge: "News",
-    detailsLabel: "Details",
-    openInMaps: "Open in Maps",
-    addToCalendar: "Add to Google Calendar",
-    register: "Register",
-    moreInfo: "More info",
-    featuredLabel: "Featured update",
-    recurringBadge: "Recurring",
-    statusPrefix: "Status: ",
-    highlightsTitle: "Highlights",
-    shareOpenInMaps: "Open in Maps",
-    shareAddToCalendar: "Add to Calendar",
-    shareWhatsapp: "WhatsApp",
-    shareFacebook: "Facebook",
-    shareX: "X",
-    shareEmail: "Email",
-    shareCopyEvent: "Copy event",
-    share: "Share",
-    shareCopied: "Copied",
-    shareShared: "Shared",
-    shareSection: "Share this event",
-    openInNewTab: "Open in new tab",
-    searchPlaceholder: "Search events & news…",
-    searchClearAriaLabel: "Clear search",
-    searchEmptyMessage: "No events or news match your search.",
-    filterAriaLabel: "Show",
-    filterAll: "All",
-    filterNews: "News",
-    filterEvents: "Events",
-  },
+  labels: Required<EventsNewsSectionLabels> = eventsNewsSectionText.en,
   now: number = Date.now(),
   timeZone?: string,
+  locale?: string,
 ) => {
+  const text = eventsNewsFixedText[toEventsNewsLocale(locale)];
   const detailsHref = getDetailsHref(entry, eventDetailsBasePath);
   const mapsUrl = entry.kind === "event" ? getMapsUrl(entry) : null;
   const calendarUrl = entry.kind === "event" ? getGoogleCalendarUrl(entry) : null;
@@ -390,9 +367,9 @@ const renderEntryCard = (
   const eventStatus = entry.kind === "event" ? getEventStatus(entry, now) : null;
   const articleType = entry.kind === "news" ? getArticleType(entry) : null;
   const metadataLabel = [
-    eventStatus ? `${labels.statusPrefix}${eventStatus}` : null,
+    eventStatus ? `${labels.statusPrefix}${text.status[eventStatus]}` : null,
     entry.kind === "event" && entry.recurrenceInstance ? labels.recurringBadge : null,
-    articleType ? `${articleType} article` : null,
+    articleType ? text.article[articleType] : null,
   ]
     .filter(Boolean)
     .join(" • ");
@@ -473,7 +450,7 @@ const renderEntryCard = (
           {entry.kind === "event" ? (entry.calendarTitle ?? entry.title) : entry.title}
         </CardTitle>
         <CardDescription>
-          {entry.dateLabel ?? formatFallbackDateLabel(entry, timeZone)}
+          {entry.dateLabel ?? formatFallbackDateLabel(entry, timeZone, locale)}
           {entry.kind === "event" && entry.locationLabel ? ` • ${entry.locationLabel}` : ""}
         </CardDescription>
       </CardHeader>
@@ -489,7 +466,7 @@ const renderEntryCard = (
           {!isIndexMode && entry.kind === "event" && registrationUrl && !shareUrl && eventStatus !== "past" ? (
             <FormEmbedModal
               formUrl={registrationUrl}
-              title={`${entry.title} Registration`}
+              title={text.registrationTitle(entry.title)}
               newTabOnly={entry.registrationNewTabOnly}
               asButton={false}
               triggerClassName="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
@@ -518,7 +495,7 @@ const renderEntryCard = (
               mapsUrl={mapsUrl ?? undefined}
               calendarUrl={calendarUrl ?? undefined}
               eventDetails={{
-                date: entry.dateLabel ?? formatFallbackDateLabel(entry, timeZone),
+                date: entry.dateLabel ?? formatFallbackDateLabel(entry, timeZone, locale),
                 location: entry.locationLabel,
               }}
               moreInfo={moreInfoUrl ? { url: moreInfoUrl, label: entry.moreInfoLabel } : undefined}
@@ -527,7 +504,7 @@ const renderEntryCard = (
                   ? {
                       url: registrationUrl,
                       label: entry.registrationLabel,
-                      formTitle: `${entry.title} Registration`,
+                      formTitle: text.registrationTitle(entry.title),
                       newTabOnly: entry.registrationNewTabOnly,
                     }
                   : undefined
@@ -583,10 +560,10 @@ const EventsNewsSection = ({
   description,
   entries,
   maxLatest = 6,
-  archiveTitle = "Archive",
+  archiveTitle,
   archiveOpenByDefault = false,
   archiveMaxItems,
-  emptyMessage = "No events or news entries yet.",
+  emptyMessage,
   className,
   showFeatured = false,
   featuredEntryId,
@@ -605,40 +582,13 @@ const EventsNewsSection = ({
   enableSearch = false,
   enableKindFilter = false,
   labels = {},
+  locale,
   socialCta,
 }: EventsNewsSectionProps) => {
-  const resolvedLabels: Required<EventsNewsSectionLabels> = {
-    eventBadge: labels.eventBadge ?? "Event",
-    newsBadge: labels.newsBadge ?? "News",
-    detailsLabel: labels.detailsLabel ?? "Details",
-    openInMaps: labels.openInMaps ?? "Open in Maps",
-    addToCalendar: labels.addToCalendar ?? "Add to Google Calendar",
-    register: labels.register ?? "Register",
-    moreInfo: labels.moreInfo ?? "More info",
-    featuredLabel: labels.featuredLabel ?? "Featured update",
-    recurringBadge: labels.recurringBadge ?? "Recurring",
-    statusPrefix: labels.statusPrefix ?? "Status: ",
-    highlightsTitle: labels.highlightsTitle ?? "Highlights",
-    shareOpenInMaps: labels.shareOpenInMaps ?? "Open in Maps",
-    shareAddToCalendar: labels.shareAddToCalendar ?? "Add to Calendar",
-    shareWhatsapp: labels.shareWhatsapp ?? "WhatsApp",
-    shareFacebook: labels.shareFacebook ?? "Facebook",
-    shareX: labels.shareX ?? "X",
-    shareEmail: labels.shareEmail ?? "Email",
-    shareCopyEvent: labels.shareCopyEvent ?? "Copy event",
-    share: labels.share ?? "Share",
-    shareCopied: labels.shareCopied ?? "Copied",
-    shareShared: labels.shareShared ?? "Shared",
-    shareSection: labels.shareSection ?? "Share this event",
-    openInNewTab: labels.openInNewTab ?? "Open in new tab",
-    searchPlaceholder: labels.searchPlaceholder ?? "Search events & news…",
-    searchClearAriaLabel: labels.searchClearAriaLabel ?? "Clear search",
-    searchEmptyMessage: labels.searchEmptyMessage ?? "No events or news match your search.",
-    filterAriaLabel: labels.filterAriaLabel ?? "Show",
-    filterAll: labels.filterAll ?? "All",
-    filterNews: labels.filterNews ?? "News",
-    filterEvents: labels.filterEvents ?? "Events",
-  };
+  const language = toEventsNewsLocale(locale);
+  const resolvedLabels: Required<EventsNewsSectionLabels> = { ...eventsNewsSectionText[language], ...labels };
+  const resolvedArchiveTitle = archiveTitle ?? eventsNewsFixedText[language].archiveTitle;
+  const resolvedEmptyMessage = emptyMessage ?? eventsNewsFixedText[language].emptyMessage;
 
   const [searchQuery, setSearchQuery] = useState("");
   const [kindFilter, setKindFilter] = useState<EventsNewsKindFilter>("all");
@@ -691,7 +641,7 @@ const EventsNewsSection = ({
   // can't hide a match from search. Cheap to compute unconditionally; only rendered when one of
   // those props is on.
   const combinedNonFeatured = [...nonFeatured, ...archivedEvents].sort(byNewestFirst);
-  const monthGroups = groupByMonth ? groupEntriesByMonth(combinedNonFeatured) : [];
+  const monthGroups = groupByMonth ? groupEntriesByMonth(combinedNonFeatured, locale) : [];
   const expandedGroupCount = getDefaultExpandedGroupCount(monthGroups, defaultExpandedGroupCount);
 
   const trimmedQuery = enableSearch ? searchQuery.trim().toLowerCase() : "";
@@ -770,7 +720,7 @@ const EventsNewsSection = ({
         searchResults.length ? (
           <div className="space-y-6">
             {searchResults.map((entry, index) =>
-              renderEntryCard(entry, eventDetailsBasePath, cardMode, imageLayout, index, resolvedLabels, safeNow, timeZone),
+              renderEntryCard(entry, eventDetailsBasePath, cardMode, imageLayout, index, resolvedLabels, safeNow, timeZone, locale),
             )}
           </div>
         ) : (
@@ -783,7 +733,7 @@ const EventsNewsSection = ({
           {featured ? (
             <div className="mb-6">
               <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{resolvedLabels.featuredLabel}</p>
-              {renderEntryCard(featured, eventDetailsBasePath, cardMode, imageLayout, 0, resolvedLabels, safeNow, timeZone)}
+              {renderEntryCard(featured, eventDetailsBasePath, cardMode, imageLayout, 0, resolvedLabels, safeNow, timeZone, locale)}
             </div>
           ) : null}
 
@@ -796,7 +746,7 @@ const EventsNewsSection = ({
                       <h4 className="mb-3 text-sm font-semibold text-foreground">{group.label}</h4>
                       <div className="space-y-6">
                         {group.entries.map((entry, index) =>
-                          renderEntryCard(entry, eventDetailsBasePath, cardMode, imageLayout, index, resolvedLabels, safeNow, timeZone),
+                          renderEntryCard(entry, eventDetailsBasePath, cardMode, imageLayout, index, resolvedLabels, safeNow, timeZone, locale),
                         )}
                       </div>
                     </div>
@@ -807,7 +757,7 @@ const EventsNewsSection = ({
                       </summary>
                       <div className="mt-4 space-y-4">
                         {group.entries.map((entry, index) =>
-                          renderEntryCard(entry, eventDetailsBasePath, cardMode, imageLayout, index, resolvedLabels, safeNow, timeZone),
+                          renderEntryCard(entry, eventDetailsBasePath, cardMode, imageLayout, index, resolvedLabels, safeNow, timeZone, locale),
                         )}
                       </div>
                     </details>
@@ -816,7 +766,7 @@ const EventsNewsSection = ({
               </div>
             ) : (
               <Card className="border-dashed">
-                <CardContent className="py-6 text-sm text-muted-foreground">{emptyMessage}</CardContent>
+                <CardContent className="py-6 text-sm text-muted-foreground">{resolvedEmptyMessage}</CardContent>
               </Card>
             )
           ) : (
@@ -824,12 +774,12 @@ const EventsNewsSection = ({
               {latest.length ? (
                 <div className="space-y-6">
                   {latest.map((entry, index) =>
-                    renderEntryCard(entry, eventDetailsBasePath, cardMode, imageLayout, index, resolvedLabels, safeNow, timeZone),
+                    renderEntryCard(entry, eventDetailsBasePath, cardMode, imageLayout, index, resolvedLabels, safeNow, timeZone, locale),
                   )}
                 </div>
               ) : (
                 <Card className="border-dashed">
-                  <CardContent className="py-6 text-sm text-muted-foreground">{emptyMessage}</CardContent>
+                  <CardContent className="py-6 text-sm text-muted-foreground">{resolvedEmptyMessage}</CardContent>
                 </Card>
               )}
 
@@ -839,11 +789,11 @@ const EventsNewsSection = ({
                   open={archiveOpenByDefault}
                 >
                   <summary className="cursor-pointer list-none text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
-                    {archiveTitle} ({archive.length})
+                    {resolvedArchiveTitle} ({archive.length})
                   </summary>
                   <div className="mt-4 space-y-4">
                     {archive.map((entry, index) =>
-                      renderEntryCard(entry, eventDetailsBasePath, cardMode, imageLayout, index, resolvedLabels, safeNow, timeZone),
+                      renderEntryCard(entry, eventDetailsBasePath, cardMode, imageLayout, index, resolvedLabels, safeNow, timeZone, locale),
                     )}
                   </div>
                 </details>

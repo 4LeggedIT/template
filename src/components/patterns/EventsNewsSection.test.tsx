@@ -2,7 +2,8 @@ import { fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import EventsNewsSection, { type EventsNewsEventEntry } from "@/components/patterns/EventsNewsSection";
-import { formatFallbackDateLabel, getAdjacentEntries, getMapsUrl, matchesSearchQuery } from "@/components/patterns/EventsNewsSection.helpers";
+import { formatRecurrenceSummary } from "@/lib/events-news-locale";
+import { formatFallbackDateLabel, getAdjacentEntries, getEntryPageTitle, getMapsUrl, matchesSearchQuery } from "@/components/patterns/EventsNewsSection.helpers";
 
 // Mirrors a past timezone bug: 6-8 PM Pacific on Oct 30, authored as UTC ISO instants.
 const halloweenEvent: EventsNewsEventEntry = {
@@ -23,7 +24,7 @@ describe("formatFallbackDateLabel", () => {
 
   it("renders a timed event's date in its own zone, not UTC's, when timeZone is passed", () => {
     const label = formatFallbackDateLabel(halloweenEvent, "America/Los_Angeles");
-    expect(label).toContain("October 30, 2026");
+    expect(label).toContain("Friday, October 30, 2026");
     expect(label).not.toContain("October 31");
     expect(label).toContain("6:00 PM");
     expect(label).toContain("8:00 PM");
@@ -43,9 +44,9 @@ describe("formatFallbackDateLabel", () => {
       startAt: "2026-11-01",
       allDay: true,
     };
-    expect(formatFallbackDateLabel(allDay, "America/Los_Angeles")).toBe("November 1, 2026");
-    expect(formatFallbackDateLabel(allDay, "UTC")).toBe("November 1, 2026");
-    expect(formatFallbackDateLabel(allDay)).toBe("November 1, 2026");
+    expect(formatFallbackDateLabel(allDay, "America/Los_Angeles")).toBe("Sunday, November 1, 2026 (all day)");
+    expect(formatFallbackDateLabel(allDay, "UTC")).toBe("Sunday, November 1, 2026 (all day)");
+    expect(formatFallbackDateLabel(allDay)).toBe("Sunday, November 1, 2026 (all day)");
   });
 
   it("keeps a date-only (no startAtIso) event's date UTC-anchored regardless of timeZone", () => {
@@ -55,7 +56,7 @@ describe("formatFallbackDateLabel", () => {
       title: "Market Night",
       startAt: "2026-10-01",
     };
-    expect(formatFallbackDateLabel(dateOnly, "America/Los_Angeles")).toBe("October 1, 2026");
+    expect(formatFallbackDateLabel(dateOnly, "America/Los_Angeles")).toBe("Thursday, October 1, 2026");
   });
 
   it("determines same-day vs. multi-day end labels relative to the passed zone, not UTC's", () => {
@@ -71,7 +72,7 @@ describe("formatFallbackDateLabel", () => {
       endAtIso: "2026-07-05T08:00:00.000Z",
     };
     const pacific = formatFallbackDateLabel(spansMidnightLocally, "America/Los_Angeles");
-    expect(pacific).toBe("July 4, 2026 at 11:00 PM – July 5, 2026 at 1:00 AM");
+    expect(pacific).toBe("Saturday, July 4, 2026 at 11:00 PM – Sunday, July 5, 2026 at 1:00 AM");
   });
 });
 
@@ -231,6 +232,52 @@ describe("EventsNewsSection kind filter", () => {
   it("shows no filter buttons when there is only one kind", () => {
     const view = renderSection([entries[1]]);
     expect(view.queryByRole("button", { name: "Events" })).toBeNull();
+    view.unmount();
+  });
+});
+
+describe("Events & News language", () => {
+  const weekly: EventsNewsEventEntry = {
+    id: "meet",
+    kind: "event",
+    title: "Meet",
+    startAt: "2099-01-03",
+    startAtIso: "2099-01-03T18:00:00.000Z",
+    recurrence: { frequency: "weekly", weekdays: ["sat"] },
+  };
+
+  it("writes the recurrence sentence in English and Spanish", () => {
+    expect(formatRecurrenceSummary(weekly.recurrence!, weekly.startAtIso!)).toBe("Repeats every week on Saturday");
+    expect(formatRecurrenceSummary(weekly.recurrence!, weekly.startAtIso!, "es")).toBe("Se repite cada semana los sábados");
+    expect(formatRecurrenceSummary({ frequency: "monthly", nthWeek: 1, weekdays: ["sat"] }, weekly.startAtIso!, "es-MX")).toBe(
+      "Se repite cada mes el primer sábado",
+    );
+  });
+
+  it("marks an all-day event in the page language", () => {
+    const allDay: EventsNewsEventEntry = { id: "d", kind: "event", title: "D", startAt: "2026-11-01", allDay: true };
+    expect(formatFallbackDateLabel(allDay, undefined, "es")).toBe("domingo, 1 de noviembre de 2026 (todo el día)");
+  });
+
+  it("puts the sentence in the page title", () => {
+    expect(getEntryPageTitle(weekly, "es")).toBe("Meet - Se repite cada semana los sábados");
+  });
+
+  it("renders dates, status and filter buttons in Spanish", () => {
+    const view = render(
+      <MemoryRouter>
+        <EventsNewsSection
+          locale="es"
+          enableKindFilter
+          groupByMonth
+          entries={[{ ...weekly, recurrence: undefined }, { id: "n", kind: "news", title: "N", publishedAt: "2026-01-01" }]}
+        />
+      </MemoryRouter>,
+    );
+    expect(view.getByRole("button", { name: "Noticias" })).toBeTruthy();
+    expect(view.container.textContent).toContain("enero de 2099");
+    expect(view.container.textContent).toContain("Estado: próximo");
+    expect(view.container.textContent).toContain("artículo externo");
     view.unmount();
   });
 });

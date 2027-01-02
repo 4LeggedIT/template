@@ -2,20 +2,15 @@
 // Source: github.com/4LeggedIT/internal-tools
 //   4leggedit-websites/templates-sources/tools/check-event-recurrence.mjs
 // Change it there, then sync it to every site.
-// Governance check: the "Recurrence display" rule — any page
-// rendering the shared EventsNewsDetail pattern must, for recurring events, (1) resolve the
-// occurrence (live next, or a requested `?date=` occurrence) via getNextOccurrence() — directly,
-// or via the shared resolveEventOccurrence() (components/patterns/EventsNewsSection.helpers.tsx), which
-// wraps it — and (2) render a recurrence badge/summary built from describeRecurrence() — both
-// from lib/event-recurrence.ts — never just the frozen seed date. Resolution may happen in the
-// page itself (calling getNextOccurrence()/resolveEventOccurrence() directly — the common case
-// since resolveEventOccurrence() was added) or in a src/data/*.ts accessor the page calls through — this
-// check follows local imports from src/data and src/lib to find getNextOccurrence() either way,
-// so every valid pattern in the fleet passes. resolveEventOccurrence() itself is checked only as
-// a direct page-level call (not followed transitively), since it lives under components/patterns/
-// alongside many unrelated exports — treating any import of that file as proof of resolution would
-// make the check pass for pages that import it for something else (e.g. getAdjacentEntries) but
-// never actually resolve an occurrence.
+// Governance check: the "Recurrence display" rule — any page rendering the shared EventsNewsDetail
+// pattern must, for recurring events, resolve the occurrence (live next, or a requested `?date=`
+// occurrence) via getNextOccurrence() — directly, or via the shared resolveEventOccurrence()
+// (components/patterns/EventsNewsSection.helpers.tsx), which wraps it — never show just the frozen
+// seed date. The recurrence sentence itself is written by EventsNewsDetail, so pages do not build it.
+// Resolution may happen in the page itself or in a src/data/*.ts accessor the page calls through —
+// this check follows local imports from src/data and src/lib to find getNextOccurrence().
+// resolveEventOccurrence() is checked only as a direct page-level call, since it lives under
+// components/patterns/ alongside many unrelated exports.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -112,10 +107,8 @@ const findInResolutionChain = (pageFile, fnRe) => {
 
 const GET_NEXT_OCCURRENCE_RE = /\bgetNextOccurrence\s*\(/;
 const RESOLVE_EVENT_OCCURRENCE_RE = /\bresolveEventOccurrence\s*\(/;
-const DESCRIBE_RECURRENCE_RE = /\bdescribeRecurrence\s*\(/;
 
 const dateViolations = [];
-const badgeViolations = [];
 
 for (const pageFile of detailPages) {
   // resolveEventOccurrence() is checked as a direct call in the page only (not followed into
@@ -123,39 +116,24 @@ for (const pageFile of detailPages) {
   const pageSource = readSafe(pageFile);
   const resolvesDirectly = RESOLVE_EVENT_OCCURRENCE_RE.test(pageSource);
   if (!resolvesDirectly && !findInResolutionChain(pageFile, GET_NEXT_OCCURRENCE_RE)) dateViolations.push(pageFile);
-  if (!findInResolutionChain(pageFile, DESCRIBE_RECURRENCE_RE)) badgeViolations.push(pageFile);
 }
 
-if (dateViolations.length > 0 || badgeViolations.length > 0) {
+if (dateViolations.length > 0) {
   console.error("check-event-recurrence: FAILED\n");
   console.error('Per the "Recurrence display" rule, a recurring event\'s detail');
-  console.error("page must show a live next-occurrence date plus a recurrence badge/summary — never just");
+  console.error("page must show a live next-occurrence date — never just");
   console.error("the frozen seed date:\n");
 
-  if (dateViolations.length > 0) {
-    console.error(
-      "Missing live-date resolution — these page(s) render <EventsNewsDetail> but never call\n" +
-        "getNextOccurrence() (directly, or via an imported src/data or src/lib module):",
-    );
-    for (const file of dateViolations) console.error(`  - ${path.relative(projectRoot, file)}`);
-    console.error(
-      "  Fix: resolve the entry through getNextOccurrence() from @/lib/event-recurrence before\n" +
-        "  passing it to <EventsNewsDetail>, or confirm the entry-fetching accessor already does this.\n" +
-        "  Reference: resolveEventOccurrence() exported from components/patterns/EventsNewsSection.helpers.tsx.\n",
-    );
-  }
-
-  if (badgeViolations.length > 0) {
-    console.error(
-      "Missing recurrence badge/summary — these page(s) never call describeRecurrence() (directly,\n" +
-        "or via an imported src/data or src/lib module) to build the recurrence sentence:",
-    );
-    for (const file of badgeViolations) console.error(`  - ${path.relative(projectRoot, file)}`);
-    console.error(
-      "  Fix: build a summary from describeRecurrence() (returns no text itself — interpolate your\n" +
-        "  own sentence) and fold it into entry.dateLabel (e.g. `${dateText} · ${recurrenceSummary}`).",
-    );
-  }
+  console.error(
+    "Missing live-date resolution — these page(s) render <EventsNewsDetail> but never call\n" +
+      "getNextOccurrence() (directly, or via an imported src/data or src/lib module):",
+  );
+  for (const file of dateViolations) console.error(`  - ${path.relative(projectRoot, file)}`);
+  console.error(
+    "  Fix: resolve the entry through getNextOccurrence() from @/lib/event-recurrence before\n" +
+      "  passing it to <EventsNewsDetail>, or confirm the entry-fetching accessor already does this.\n" +
+      "  Reference: resolveEventOccurrence() exported from components/patterns/EventsNewsSection.helpers.tsx.\n",
+  );
 
   process.exit(1);
 }

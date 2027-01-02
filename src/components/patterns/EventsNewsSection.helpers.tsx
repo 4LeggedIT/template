@@ -7,6 +7,7 @@
  * Non-component helpers for EventsNewsSection.tsx, kept in their own module so that file exports only
  * components (react-refresh/only-export-components).
  */
+import { eventsNewsFixedText, formatRecurrenceSummary, toEventsNewsLocale, toIntlTag } from "@/lib/events-news-locale";
 import { CalendarDays, Newspaper } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -306,28 +307,32 @@ export const toAbsoluteShareUrl = (href: string) => {
 // *timed* labels below: formatting a UTC-midnight Date in any other zone would shift it onto the
 // adjacent calendar day depending on the rendering runtime's offset, which is the same class of
 // bug this file's `monthGroupFormatter` already avoids the same way.
-const utcDateFormatter = new Intl.DateTimeFormat(undefined, {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  timeZone: "UTC",
-});
+// Event dates name the weekday; a news entry's publish date does not (`weekday` unset).
+const utcDateFormatter = (locale?: string, weekday?: "long") =>
+  new Intl.DateTimeFormat(toIntlTag(locale), {
+    weekday,
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 
 // For real timestamps (`startAtIso`/`endAtIso`, or any other value that parses to an actual
 // moment in time): built fresh per call so an optional `timeZone` (the event's own IANA zone) can
 // be threaded through from `EventsNewsSectionProps`/`EventsNewsDetailProps`. Left unset, these
 // fall back to `Intl.DateTimeFormat`'s own default — the rendering runtime's local zone, which is
 // the legacy behavior and differs between the prerender build server and a visitor's browser.
-const zonedDateFormatter = (timeZone?: string) =>
-  new Intl.DateTimeFormat(undefined, {
+const zonedDateFormatter = (timeZone?: string, locale?: string) =>
+  new Intl.DateTimeFormat(toIntlTag(locale), {
     year: "numeric",
     month: "long",
     day: "numeric",
     ...(timeZone ? { timeZone } : {}),
   });
 
-const zonedDateTimeFormatter = (timeZone?: string) =>
-  new Intl.DateTimeFormat(undefined, {
+const zonedDateTimeFormatter = (timeZone?: string, locale?: string) =>
+  new Intl.DateTimeFormat(toIntlTag(locale), {
+    weekday: "long",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -336,8 +341,8 @@ const zonedDateTimeFormatter = (timeZone?: string) =>
     ...(timeZone ? { timeZone } : {}),
   });
 
-const zonedTimeFormatter = (timeZone?: string) =>
-  new Intl.DateTimeFormat(undefined, {
+const zonedTimeFormatter = (timeZone?: string, locale?: string) =>
+  new Intl.DateTimeFormat(toIntlTag(locale), {
     hour: "numeric",
     minute: "2-digit",
     ...(timeZone ? { timeZone } : {}),
@@ -352,46 +357,48 @@ const zonedTimeFormatter = (timeZone?: string) =>
 // zone instead of the rendering runtime's. Unset
 // preserves the prior (buggy) runtime-default behavior; all-day/date-only labels are unaffected,
 // since they're always UTC-anchored regardless of this argument.
-export const formatFallbackDateLabel = (entry: EventsNewsRenderableEntry, timeZone?: string) => {
+export const formatFallbackDateLabel = (entry: EventsNewsRenderableEntry, timeZone?: string, locale?: string) => {
   if (entry.kind === "event") {
     if (entry.allDay) {
       const startYmd = parseYmdUtc(entry.startAt);
       if (startYmd) {
-        const startLabel = utcDateFormatter.format(startYmd);
+        const startLabel = utcDateFormatter(locale, "long").format(startYmd);
         const endYmd = entry.endAt && entry.endAt !== entry.startAt ? parseYmdUtc(entry.endAt) : null;
-        return endYmd ? `${startLabel} – ${utcDateFormatter.format(endYmd)}` : startLabel;
+        const days = endYmd ? `${startLabel} – ${utcDateFormatter(locale, "long").format(endYmd)}` : startLabel;
+        // Says the missing time is intended.
+        return `${days} ${eventsNewsFixedText[toEventsNewsLocale(locale)].allDay}`;
       }
     }
 
     const timedMs = entry.startAtIso ? Date.parse(entry.startAtIso) : NaN;
     if (Number.isFinite(timedMs)) {
       const startDate = new Date(timedMs);
-      const startLabel = zonedDateTimeFormatter(timeZone).format(startDate);
+      const startLabel = zonedDateTimeFormatter(timeZone, locale).format(startDate);
       const endMs = entry.endAtIso ? Date.parse(entry.endAtIso) : NaN;
       if (Number.isFinite(endMs) && endMs > timedMs) {
         const endDate = new Date(endMs);
-        const sameDay = zonedDateFormatter(timeZone).format(startDate) === zonedDateFormatter(timeZone).format(endDate);
+        const sameDay = zonedDateFormatter(timeZone, locale).format(startDate) === zonedDateFormatter(timeZone, locale).format(endDate);
         return sameDay
-          ? `${startLabel} – ${zonedTimeFormatter(timeZone).format(endDate)}`
-          : `${startLabel} – ${zonedDateTimeFormatter(timeZone).format(endDate)}`;
+          ? `${startLabel} – ${zonedTimeFormatter(timeZone, locale).format(endDate)}`
+          : `${startLabel} – ${zonedDateTimeFormatter(timeZone, locale).format(endDate)}`;
       }
       return startLabel;
     }
 
     const ymd = parseYmdUtc(entry.startAt);
-    if (ymd) return utcDateFormatter.format(ymd);
+    if (ymd) return utcDateFormatter(locale, "long").format(ymd);
 
     const parsedMs = Date.parse(entry.startAt);
-    if (Number.isFinite(parsedMs)) return zonedDateTimeFormatter(timeZone).format(new Date(parsedMs));
+    if (Number.isFinite(parsedMs)) return zonedDateTimeFormatter(timeZone, locale).format(new Date(parsedMs));
 
     return entry.startAt;
   }
 
   const ymd = parseYmdUtc(entry.publishedAt);
-  if (ymd) return utcDateFormatter.format(ymd);
+  if (ymd) return utcDateFormatter(locale).format(ymd);
 
   const parsedMs = Date.parse(entry.publishedAt);
-  if (Number.isFinite(parsedMs)) return utcDateFormatter.format(new Date(parsedMs));
+  if (Number.isFinite(parsedMs)) return utcDateFormatter(locale).format(new Date(parsedMs));
 
   return entry.publishedAt;
 };
@@ -417,16 +424,17 @@ export type EventsNewsMonthGroup = {
   entries: EventsNewsRenderableEntry[];
 };
 
-const monthGroupFormatter = new Intl.DateTimeFormat(undefined, {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
+const monthGroupFormatter = (locale?: string) =>
+  new Intl.DateTimeFormat(toIntlTag(locale), {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
 // Buckets an already newest-first-sorted entry list into calendar-month groups (also
 // newest-first), preserving each group's relative entry order. Grouping key is UTC-based to
 // match the rest of this module's date handling (see `parseYmdUtc`/`addDaysUtc`).
-export const groupEntriesByMonth = (entries: EventsNewsRenderableEntry[]): EventsNewsMonthGroup[] => {
+export const groupEntriesByMonth = (entries: EventsNewsRenderableEntry[], locale?: string): EventsNewsMonthGroup[] => {
   const groups = new Map<string, EventsNewsMonthGroup>();
 
   for (const entry of entries) {
@@ -437,7 +445,7 @@ export const groupEntriesByMonth = (entries: EventsNewsRenderableEntry[]): Event
       existing.entries.push(entry);
       continue;
     }
-    groups.set(key, { key, label: monthGroupFormatter.format(date), entries: [entry] });
+    groups.set(key, { key, label: monthGroupFormatter(locale).format(date), entries: [entry] });
   }
 
   return [...groups.values()].sort((a, b) => (a.key < b.key ? 1 : a.key > b.key ? -1 : 0));
@@ -534,6 +542,7 @@ export const getAdjacentEntries = (
   eventDetailsBasePath?: string,
   currentOccurrenceStartAt?: string,
   timeZone?: string,
+  locale?: string,
 ): { previous: EventsNewsAdjacentEntry | null; next: EventsNewsAdjacentEntry | null } => {
   const renderableEntries = getRenderableEntries(entries);
   const { activeEvents, archivedEvents } = toEventDisplayBuckets(renderableEntries);
@@ -562,7 +571,7 @@ export const getAdjacentEntries = (
     return {
       id: entry.id,
       title: entry.kind === "event" ? entry.calendarTitle ?? entry.title : entry.title,
-      dateLabel: entry.dateLabel ?? formatFallbackDateLabel(entry, timeZone),
+      dateLabel: entry.dateLabel ?? formatFallbackDateLabel(entry, timeZone, locale),
       href,
     };
   };
@@ -571,6 +580,15 @@ export const getAdjacentEntries = (
     previous: toAdjacent(timeline[currentIndex - 1]),
     next: toAdjacent(timeline[currentIndex + 1]),
   };
+};
+
+/** A detail page's meta description: the summary, else the body, cut at a word near 157 characters. */
+export const getEntryMetaDescription = (entry: EventsNewsEntry, fallback = "", maxLength = 157) => {
+  const text = entry.summary ?? entry.body ?? fallback;
+  if (text.length <= maxLength) return text;
+  const truncated = text.slice(0, maxLength);
+  const lastSpace = truncated.lastIndexOf(" ");
+  return `${truncated.slice(0, lastSpace > 0 ? lastSpace : maxLength)}…`;
 };
 
 /**
@@ -582,12 +600,10 @@ export const getAdjacentEntries = (
  * `check-seo-meta.mjs` (M0-11) fails the build on them. News articles keep their title as is.
  *
  * - Dated occurrence: `<title> - <Mon D, YYYY>`.
- * - Series page (has `recurrence`, and `dateLabel` carries the recurrence summary after " · ",
- *   as the sites' `withRecurrenceSummaryLabel()` builds it): `<title> - <recurrence summary>`.
+ * - Series page (has `recurrence` and `startAtIso`): `<title> - <recurrence summary>`.
  * - Nothing is appended when the title already contains that text.
  *
- * Pass the entry the page renders (the display entry, so `dateLabel` carries the summary) and the
- * page language. Use it for both `<title>` and the page's SEO title; never add the date elsewhere.
+ * Pass the entry the page renders and the page language. Use it for both `<title>` and the page's SEO title; never add the date elsewhere.
  *
  * `siteName` (optional): a trailing " - <siteName>" / " | <siteName>" on the title (a `calendarTitle`
  * written for a calendar invite often ends with the organization) is dropped, because the page's own
@@ -599,10 +615,11 @@ export const getEntryPageTitle = (entry: EventsNewsEntry, locale = "en", siteNam
   const base = escapedName ? rawBase.replace(new RegExp(`\\s*[-|\u2013\u2014]\\s*${escapedName}\\s*$`, "i"), "").trim() || rawBase : rawBase;
   if (entry.kind !== "event" || !entry.startAt) return base;
 
-  const recurrenceSummary = entry.recurrence ? entry.dateLabel?.split(" · ").slice(1).join(" · ").trim() : undefined;
+  const recurrenceSummary =
+    entry.recurrence && entry.startAtIso ? formatRecurrenceSummary(entry.recurrence, entry.startAtIso, locale) : undefined;
   const dateText =
     recurrenceSummary ||
-    new Intl.DateTimeFormat(locale.startsWith("es") ? "es-ES" : "en-US", { dateStyle: "medium", timeZone: "UTC" }).format(
+    new Intl.DateTimeFormat(toIntlTag(locale), { dateStyle: "medium", timeZone: "UTC" }).format(
       new Date(`${entry.startAt.slice(0, 10)}T12:00:00Z`),
     );
   return base.includes(dateText) ? base : `${base} - ${dateText}`;

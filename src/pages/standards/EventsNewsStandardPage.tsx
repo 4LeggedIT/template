@@ -26,7 +26,7 @@ const imageLayoutPreviewEntries = eventsNewsExampleEntries.filter((entry) =>
 );
 
 const EventsNewsStandardPage = () => {
-  const { t } = useTranslation(["eventsNews", "common"]);
+  const { t, i18n } = useTranslation(["eventsNews", "common"]);
 
   // Illustrative only — a real site computes this from its own entries via toBannerEvents()
   // inside EventsNewsSection; this standalone example exists only to show the banner in isolation.
@@ -87,15 +87,7 @@ const EventsNewsStandardPage = () => {
             featuredEntryId="news-community-grant"
             enableSearch
             enableKindFilter
-            labels={{
-              filterAriaLabel: t("eventsNews:sections.listing.filterLabel"),
-              filterAll: t("eventsNews:sections.listing.filterAll"),
-              filterNews: t("eventsNews:sections.listing.filterNews"),
-              filterEvents: t("eventsNews:sections.listing.filterEvents"),
-              searchPlaceholder: t("eventsNews:sections.listing.searchPlaceholder"),
-              searchClearAriaLabel: t("eventsNews:sections.listing.searchClear"),
-              searchEmptyMessage: t("eventsNews:sections.listing.searchEmpty"),
-            }}
+            locale={i18n.resolvedLanguage}
             archiveOpenByDefault={false}
             archiveMaxItems={5}
             description={t("eventsNews:sections.listing.moduleDescription")}
@@ -126,6 +118,7 @@ const EventsNewsStandardPage = () => {
             maxLatest={1}
             showFeatured={false}
             cardMode="full"
+            locale={i18n.resolvedLanguage}
           />
         </div>
 
@@ -138,6 +131,7 @@ const EventsNewsStandardPage = () => {
             showFeatured={false}
             cardMode="index"
             imageLayout="alternating"
+            locale={i18n.resolvedLanguage}
             eventDetailsBasePath="/examples/events-news/events"
           />
         </div>
